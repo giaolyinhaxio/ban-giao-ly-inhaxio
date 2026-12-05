@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="vi">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f9fc">
+  <meta name="description" content="Không gian sinh hoạt và học hỏi của Lớp Giáo lý Inhaxio.">
+  <title>Giáo lý Inhaxio</title>
+  <link rel="icon" href="assets/logo-inhaxio.jpg">
+  <link rel="stylesheet" href="assets/app.css?v=username2">
+  <script src="assets/config.js" defer></script>
+  <script src="assets/js/cloud.js" defer></script>
+  <script src="assets/js/chung.js?v=username2" defer></script>
+  <script src="assets/js/lop-giao-ly.js?v=username2" defer></script>
+  <script src="assets/js/su-kien.js?v=username2" defer></script>
+  <script src="assets/js/quan-tri.js?v=username2" defer></script>
+  <script src="assets/js/dang-nhap.js?v=username2" defer></script>
+  <script src="assets/js/dieu-huong.js?v=username2" defer></script>
+  <script src="assets/app.js?v=username2" defer></script>
+  <!-- Mobile icons v1 -->
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png?v=1">
+  <meta name="apple-mobile-web-app-title" content="Giáo Lý Inhaxio">
+  <link rel="manifest" href="assets/site.webmanifest?v=1">
+</head>
+
+<body>
+  <div class="site-shell">
+    <header class="site-header">
+      <a href="#trang-chu" class="brand" aria-label="Về trang chủ Giáo lý Inhaxio">
+        <img src="assets/logo-inhaxio.jpg" alt="Logo Giáo lý Inhaxio">
+        <span><strong>GIÁO LÝ INHAXIO</strong><small>Cùng học hỏi · Cùng lớn lên</small></span>
+      </a>
+
+      <nav class="desktop-nav" aria-label="Danh mục chính">
+        <a href="#trang-chu" data-nav="trang-chu">Trang chủ</a>
+        <a href="#lop-giao-ly" data-nav="lop-giao-ly">Lớp Giáo lý</a>
+        <a href="#ban-giao-ly" data-nav="ban-giao-ly">Ban Giáo lý</a>
+        <a href="#su-kien" data-nav="su-kien">Các sự kiện</a>
+        <a href="#bau-cu" data-nav="bau-cu">Bầu cử</a>
+      </nav>
+
+      <div class="header-actions">
+        <span id="account-chip" class="account-chip" hidden></span>
+        <button id="header-auth" class="header-auth" type="button">Đăng nhập</button>
+        <button id="header-logout" class="header-auth" type="button" hidden>Đăng xuất</button>
+        <button id="menu-button" class="menu-button" type="button" aria-label="Mở danh mục" aria-expanded="false"
+          aria-controls="drawer">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </header>
+
+    <div id="drawer-backdrop" class="drawer-backdrop" hidden></div>
+    <nav id="drawer" class="drawer" aria-label="Danh mục trang" hidden inert>
+      <div class="drawer-top"><span>DANH MỤC</span><button id="close-menu" type="button" class="icon-button"
+          aria-label="Đóng danh mục">✕</button></div>
+      <a href="#trang-chu" data-nav="trang-chu">Trang chủ</a>
+      <a href="#lop-giao-ly" data-nav="lop-giao-ly">Lớp Giáo lý</a>
+      <a href="#ban-giao-ly" data-nav="ban-giao-ly">Ban Giáo lý</a>
+      <a href="#su-kien" data-nav="su-kien">Các sự kiện</a>
+      <a href="#bau-cu" data-nav="bau-cu">Bầu cử</a>
+      <div class="drawer-separator"></div>
+      <button id="drawer-auth" type="button" class="drawer-auth">Đăng nhập tài khoản</button>
+      <button id="drawer-logout" type="button" class="drawer-auth" hidden>Đăng xuất</button>
+    </nav>
+
+    <main>
+      <section id="page-trang-chu" class="page home-page" hidden>
+        <div class="home-breadcrumb"><button class="page-back" type="button" aria-label="Quay lại trang trước" title="Quay lại trang trước">←</button><span>Trang chủ</span></div>
+        <div class="home-welcome">
+          <div class="home-welcome-copy">
+            <h1>Lớp Giáo Lý Inhaxio</h1>
+            <p class="home-welcome-description">Giáo lý Inhaxio là nơi các em thiếu nhi trong cộng đoàn cùng học Lời Chúa, cầu nguyện và lớn lên trong đức tin. Qua ba lớp Chiên Con, Ấu Nhi và Thiếu Nhi, các anh chị giáo lý viên đồng hành cùng các em, gắn kết với gia đình và nuôi dưỡng tinh thần yêu thương, phục vụ.</p>
+            <a href="#ban-giao-ly" class="primary-button">Xem chi tiết</a>
+          </div>
+        </div>
+        <div class="feature-grid">
+          <a href="#lop-giao-ly" class="feature-card feature-blue"><h3>Lớp Giáo lý</h3><p>Chiên Con - Ấu Nhi - Thiếu Nhi</p></a>
+          <a href="#ban-giao-ly" class="feature-card feature-red"><h3>Ban Giáo lý</h3><p>Tổng hợp thông tin của Ban Giáo lý.</p></a>
+          <a href="#su-kien" class="feature-card feature-green"><h3>Sự kiện</h3><p>Cập nhật lịch sinh hoạt và các hoạt động của Ban Giáo lý.</p></a>
+          <a href="#bau-cu" class="feature-card feature-yellow"><h3>Bầu cử</h3><p>Bầu chọn Ban Đại diện và theo dõi kết quả bầu cử.</p></a>
+        </div>
+      </section>
+
+      <section id="page-lop-giao-ly" class="page content-page" hidden>
+        <div class="page-intro"><button class="page-back" type="button" aria-label="Quay lại trang trước" title="Quay lại trang trước">←</button><a href="#trang-chu" class="breadcrumb">Trang chủ</a><span>/</span><span>Lớp Giáo lý</span>
+          <h1>LỚP GIÁO LÝ</h1>
+        </div>
+        <div class="class-grid">
+          <a href="#chien-con" class="class-card class-card-pink"><h2>CHIÊN CON</h2><p class="class-motto">Hiền lành</p></a>
+          <a href="#au-nhi" class="class-card class-card-lime"><h2>ẤU NHI</h2><p class="class-motto">Ngoan</p></a>
+          <a href="#thieu-nhi" class="class-card class-card-blue"><h2>THIẾU NHI</h2><p class="class-motto">Hy sinh</p></a>
+        </div>
+        <a class="registration-card" href="https://docs.google.com/forms/d/e/1FAIpQLSd8ZV_BDSrn7PqBRAOFoMsmqDlAR2LhwHBN8oljJdczEzmNow/viewform" target="_blank" rel="noopener noreferrer"><div><h2>ĐĂNG KÝ HỌC GIÁO LÝ</h2><p>Đăng ký để các em cùng tham gia học và sinh hoạt.</p></div><span aria-hidden="true">↗</span></a>
+      </section>
+
+      <section id="page-class" class="page content-page" hidden>
+        <div class="page-intro"><button class="page-back" type="button" aria-label="Quay lại trang trước" title="Quay lại trang trước">←</button><a href="#trang-chu" class="breadcrumb">Trang chủ</a><span>/</span><a
+            href="#lop-giao-ly" class="breadcrumb">Lớp Giáo lý</a><span>/</span><span id="class-crumb"></span>
+          <h1 id="class-title"></h1>
+          <p id="class-description"></p>
+        </div>
+        <div class="resource-panel">
+          <div><span class="eyebrow">TÀI LIỆU LỚP HỌC</span>
+            <h2>Giáo án</h2>
+            <p id="class-help">Các bài học và tài liệu đồng hành cùng lớp.</p>
+          </div><a id="class-link" class="primary-button" href="#" target="_blank" rel="noopener noreferrer" hidden>Mở tài liệu lớp <span aria-hidden="true">↗</span></a><span id="class-empty" class="empty-label" hidden>Chưa gắn
+            liên kết</span>
+        </div>
+
+      </section>
+
+      <section id="page-ban-giao-ly" class="page content-page" hidden>
+        <div class="page-intro"><button class="page-back" type="button" aria-label="Quay lại trang trước" title="Quay lại trang trước">←</button><a href="#trang-chu" class="breadcrumb">Trang chủ</a><span>/</span><span>Ban Giáo
+            lý</span>
+          <h1>Ban Giáo lý</h1>
+          
+        </div>
+        <div class="ban-about">
+          <h2>ĐỒNG HÀNH CÙNG CÁC EM</h2>
+          <p>Ban Giáo lý quy tụ các anh chị giáo lý viên và huynh trưởng cùng đồng hành với thiếu nhi trong cộng đoàn Công giáo Việt Nam tại Inhaxio, Tokyo. Các lớp Chiên Con, Ấu Nhi và Thiếu Nhi giúp các em từng bước tìm hiểu Lời Chúa, tập cầu nguyện và sống đức tin trong đời thường.</p>
+          <p>Bên cạnh những giờ học, các em được tham gia sinh hoạt chung, các dịp lễ và hoạt động của cộng đoàn. Ban phối hợp với quý cha, quý sơ và phụ huynh để chăm sóc đời sống đức tin của các em, nuôi dưỡng lòng yêu thương và tinh thần phục vụ.</p>
+        </div>
+        <div class="resource-panel">
+          <div><span class="eyebrow">THÔNG TIN NỘI BỘ</span>
+            <h2>Tổng hợp thông tin của Ban</h2>
+            <p>Cùng kết nối, chia sẻ và chuẩn bị các hoạt động dành cho các em.</p>
+          </div><a id="ban-link" class="primary-button" hidden target="_blank" rel="noopener noreferrer">Xem thông tin Ban Giáo lý</a>
+        </div>
+        <a class="registration-card" href="https://docs.google.com/forms/d/e/1FAIpQLSeYKQPOyLJb2ZZSW-aSAr9D_IC4daOXKkHkCHnwUeUVkEloZg/viewform" target="_blank" rel="noopener noreferrer">
+          <div><h2>ĐĂNG KÝ HUYNH TRƯỞNG – GIÁO LÝ VIÊN</h2><p>Cùng đồng hành, hướng dẫn và phục vụ các em trong hành trình đức tin.</p></div><span aria-hidden="true">↗</span>
+        </a>
+      </section>
+
+      <section id="page-su-kien" class="page content-page" hidden>
+<div class="page-intro"><button class="page-back" type="button" aria-label="Quay lại trang trước">←</button><a href="#trang-chu" class="breadcrumb">Trang chủ</a><span>/ Sự kiện</span><h1>SỰ KIỆN</h1></div>
+<div class="events-toolbar"><span></span><button id="add-event" class="primary-button" type="button" hidden>＋ Thêm sự kiện</button></div>
+<div id="events-list"></div>
+</section>
+
+
+      
+
+      <section id="page-quan-tri" class="page content-page" hidden>
+        <div class="page-intro"><button class="page-back" type="button" aria-label="Quay lại trang trước" title="Quay lại trang trước">←</button><a href="#trang-chu" class="breadcrumb">Trang chủ</a><span>/</span><span>Quản
+            trị</span><span class="eyebrow">DÀNH CHO QUẢN TRỊ VIÊN</span>
+          <h1>Quản lý liên kết</h1>
+          <p>Dán liên kết Google Sheets cho từng lớp và cho Ban Giáo lý. Có thể để trống rồi bổ sung sau.</p>
+        </div>
+        <form id="links-form" class="admin-panel">
+          <label>Giáo án Chiên Con<input name="chien_con" type="url"
+              placeholder="https://docs.google.com/spreadsheets/..."></label>
+          <label>Giáo án Ấu Nhi<input name="au_nhi" type="url"
+              placeholder="https://docs.google.com/spreadsheets/..."></label>
+          <label>Giáo án Thiếu Nhi<input name="thieu_nhi" type="url"
+              placeholder="https://docs.google.com/spreadsheets/..."></label>
+          <label>Tổng hợp Ban Giáo lý<input name="ban_giao_ly" type="url"
+              placeholder="https://docs.google.com/spreadsheets/..."></label>
+          <button type="submit" class="primary-button">Lưu liên kết</button>
+        </form>
+        <div class="gentle-note">Tài khoản thường được xem các trang và sự kiện. Chỉ tài khoản quản trị được sửa liên
+          kết và sự kiện. Quyền chi tiết có thể thay đổi ở phiên bản sau.</div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-brand"><img src="assets/logo-inhaxio.jpg" alt=""><span>GIÁO LÝ INHAXIO<small>Cùng học hỏi ·
+            Cùng lớn lên</small></span></div><span>Đoàn Thiếu Nhi Thánh Thể Việt Nam · Giáo xứ Thánh Inhaxio,
+        Tokyo</span>
+    </footer>
+  </div>
+
+  <dialog id="auth-dialog" class="app-dialog">
+    <form id="auth-form" method="dialog"><button type="button" class="dialog-close" data-close-dialog
+        aria-label="Đóng">✕</button><span class="eyebrow">CÙNG KẾT NỐI</span>
+      <h2 id="auth-title">Đăng nhập</h2>
+      <p id="auth-subtitle">Sử dụng tài khoản Giáo lý Inhaxio của bạn.</p>
+      <div id="auth-name-row" hidden><label>Họ và tên<input id="auth-name" name="name" autocomplete="name"
+            maxlength="80"></label></div><label>Tên tài khoản<input id="auth-username" name="username" type="text" autocapitalize="none" spellcheck="false" pattern="[A-Za-z0-9_]{3,40}"
+          autocomplete="username" required minlength="3" maxlength="40"></label><label>Mật khẩu<input id="auth-password"
+          name="password" type="password" autocomplete="current-password" required minlength="8"></label>
+      <p id="auth-error" class="form-error" role="alert" hidden></p><button id="auth-submit" type="submit"
+        class="primary-button full-width">Đăng nhập</button><button id="auth-switch" type="button"
+        class="text-button">Chưa có tài khoản? Tạo tài khoản người dùng</button>
+    </form>
+  </dialog>
+
+  <dialog id="event-dialog" class="app-dialog"><form id="event-form">
+<div class="ev-dialog-top"><button type="button" data-close-dialog aria-label="Đóng cửa sổ" title="Đóng">✕</button></div>
+<h2 id="event-title">THÊM SỰ KIỆN</h2><input id="event-id" type="hidden">
+<fieldset><legend>THÔNG TIN CHUNG</legend>
+<label>Tên sự kiện<input id="event-name" required maxlength="120"></label>
+<label>Giới thiệu ngắn<textarea id="event-description" maxlength="2000"></textarea></label>
+</fieldset>
+<fieldset><legend>THỜI GIAN – ĐỊA ĐIỂM</legend>
+<label><input id="event-unknown" type="checkbox"> Chưa chốt ngày</label>
+<label>Năm<input id="event-year" type="number" min="2000" max="2100" required></label>
+<div class="ev-datetime"><label>Bắt đầu — ngày<input id="event-date" type="date"></label><label>Giờ Nhật Bản<select id="event-date-hour" aria-label="Giờ Bắt đầu"></select></label><label>Phút<select id="event-date-minute" aria-label="Phút Bắt đầu"></select></label></div>
+<div class="ev-datetime"><label>Kết thúc (không bắt buộc) — ngày<input id="event-end" type="date"></label><label>Giờ Nhật Bản<select id="event-end-hour" aria-label="Giờ Kết thúc (không bắt buộc)"></select></label><label>Phút<select id="event-end-minute" aria-label="Phút Kết thúc (không bắt buộc)"></select></label></div>
+<label>Địa điểm<input id="event-location" maxlength="160"></label>
+</fieldset>
+<fieldset><legend>NỘI DUNG CHƯƠNG TRÌNH</legend>
+<label>Thông tin chi tiết<textarea id="event-content" rows="5" maxlength="15000"></textarea></label>
+<label>Lịch trình<textarea id="event-schedule" rows="5" maxlength="10000" placeholder="13:00 — Đón tiếp"></textarea></label></fieldset>
+
+<fieldset><legend>CÁC HẠNG MỤC</legend><p>Đặt tên khối, ghi chú và thêm các liên kết tệp trên Drive.</p><div id="event-blocks"></div><button type="button" id="event-add-block">＋ Thêm hạng mục</button></fieldset>
+<p id="event-error" class="form-error" role="alert" hidden></p>
+<div class="ev-actions"><button type="button" data-close-dialog>Hủy</button><button type="submit" value="published" class="primary-button" id="event-publish">Đăng sự kiện</button></div>
+</form></dialog>
+
+  
+  
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+</body>
+
+</html>
