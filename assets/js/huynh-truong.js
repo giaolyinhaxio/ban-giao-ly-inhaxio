@@ -9,8 +9,11 @@ const STAFF_CLASS_LABELS = {
 function staffClassLabel(value){return STAFF_CLASS_LABELS[value]||value;}
 function staffClassValue(label){return STAFF_CLASSES.find(value=>staffClassLabel(value)===label)||label;}
 
+let staffMoving=false, staffIdentityEpoch=0;
 let staffEpoch=0, staffRows=[], staffImport=[], staffEditing=null;
 function clearStaff(){
+ staffIdentityEpoch++;
+ for(const id of ['staff-add','staff-import-open','staff-reload']){const b=document.getElementById(id);if(b)b.disabled=false;}
  staffEpoch++; staffRows=[];staffImport=[];staffEditing=null;
  document.querySelector('#staff-body')?.replaceChildren();
  document.querySelector('#staff-preview')?.replaceChildren();
@@ -31,15 +34,37 @@ async function staffCall(path,body,method='POST'){
 }
 function staffDraw(){
  const body=$('#staff-body');body.replaceChildren();
- $('#staff-count').textContent=staffRows.length+' người';
+ $('#staff-count').textContent=staffRows.length+' thành viên';
  if(!staffRows.length){body.append(textElement('p','','Chưa có Huynh trưởng – Giáo lý viên.'));return;}
+ const admin=state.user?.role==='admin';
  const wrap=textElement('div','staff-table-wrap',''),table=document.createElement('table');
+ const headers=['STT','Tên Thánh','Họ tên','Phụ trách','Sinh nhật',...(admin?['Thao tác']:[])];
  const head=table.createTHead().insertRow();
- ['Tên Thánh','Họ tên','Phụ trách','Sinh nhật',...(state.user?.role==='admin'?['Chỉnh sửa']:[])].forEach(t=>{const th=textElement('th','',t);th.scope='col';head.append(th);});
+ headers.forEach(t=>{const th=textElement('th','',t);th.scope='col';head.append(th);});
  const tb=table.createTBody();
- staffRows.forEach(r=>{const tr=tb.insertRow();[r.saint_name,r.full_name,r.assignments.map(staffClassLabel).join(' · '),r.birth_day?String(r.birth_day).padStart(2,'0')+'/'+String(r.birth_month).padStart(2,'0'):'—'].forEach(t=>tr.append(textElement('td','',t)));
- if(state.user?.role==='admin'){const td=tr.insertCell(),b=staffButton('✎',()=>staffOpen(r),'staff-icon');b.setAttribute('aria-label','Sửa '+r.full_name);b.title='Chỉnh sửa';td.append(b);}});
+ staffRows.forEach((r,index)=>{
+ const tr=tb.insertRow();
+ const values=[String(index+1),r.saint_name||'—',r.full_name,'',r.birth_day?String(r.birth_day).padStart(2,'0')+'/'+String(r.birth_month).padStart(2,'0'):'—'];
+ values.forEach((value,i)=>{const td=textElement('td','staff-col-'+i,value);td.dataset.label=headers[i];tr.append(td);
+ if(i===3){const tags=textElement('div','staff-tags','');r.assignments.forEach(v=>{const tag=textElement('span','staff-class-tag',staffClassLabel(v));tag.dataset.group=String(STAFF_CLASSES.indexOf(v));tags.append(tag);});if(!r.assignments.length)tags.textContent='—';td.append(tags);}});
+ if(admin){const td=tr.insertCell();td.dataset.label='Thao tác';td.className='staff-actions-cell';const actions=textElement('div','staff-row-actions','');
+ const edit=staffButton('✎',()=>staffOpen(r),'staff-icon');edit.title='Sửa thông tin';edit.setAttribute('aria-label','Sửa '+r.full_name);edit.disabled=staffMoving;actions.append(edit);
+ for(const direction of [-1,1]){const label=direction<0?'Đưa lên':'Đưa xuống';const b=staffButton(direction<0?'↑':'↓',()=>staffMove(r.id,direction),'staff-icon');b.title=label;b.setAttribute('aria-label',label+' '+r.full_name);b.dataset.member=r.id;b.dataset.direction=String(direction);b.disabled=staffMoving||(direction<0?index===0:index===staffRows.length-1);actions.append(b);}
+ td.append(actions);}
+ });
  wrap.append(table);body.append(wrap);
+}
+async function staffMove(id,direction){
+ if(staffMoving||state.user?.role!=='admin')return;
+ const index=staffRows.findIndex(r=>r.id===id),neighbor=staffRows[index+direction];if(index<0||!neighbor)return;
+ const epoch=staffEpoch,identity=staffIdentityEpoch;staffMoving=true;staffDraw();
+ for(const id of ['staff-add','staff-import-open','staff-reload'])$('#'+id).disabled=true;
+ try{
+ await staffCall('rpc/giaoly_staff_move',{p_id:id,p_neighbor:neighbor.id,p_direction:direction});
+ if(epoch!==staffEpoch)return;
+ await renderStaff();notify('Đã lưu thứ tự danh sách.');
+ }catch(e){if(epoch===staffEpoch){notify(e.message);await renderStaff();}}
+ finally{staffMoving=false;if(identity===staffIdentityEpoch){for(const id of ['staff-add','staff-import-open','staff-reload'])$('#'+id).disabled=false;}if(identity===staffIdentityEpoch&&state.user&&$('#staff-body table')){staffDraw();const button=[...document.querySelectorAll('[data-member]')].find(b=>b.dataset.member===id&&b.dataset.direction===String(direction));if(button&&!button.disabled)button.focus({preventScroll:true});}}
 }
 async function renderStaff(){
  const epoch=++staffEpoch, allowed=!!state.user,admin=state.user?.role==='admin';
@@ -48,7 +73,7 @@ async function renderStaff(){
  $('#staff-body').textContent='Đang tải danh sách…';
  try{
  let rows=[],offset=0;
- while(true){const page=await staffCall('giaoly_staff?select=id,saint_name,full_name,assignments,birth_day,birth_month,updated_at&order=full_name.asc,id.asc&limit=500&offset='+offset,undefined,'GET');if(epoch!==staffEpoch)return;rows.push(...page);if(page.length<500)break;offset+=500;}
+ while(true){const page=await staffCall('giaoly_staff?select=id,saint_name,full_name,assignments,birth_day,birth_month,updated_at,sort_order&order=sort_order.asc,id.asc&limit=500&offset='+offset,undefined,'GET');if(epoch!==staffEpoch)return;rows.push(...page);if(page.length<500)break;offset+=500;}
  staffRows=rows;staffDraw();
  }catch(e){if(epoch===staffEpoch){$('#staff-body').textContent=e.message;$('#staff-body').append(staffButton('Thử lại',renderStaff));}}
 }

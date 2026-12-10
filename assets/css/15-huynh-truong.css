@@ -26,3 +26,47 @@
 #page-huynh-truong .staff-panel-heading{align-items:center}
 #page-huynh-truong .staff-heading-actions{margin-left:auto}
 @media(max-width:600px){.staff-entry-card h2{font-size:1.1rem}}
+
+/* Danh sách gọn, phân biệt rõ tên và lớp phụ trách. */
+#page-huynh-truong .page-intro{max-width:none;margin-bottom:24px}
+#page-huynh-truong .page-intro h1{font-family:Arial,sans-serif;font-size:clamp(1.35rem,2.4vw,2rem);line-height:1.4;margin:24px auto 0;max-width:100%;letter-spacing:0}
+#page-huynh-truong .staff-panel{background:#fff;padding:clamp(14px,2.2vw,26px);margin:0;border-color:#dbe5ef}
+#page-huynh-truong .staff-panel-heading{margin-bottom:20px;gap:12px;flex-wrap:wrap}
+#staff-count{color:#61738a;font-size:.95rem;white-space:nowrap}
+.staff-top-actions{display:flex;gap:10px;align-items:center;margin-left:auto}
+#page-huynh-truong .staff-heading-actions{flex-direction:row;gap:10px}
+#page-huynh-truong .staff-top-actions .primary-button,#page-huynh-truong .staff-top-actions .secondary-button{font-size:.95rem;padding:11px 16px;min-height:42px;border-radius:10px}
+.staff-table-wrap table{min-width:780px;font-size:.95rem;line-height:1.5}
+.staff-table-wrap th{background:#f0f5fb;color:#526780;font-size:.85rem;font-weight:600;padding:12px}
+.staff-table-wrap td{padding:14px 12px;vertical-align:middle;border-color:#e9eef4}
+.staff-table-wrap tbody tr:nth-child(even){background:#fafcfe}
+.staff-table-wrap tbody tr:hover{background:#f4f8fd}
+.staff-col-0{width:42px;color:#8090a3;text-align:center!important}
+.staff-col-1{color:#607189}
+.staff-col-2{font-weight:600;min-width:180px}
+.staff-col-4{white-space:nowrap;font-variant-numeric:tabular-nums}
+.staff-tags{display:flex;flex-wrap:wrap;gap:6px}
+.staff-class-tag{display:inline-block;border-radius:7px;padding:4px 8px;font-size:.85rem;background:#f1f3f6;color:#536073}
+.staff-class-tag[data-group="0"]{background:#fff0f5;color:#964769}
+.staff-class-tag[data-group="1"]{background:#eff7e5;color:#52702f}
+.staff-class-tag[data-group="2"]{background:#eaf3ff;color:#346697}
+.staff-class-tag[data-group="3"]{background:#fff4d9;color:#8a6826}
+.staff-row-actions{display:flex;gap:5px;white-space:nowrap}
+.staff-row-actions .staff-icon,.staff-top-actions>.staff-icon{font-size:1.1rem;width:36px;height:38px;padding:0;border-radius:8px;background:#fff;border-color:#dce5ef}
+.staff-icon:disabled{opacity:.3;cursor:default}
+.staff-icon:focus-visible{outline:2px solid #1e64b2;outline-offset:2px}
+@media(max-width:700px){
+ #page-huynh-truong .page-intro h1{font-size:1.35rem;margin-top:20px}
+ .staff-table-wrap table{min-width:0;display:block}.staff-table-wrap thead{display:none}.staff-table-wrap tbody{display:grid;gap:12px}
+ .staff-table-wrap tr{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:14px;background:#fff!important;border:1px solid #e0e8f1;border-radius:12px}
+ .staff-table-wrap td{padding:0;border:0;display:block}
+ .staff-table-wrap .staff-col-0{display:none}
+ .staff-table-wrap .staff-col-1{grid-column:1/-1;font-size:.85rem}
+ .staff-table-wrap .staff-col-2{grid-column:1/-1;font-size:1.05rem;min-width:0}
+ .staff-table-wrap .staff-col-3{grid-column:1/-1}
+ .staff-table-wrap .staff-col-4{align-self:center;color:#61738a;font-size:.9rem}
+ .staff-col-4:before{content:'Sinh nhật: '}
+ .staff-actions-cell{justify-self:end}
+ .staff-row-actions .staff-icon{width:40px;height:40px}
+ #page-huynh-truong .staff-top-actions .primary-button,#page-huynh-truong .staff-top-actions .secondary-button{padding:9px 11px;font-size:.85rem}
+}
