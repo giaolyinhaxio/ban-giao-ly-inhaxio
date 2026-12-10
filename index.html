@@ -23,7 +23,7 @@
   <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png?v=1">
   <meta name="apple-mobile-web-app-title" content="Giáo Lý Inhaxio">
   <link rel="manifest" href="assets/site.webmanifest?v=1">
-  <link rel="stylesheet" href="assets/css/15-huynh-truong.css?v=1">
+  <link rel="stylesheet" href="assets/css/15-huynh-truong.css?v=2">
 </head>
 
 <body>
@@ -130,10 +130,21 @@
             <p>Cùng kết nối, chia sẻ và chuẩn bị các hoạt động dành cho các em.</p>
           </div><a id="ban-link" class="primary-button" hidden target="_blank" rel="noopener noreferrer">Xem thông tin Ban Giáo lý</a>
         </div>
+        <section class="staff-panel" aria-labelledby="staff-title">
+          <div class="staff-panel-heading">
+            <h2 id="staff-title">DANH SÁCH HUYNH TRƯỞNG – GIÁO LÝ VIÊN</h2>
+            <div id="staff-admin" class="staff-heading-actions" hidden>
+              <button type="button" id="staff-import-open" class="secondary-button">Nhập CSV</button>
+              <button type="button" id="staff-add" class="primary-button" aria-label="Thêm Huynh trưởng – Giáo lý viên">+ Thêm</button>
+            </div>
+          </div>
+          <div class="staff-toolbar"><span id="staff-count"></span><button type="button" id="staff-reload" class="secondary-button">Tải lại danh sách</button></div>
+          <div id="staff-body" aria-live="polite"></div>
+        </section>
         <a class="registration-card" href="https://docs.google.com/forms/d/e/1FAIpQLSeYKQPOyLJb2ZZSW-aSAr9D_IC4daOXKkHkCHnwUeUVkEloZg/viewform" target="_blank" rel="noopener noreferrer">
           <div><h2>ĐĂNG KÝ HUYNH TRƯỞNG – GIÁO LÝ VIÊN</h2><p>Cùng đồng hành, hướng dẫn và phục vụ các em trong hành trình đức tin.</p></div><span aria-hidden="true">↗</span>
         </a>
-      <section class="staff-panel" aria-labelledby="staff-title"><h2 id="staff-title">DANH SÁCH HUYNH TRƯỞNG – GIÁO LÝ VIÊN</h2><div class="staff-toolbar"><span id="staff-count"></span><button type="button" id="staff-reload" class="secondary-button">Tải lại danh sách</button><div id="staff-admin" hidden><button type="button" id="staff-add" class="primary-button">Thêm thành viên</button> <button type="button" id="staff-import-open" class="secondary-button">Nhập CSV</button></div></div><div id="staff-body" aria-live="polite"></div></section>
+      
 </section>
 
       <section id="page-su-kien" class="page content-page" hidden>
