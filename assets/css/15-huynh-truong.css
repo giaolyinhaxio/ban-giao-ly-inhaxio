@@ -89,3 +89,8 @@
 @media(max-width:700px){.child-entry-grid{grid-template-columns:1fr}.roster-hint{display:none}.roster-controls .staff-top-actions{flex-wrap:wrap}.roster-page .staff-top-actions button{font-size:.85rem;padding:9px 11px}}
 
 .staff-dialog input[type=radio]{width:auto;accent-color:#194e89}
+
+.roster-page .staff-col-4:before,#class-children .staff-col-4:before{content:none}
+@media(max-width:700px){.roster-page .staff-col-4:before,#class-children .staff-col-4:before{content:'Ngày sinh: '}.child-dialog .staff-birthday{flex-wrap:wrap}.child-dialog .staff-birthday label{min-width:80px}}
+
+@media(max-width:700px){.roster-page .staff-col-4,#class-children .staff-col-4{white-space:normal}}
