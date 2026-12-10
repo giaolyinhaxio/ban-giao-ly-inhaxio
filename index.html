@@ -11,7 +11,7 @@
   <link rel="stylesheet" href="assets/app.css?v=staff1">
   <script src="assets/config.js" defer></script>
   <script src="assets/js/cloud.js" defer></script>
-  <script src="assets/js/chung.js?v=staff1" defer></script>
+  <script src="assets/js/chung.js?v=staff3" defer></script>
   <script src="assets/js/lop-giao-ly.js?v=staff1" defer></script>
   <script src="assets/js/su-kien.js?v=staff1" defer></script>
   <script src="assets/js/quan-tri.js?v=staff1" defer></script>
@@ -23,7 +23,7 @@
   <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png?v=1">
   <meta name="apple-mobile-web-app-title" content="Giáo Lý Inhaxio">
   <link rel="manifest" href="assets/site.webmanifest?v=1">
-  <link rel="stylesheet" href="assets/css/15-huynh-truong.css?v=2">
+  <link rel="stylesheet" href="assets/css/15-huynh-truong.css?v=3">
 </head>
 
 <body>
@@ -130,22 +130,35 @@
             <p>Cùng kết nối, chia sẻ và chuẩn bị các hoạt động dành cho các em.</p>
           </div><a id="ban-link" class="primary-button" hidden target="_blank" rel="noopener noreferrer">Xem thông tin Ban Giáo lý</a>
         </div>
-        <section class="staff-panel" aria-labelledby="staff-title">
-          <div class="staff-panel-heading">
-            <h2 id="staff-title">DANH SÁCH HUYNH TRƯỞNG – GIÁO LÝ VIÊN</h2>
-            <div id="staff-admin" class="staff-heading-actions" hidden>
-              <button type="button" id="staff-import-open" class="secondary-button">Nhập CSV</button>
-              <button type="button" id="staff-add" class="primary-button" aria-label="Thêm Huynh trưởng – Giáo lý viên">+ Thêm</button>
-            </div>
-          </div>
-          <div class="staff-toolbar"><span id="staff-count"></span><button type="button" id="staff-reload" class="secondary-button">Tải lại danh sách</button></div>
-          <div id="staff-body" aria-live="polite"></div>
-        </section>
+        <a class="staff-entry-card" href="#huynh-truong">
+          <h2>DANH SÁCH HUYNH TRƯỞNG – GIÁO LÝ VIÊN</h2>
+          <span aria-hidden="true">→</span>
+        </a>
         <a class="registration-card" href="https://docs.google.com/forms/d/e/1FAIpQLSeYKQPOyLJb2ZZSW-aSAr9D_IC4daOXKkHkCHnwUeUVkEloZg/viewform" target="_blank" rel="noopener noreferrer">
           <div><h2>ĐĂNG KÝ HUYNH TRƯỞNG – GIÁO LÝ VIÊN</h2><p>Cùng đồng hành, hướng dẫn và phục vụ các em trong hành trình đức tin.</p></div><span aria-hidden="true">↗</span>
         </a>
       
 </section>
+      <section id="page-huynh-truong" class="page content-page" hidden>
+  <div class="page-intro">
+    <a class="staff-back" href="#ban-giao-ly" aria-label="Quay lại Ban Giáo lý" title="Quay lại Ban Giáo lý">←</a>
+    <a class="breadcrumb" href="#trang-chu">Trang chủ</a><span>/</span>
+    <a class="breadcrumb" href="#ban-giao-ly">Ban Giáo lý</a>
+    <h1>DANH SÁCH HUYNH TRƯỞNG – GIÁO LÝ VIÊN</h1>
+  </div>
+  <section class="staff-panel" aria-label="Danh sách Huynh trưởng – Giáo lý viên">
+    <div class="staff-panel-heading">
+      <span id="staff-count"></span>
+      <div id="staff-admin" class="staff-heading-actions" hidden>
+        <button type="button" id="staff-import-open" class="secondary-button">Nhập CSV</button>
+        <button type="button" id="staff-add" class="primary-button" aria-label="Thêm Huynh trưởng – Giáo lý viên">+ Thêm</button>
+      </div>
+    </div>
+    <div class="staff-toolbar"><button type="button" id="staff-reload" class="secondary-button">Tải lại danh sách</button></div>
+    <div id="staff-body" aria-live="polite"></div>
+  </section>
+</section>
+
 
       <section id="page-su-kien" class="page content-page" hidden>
 <div class="page-intro"><button class="page-back" type="button" aria-label="Quay lại trang trước">←</button><a href="#trang-chu" class="breadcrumb">Trang chủ</a><span>/ Sự kiện</span><h1>SỰ KIỆN</h1></div>
