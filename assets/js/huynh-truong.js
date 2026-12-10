@@ -1,5 +1,14 @@
 "use strict";
 const STAFF_CLASSES = ['Chiên Con','Ấu Nhi','Thiếu Nhi','Trưởng ban'];
+const STAFF_CLASS_LABELS = {
+ 'Chiên Con':'Lớp Chiên Con (Khai Tâm)',
+ 'Ấu Nhi':'Lớp Ấu Nhi (XTRL)',
+ 'Thiếu Nhi':'Lớp Thiếu Nhi (Thêm Sức)',
+ 'Trưởng ban':'Trưởng ban'
+};
+function staffClassLabel(value){return STAFF_CLASS_LABELS[value]||value;}
+function staffClassValue(label){return STAFF_CLASSES.find(value=>staffClassLabel(value)===label)||label;}
+
 let staffEpoch=0, staffRows=[], staffImport=[], staffEditing=null;
 function clearStaff(){
  staffEpoch++; staffRows=[];staffImport=[];staffEditing=null;
@@ -28,7 +37,7 @@ function staffDraw(){
  const head=table.createTHead().insertRow();
  ['Tên Thánh','Họ tên','Phụ trách','Sinh nhật',...(state.user?.role==='admin'?['Chỉnh sửa']:[])].forEach(t=>{const th=textElement('th','',t);th.scope='col';head.append(th);});
  const tb=table.createTBody();
- staffRows.forEach(r=>{const tr=tb.insertRow();[r.saint_name,r.full_name,r.assignments.join(' · '),r.birth_day?String(r.birth_day).padStart(2,'0')+'/'+String(r.birth_month).padStart(2,'0'):'—'].forEach(t=>tr.append(textElement('td','',t)));
+ staffRows.forEach(r=>{const tr=tb.insertRow();[r.saint_name,r.full_name,r.assignments.map(staffClassLabel).join(' · '),r.birth_day?String(r.birth_day).padStart(2,'0')+'/'+String(r.birth_month).padStart(2,'0'):'—'].forEach(t=>tr.append(textElement('td','',t)));
  if(state.user?.role==='admin'){const td=tr.insertCell(),b=staffButton('✎',()=>staffOpen(r),'staff-icon');b.setAttribute('aria-label','Sửa '+r.full_name);b.title='Chỉnh sửa';td.append(b);}});
  wrap.append(table);body.append(wrap);
 }
@@ -84,7 +93,7 @@ function staffParseCSV(text){
  return rows.map((r,i)=>{
  let errors=[];if(r.length!==4)errors.push('Cần đúng 4 cột');
  const [saint='',name='',classes='',birthday='']=r.map(v=>v.trim());
- const assignments=classes?classes.split('|').map(v=>v.trim()):[];
+ const assignments=classes?classes.split('|').map(v=>staffClassValue(v.trim())):[];
  let day=null,month=null;
  if(birthday){const match=/^(\d{1,2})\/(\d{1,2})$/.exec(birthday);if(match){day=Number(match[1]);month=Number(match[2]);}else errors.push('Sinh nhật phải là ngày/tháng');}
  if(!staffBirthday(day,month))errors.push('Ngày sinh nhật không hợp lệ');
@@ -102,7 +111,7 @@ $('#staff-file').addEventListener('change',async e=>{
  const text=new TextDecoder('utf-8',{fatal:true}).decode(await file.arrayBuffer());if(epoch!==staffEpoch)return;
  const entries=staffParseCSV(text),bad=entries.filter(r=>r.errors.length);
  $('#staff-preview').append(textElement('p','',`${entries.length} dòng · ${bad.length} dòng cần sửa. Dòng trùng dữ liệu đã có sẽ được bỏ qua.`));
- entries.forEach(v=>$('#staff-preview').append(textElement('p',v.errors.length?'staff-error':'',`Dòng ${v.line}: ${v.row.saint_name} ${v.row.full_name} · ${v.row.assignments.join(', ')} · ${v.row.birth_day?v.row.birth_day+'/'+v.row.birth_month:'—'}${v.errors.length?' — '+v.errors.join('; '):''}`)));
+ entries.forEach(v=>$('#staff-preview').append(textElement('p',v.errors.length?'staff-error':'',`Dòng ${v.line}: ${v.row.saint_name} ${v.row.full_name} · ${v.row.assignments.map(staffClassLabel).join(', ')} · ${v.row.birth_day?v.row.birth_day+'/'+v.row.birth_month:'—'}${v.errors.length?' — '+v.errors.join('; '):''}`)));
  if(!bad.length){staffImport=entries.map(v=>v.row);$('#staff-import-save').disabled=false;}
  }catch(err){if(epoch===staffEpoch)$('#staff-preview').textContent=err.message;}
 });
@@ -116,4 +125,4 @@ $('#staff-add').addEventListener('click',()=>staffOpen());
 $('#staff-import-open').addEventListener('click',()=>{if(state.user?.role!=='admin')return;staffImport=[];$('#staff-file').value='';$('#staff-preview').replaceChildren();$('#staff-import-save').disabled=true;$('#staff-import-dialog').showModal();});
 $('#staff-reload').addEventListener('click',renderStaff);
 for(const [id,max] of [['staff-day',31],['staff-month',12]])for(let i=1;i<=max;i++){const o=textElement('option','',String(i));o.value=String(i);$('#'+id).append(o);}
-STAFF_CLASSES.forEach(value=>{const label=document.createElement('label'),input=document.createElement('input');input.type='checkbox';input.name='staff-class';input.value=value;label.append(input,document.createTextNode(' '+value));$('#staff-classes').append(label);});
+STAFF_CLASSES.forEach(value=>{const label=document.createElement('label'),input=document.createElement('input');input.type='checkbox';input.name='staff-class';input.value=value;label.append(input,document.createTextNode(' '+staffClassLabel(value)));$('#staff-classes').append(label);});
