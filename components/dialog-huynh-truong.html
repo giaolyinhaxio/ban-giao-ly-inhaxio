@@ -1,0 +1,14 @@
+<dialog id="staff-edit-dialog" class="staff-dialog" aria-labelledby="staff-edit-title">
+<header><h2 id="staff-edit-title">THÊM HUYNH TRƯỞNG – GIÁO LÝ VIÊN</h2><button type="button" class="staff-icon" data-close-dialog aria-label="Đóng">×</button></header>
+<form id="staff-form" class="staff-content">
+<label>Tên Thánh<input id="staff-saint" maxlength="80" autocomplete="off"></label>
+<label>Họ tên<input id="staff-name" required maxlength="120" autocomplete="off"></label>
+<fieldset id="staff-classes"><legend>Lớp phụ trách / vai trò (có thể chọn nhiều)</legend></fieldset>
+<div class="staff-birthday"><label>Ngày sinh nhật<select id="staff-day"><option value="">Ngày</option></select></label><label>Tháng<select id="staff-month"><option value="">Tháng</option></select></label></div>
+<p id="staff-error" class="staff-error" role="alert"></p><footer><button type="button" class="secondary-button" data-close-dialog>Hủy</button><button id="staff-save" class="primary-button" type="submit">Lưu</button></footer>
+</form></dialog>
+<dialog id="staff-import-dialog" class="staff-dialog" aria-labelledby="staff-import-title"><header><h2 id="staff-import-title">NHẬP DANH SÁCH CSV</h2><button type="button" class="staff-icon" data-close-dialog aria-label="Đóng">×</button></header><div class="staff-content">
+<p>Dùng CSV UTF-8, tối đa 500 người / 1 MB. Sinh nhật: ngày/tháng. Nhiều lớp ngăn cách bằng dấu |. Dòng trùng Tên Thánh, họ tên và sinh nhật sẽ được bỏ qua.</p>
+<a href="assets/mau-huynh-truong.csv" download>Tải file CSV mẫu</a>
+<label>Chọn file CSV<input id="staff-file" type="file" accept=".csv,text/csv"></label><div id="staff-preview" class="staff-preview" aria-live="polite"></div>
+<footer><button type="button" class="secondary-button" data-close-dialog>Hủy</button><button id="staff-import-save" type="button" class="primary-button" disabled>Nhập danh sách</button></footer></div></dialog>

@@ -72,6 +72,7 @@ function route() {
   });
   if (isClass) renderClass(path);
   if (path === "su-kien") renderEvents();
+  if (path === "ban-giao-ly") renderStaff();
 
   if (path === "quan-tri") renderAdmin();
   if (!$("#drawer").inert) toggleMenu(false);
