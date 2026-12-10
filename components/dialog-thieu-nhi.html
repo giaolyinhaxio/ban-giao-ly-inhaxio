@@ -1,0 +1,15 @@
+<dialog id="child-edit-dialog" class="staff-dialog child-dialog" aria-labelledby="child-edit-title">
+<header><h2 id="child-edit-title">THÊM THIẾU NHI</h2><button type="button" class="staff-icon" data-close-dialog aria-label="Đóng">×</button></header>
+<form id="child-form" class="staff-content">
+<label>Tên Thánh<input id="child-saint" maxlength="80" autocomplete="off"></label>
+<label>Họ tên<input id="child-name" required maxlength="120" autocomplete="off"></label>
+<fieldset id="child-classes"><legend>Lớp Giáo lý (chọn một lớp)</legend></fieldset>
+<div class="staff-birthday"><label>Ngày sinh nhật<select id="child-day"><option value="">Ngày</option></select></label><label>Tháng<select id="child-month"><option value="">Tháng</option></select></label></div>
+<p id="child-error" class="staff-error" role="alert"></p><footer><button type="button" class="secondary-button" data-close-dialog>Hủy</button><button id="child-save" class="primary-button" type="submit">Lưu</button></footer>
+</form></dialog>
+<dialog id="child-import-dialog" class="staff-dialog child-dialog" aria-labelledby="child-import-title"><header><h2 id="child-import-title">NHẬP DANH SÁCH CSV</h2><button type="button" class="staff-icon" data-close-dialog aria-label="Đóng">×</button></header><div class="staff-content">
+<p>Dùng CSV UTF-8, tối đa 500 người / 1 MB. Sinh nhật: ngày/tháng. Mỗi thiếu nhi chọn một lớp. Dòng trùng Tên Thánh, họ tên và sinh nhật sẽ được bỏ qua.</p>
+<p>Lớp phụ trách: Lớp Chiên Con (Khai Tâm), Lớp Ấu Nhi (XTRL), Lớp Thiếu Nhi (Thêm Sức).</p>
+<a href="assets/mau-thieu-nhi.csv" download>Tải file CSV mẫu</a>
+<label>Chọn file CSV<input id="child-file" type="file" accept=".csv,text/csv"></label><div id="child-preview" class="staff-preview" aria-live="polite"></div>
+<footer><button type="button" class="secondary-button" data-close-dialog>Hủy</button><button id="child-import-save" type="button" class="primary-button" disabled>Nhập danh sách</button></footer></div></dialog>

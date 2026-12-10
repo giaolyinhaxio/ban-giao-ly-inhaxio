@@ -11,19 +11,20 @@
   <link rel="stylesheet" href="assets/app.css?v=staff1">
   <script src="assets/config.js" defer></script>
   <script src="assets/js/cloud.js" defer></script>
-  <script src="assets/js/chung.js?v=staff3" defer></script>
+  <script src="assets/js/chung.js?v=6" defer></script>
   <script src="assets/js/lop-giao-ly.js?v=staff1" defer></script>
   <script src="assets/js/su-kien.js?v=staff1" defer></script>
   <script src="assets/js/quan-tri.js?v=staff1" defer></script>
   <script src="assets/js/huynh-truong.js?v=5" defer></script>
-  <script src="assets/js/dang-nhap.js?v=staff1" defer></script>
+  <script src="assets/js/thieu-nhi.js?v=6" defer></script>
+  <script src="assets/js/dang-nhap.js?v=6" defer></script>
   <script src="assets/js/dieu-huong.js?v=staff1" defer></script>
   <script src="assets/app.js?v=staff1" defer></script>
   <!-- Mobile icons v1 -->
   <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png?v=1">
   <meta name="apple-mobile-web-app-title" content="Giáo Lý Inhaxio">
   <link rel="manifest" href="assets/site.webmanifest?v=1">
-  <link rel="stylesheet" href="assets/css/15-huynh-truong.css?v=5">
+  <link rel="stylesheet" href="assets/css/15-huynh-truong.css?v=6">
 </head>
 
 <body>
@@ -94,8 +95,24 @@
           <a href="#au-nhi" class="class-card class-card-lime"><h2>ẤU NHI</h2><p class="class-motto">Ngoan</p></a>
           <a href="#thieu-nhi" class="class-card class-card-blue"><h2>THIẾU NHI</h2><p class="class-motto">Hy sinh</p></a>
         </div>
+        <div class="child-entry-grid" data-children-admin hidden>
+          <a class="staff-entry-card" href="#danh-sach-thieu-nhi"><h2>DANH SÁCH THIẾU NHI</h2><span aria-hidden="true">→</span></a>
+          <a class="staff-entry-card" href="#sinh-nhat-thieu-nhi"><h2>DANH SÁCH SINH NHẬT</h2><span aria-hidden="true">→</span></a>
+        </div>
         <a class="registration-card" href="https://docs.google.com/forms/d/e/1FAIpQLSd8ZV_BDSrn7PqBRAOFoMsmqDlAR2LhwHBN8oljJdczEzmNow/viewform" target="_blank" rel="noopener noreferrer"><div><h2>ĐĂNG KÝ HỌC GIÁO LÝ</h2><p>Đăng ký để các em cùng tham gia học và sinh hoạt.</p></div><span aria-hidden="true">↗</span></a>
       </section>
+      <section id="page-danh-sach-thieu-nhi" class="page content-page roster-page" hidden>
+ <div class="page-intro"><a class="staff-back" href="#lop-giao-ly" aria-label="Quay lại Lớp Giáo lý">←</a><a class="breadcrumb" href="#trang-chu">Trang chủ</a><span>/</span><a class="breadcrumb" href="#lop-giao-ly">Lớp Giáo lý</a><h1>DANH SÁCH THIẾU NHI</h1></div>
+ <div class="roster-controls"><span id="child-count"></span><div class="staff-top-actions" id="child-admin" hidden><button type="button" id="child-reload" class="staff-icon" aria-label="Tải lại danh sách">↻</button><button type="button" id="child-import-open" class="secondary-button">Nhập CSV</button><button type="button" id="child-add" class="primary-button">+ Thêm</button></div></div>
+ <div class="roster-filter"><label for="child-filter">Lớp</label><select id="child-filter"><option value="">Tất cả lớp</option><option value="Chiên Con">Lớp Chiên Con (Khai Tâm)</option><option value="Ấu Nhi">Lớp Ấu Nhi (XTRL)</option><option value="Thiếu Nhi">Lớp Thiếu Nhi (Thêm Sức)</option></select><span class="roster-hint">Chiên Con → Ấu Nhi → Thiếu Nhi</span></div>
+ <section class="staff-panel" aria-label="Danh sách Thiếu nhi"><div id="child-body" aria-live="polite"></div></section>
+</section>
+<section id="page-sinh-nhat-thieu-nhi" class="page content-page roster-page" hidden>
+ <div class="page-intro"><a class="staff-back" href="#lop-giao-ly" aria-label="Quay lại Lớp Giáo lý">←</a><a class="breadcrumb" href="#lop-giao-ly">Lớp Giáo lý</a><h1>SINH NHẬT THIẾU NHI</h1></div>
+ <form id="child-birthday-form" class="roster-filter"><label for="child-birthday-month">Tháng sinh</label><select id="child-birthday-month" required></select><button class="primary-button" type="submit">Tìm</button><span id="birthday-child-count"></span></form>
+ <section class="staff-panel" aria-label="Danh sách sinh nhật"><div id="birthday-child-body" aria-live="polite">Chọn tháng và nhấn Tìm.</div></section>
+</section>
+
 
       <section id="page-class" class="page content-page" hidden>
         <div class="page-intro"><button class="page-back" type="button" aria-label="Quay lại trang trước" title="Quay lại trang trước">←</button><a href="#trang-chu" class="breadcrumb">Trang chủ</a><span>/</span><a
@@ -111,7 +128,7 @@
             liên kết</span>
         </div>
 
-      </section>
+      <section id="class-children" class="staff-panel" data-children-admin hidden aria-labelledby="class-children-title"><div class="staff-panel-heading"><h2 id="class-children-title">DANH SÁCH THIẾU NHI</h2><span id="class-child-count"></span></div><div id="class-child-body" aria-live="polite"></div></section></section>
 
       <section id="page-ban-giao-ly" class="page content-page" hidden>
         <div class="page-intro"><button class="page-back" type="button" aria-label="Quay lại trang trước" title="Quay lại trang trước">←</button><a href="#trang-chu" class="breadcrumb">Trang chủ</a><span>/</span><span>Ban Giáo
@@ -146,7 +163,6 @@
     <a class="breadcrumb" href="#ban-giao-ly">Ban Giáo lý</a>
     <h1>DANH SÁCH HUYNH TRƯỞNG – GIÁO LÝ VIÊN</h1>
   </div>
-  <section class="staff-panel" aria-label="Danh sách Huynh trưởng – Giáo lý viên">
     <div class="staff-panel-heading">
       <span id="staff-count"></span>
       <div class="staff-top-actions"><button type="button" id="staff-reload" class="staff-icon" title="Tải lại danh sách" aria-label="Tải lại danh sách">↻</button>
@@ -156,6 +172,7 @@
       </div>
       </div>
     </div>
+  <section class="staff-panel" aria-label="Danh sách Huynh trưởng – Giáo lý viên">
     <div id="staff-body" aria-live="polite"></div>
   </section>
 </section>
@@ -214,6 +231,22 @@
 <a href="assets/mau-huynh-truong.csv" download>Tải file CSV mẫu</a>
 <label>Chọn file CSV<input id="staff-file" type="file" accept=".csv,text/csv"></label><div id="staff-preview" class="staff-preview" aria-live="polite"></div>
 <footer><button type="button" class="secondary-button" data-close-dialog>Hủy</button><button id="staff-import-save" type="button" class="primary-button" disabled>Nhập danh sách</button></footer></div></dialog>
+
+  <dialog id="child-edit-dialog" class="staff-dialog child-dialog" aria-labelledby="child-edit-title">
+<header><h2 id="child-edit-title">THÊM THIẾU NHI</h2><button type="button" class="staff-icon" data-close-dialog aria-label="Đóng">×</button></header>
+<form id="child-form" class="staff-content">
+<label>Tên Thánh<input id="child-saint" maxlength="80" autocomplete="off"></label>
+<label>Họ tên<input id="child-name" required maxlength="120" autocomplete="off"></label>
+<fieldset id="child-classes"><legend>Lớp Giáo lý (chọn một lớp)</legend></fieldset>
+<div class="staff-birthday"><label>Ngày sinh nhật<select id="child-day"><option value="">Ngày</option></select></label><label>Tháng<select id="child-month"><option value="">Tháng</option></select></label></div>
+<p id="child-error" class="staff-error" role="alert"></p><footer><button type="button" class="secondary-button" data-close-dialog>Hủy</button><button id="child-save" class="primary-button" type="submit">Lưu</button></footer>
+</form></dialog>
+<dialog id="child-import-dialog" class="staff-dialog child-dialog" aria-labelledby="child-import-title"><header><h2 id="child-import-title">NHẬP DANH SÁCH CSV</h2><button type="button" class="staff-icon" data-close-dialog aria-label="Đóng">×</button></header><div class="staff-content">
+<p>Dùng CSV UTF-8, tối đa 500 người / 1 MB. Sinh nhật: ngày/tháng. Mỗi thiếu nhi chọn một lớp. Dòng trùng Tên Thánh, họ tên và sinh nhật sẽ được bỏ qua.</p>
+<p>Lớp phụ trách: Lớp Chiên Con (Khai Tâm), Lớp Ấu Nhi (XTRL), Lớp Thiếu Nhi (Thêm Sức).</p>
+<a href="assets/mau-thieu-nhi.csv" download>Tải file CSV mẫu</a>
+<label>Chọn file CSV<input id="child-file" type="file" accept=".csv,text/csv"></label><div id="child-preview" class="staff-preview" aria-live="polite"></div>
+<footer><button type="button" class="secondary-button" data-close-dialog>Hủy</button><button id="child-import-save" type="button" class="primary-button" disabled>Nhập danh sách</button></footer></div></dialog>
 
   <dialog id="auth-dialog" class="app-dialog">
     <form id="auth-form" method="dialog"><button type="button" class="dialog-close" data-close-dialog

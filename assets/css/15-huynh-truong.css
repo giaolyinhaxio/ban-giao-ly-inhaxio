@@ -1,5 +1,5 @@
 
-.staff-panel{background:#eef6ff;border:1px solid #cbdff5;border-radius:20px;padding:clamp(16px,3vw,32px);margin:28px 0}.staff-panel h2{text-align:center;font-size:1.35rem}.staff-toolbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:16px 0}.staff-toolbar [hidden]{display:none!important}.staff-table-wrap{overflow-x:auto;background:white;border-radius:12px}.staff-table-wrap table{border-collapse:collapse;width:100%;min-width:580px;font-size:1rem}.staff-table-wrap th,.staff-table-wrap td{padding:14px;text-align:left;border-bottom:1px solid #dce5ef}.staff-table-wrap th{background:#e3efff;white-space:nowrap}.staff-icon{font-size:1.3rem;padding:6px 12px;border:1px solid #c8dbef;border-radius:10px;background:#edf4ff;color:#1c5087;cursor:pointer}.staff-dialog{padding:0;width:min(640px,94vw);max-height:88dvh;border:1px solid #cbdff5;border-radius:18px;color:#19345b}.staff-dialog::backdrop{background:#14263c88}.staff-dialog header{position:sticky;top:0;background:white;display:flex;align-items:center;justify-content:space-between;padding:16px 20px;border-bottom:1px solid #dce5ef;z-index:2}.staff-dialog header h2{margin:0;font-size:1.15rem}.staff-dialog .staff-content{padding:20px}.staff-dialog label{display:block;margin:12px 0}.staff-dialog input:not([type=checkbox]),.staff-dialog select{font:inherit;padding:10px;border:1px solid #b7cce2;border-radius:8px;width:100%;box-sizing:border-box}.staff-dialog fieldset{border:1px solid #cbdff5;border-radius:10px;margin:16px 0}.staff-dialog input[type=checkbox]{width:auto;accent-color:#194e89}.staff-birthday{display:flex;gap:12px}.staff-birthday label{flex:1}.staff-error{color:#ac2637}.staff-preview{max-height:300px;overflow:auto;font-size:.95rem}.staff-dialog footer{display:flex;justify-content:flex-end;gap:12px;margin-top:18px}.staff-dialog button:disabled{opacity:.5;cursor:wait}
+.staff-panel{background:#eef6ff;border:1px solid #cbdff5;border-radius:20px;padding:clamp(16px,3vw,32px);margin:28px 0}.staff-panel h2{text-align:center;font-size:1.35rem}.staff-toolbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:16px 0}.staff-toolbar [hidden]{display:none!important}.staff-table-wrap{overflow-x:auto;background:white;border-radius:12px}.staff-table-wrap table{border-collapse:collapse;width:100%;min-width:580px;font-size:1rem}.staff-table-wrap th,.staff-table-wrap td{padding:14px;text-align:left;border-bottom:1px solid #dce5ef}.staff-table-wrap th{background:#e3efff;white-space:nowrap}.staff-icon{font-size:1.3rem;padding:6px 12px;border:1px solid #c8dbef;border-radius:10px;background:#edf4ff;color:#1c5087;cursor:pointer}.staff-dialog{padding:0;width:min(640px,94vw);max-height:88dvh;border:1px solid #cbdff5;border-radius:18px;color:#19345b}.staff-dialog::backdrop{background:#14263c88}.staff-dialog header{position:sticky;top:0;background:white;display:flex;align-items:center;justify-content:space-between;padding:16px 20px;border-bottom:1px solid #dce5ef;z-index:2}.staff-dialog header h2{margin:0;font-size:1.15rem}.staff-dialog .staff-content{padding:20px}.staff-dialog label{display:block;margin:12px 0}.staff-dialog input:not([type=checkbox]):not([type=radio]),.staff-dialog select{font:inherit;padding:10px;border:1px solid #b7cce2;border-radius:8px;width:100%;box-sizing:border-box}.staff-dialog fieldset{border:1px solid #cbdff5;border-radius:10px;margin:16px 0}.staff-dialog input[type=checkbox]{width:auto;accent-color:#194e89}.staff-birthday{display:flex;gap:12px}.staff-birthday label{flex:1}.staff-error{color:#ac2637}.staff-preview{max-height:300px;overflow:auto;font-size:.95rem}.staff-dialog footer{display:flex;justify-content:flex-end;gap:12px;margin-top:18px}.staff-dialog button:disabled{opacity:.5;cursor:wait}
 
 /* Ban Giáo lý: danh sách ngay dưới thông tin nội bộ. */
 .staff-panel-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:20px}
@@ -70,3 +70,22 @@
  .staff-row-actions .staff-icon{width:40px;height:40px}
  #page-huynh-truong .staff-top-actions .primary-button,#page-huynh-truong .staff-top-actions .secondary-button{padding:9px 11px;font-size:.85rem}
 }
+
+.roster-controls{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.roster-filter{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 18px;color:#526780}
+.roster-filter select{font:inherit;border:1px solid #cbd8e8;border-radius:9px;background:white;padding:10px 12px;max-width:100%}
+.roster-hint{font-size:.85rem;color:#718198}
+.roster-page .page-intro{max-width:none;margin-bottom:24px}
+.roster-page .page-intro h1{font-family:Arial,sans-serif;font-size:clamp(1.35rem,2.4vw,2rem);line-height:1.4;text-align:center;margin:24px 0}
+.roster-page .staff-panel{background:white;margin:0;padding:clamp(14px,2.2vw,26px)}
+.roster-page .staff-top-actions button{font-size:.95rem;padding:11px 16px;border-radius:10px}
+.roster-page .staff-top-actions>.staff-icon{padding:0}
+#page-huynh-truong>.staff-panel-heading{display:flex;justify-content:space-between;margin-bottom:18px}
+.child-entry-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:24px 0}
+.child-entry-grid .staff-entry-card{margin:0}
+[data-children-admin][hidden]{display:none!important}
+#class-children{margin-top:26px;background:#fff}
+#class-children h2{font:600 1.2rem Arial,sans-serif;text-align:left}
+@media(max-width:700px){.child-entry-grid{grid-template-columns:1fr}.roster-hint{display:none}.roster-controls .staff-top-actions{flex-wrap:wrap}.roster-page .staff-top-actions button{font-size:.85rem;padding:9px 11px}}
+
+.staff-dialog input[type=radio]{width:auto;accent-color:#194e89}
