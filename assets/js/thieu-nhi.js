@@ -83,7 +83,7 @@ async function renderChildren(target='#child-body',className='',month=null){
  try{
  let rows=[],offset=0;
  while(true){const page=await childCall('giaoly_children?select=id,saint_name,full_name,assignments,birth_day,birth_month,birth_year,updated_at,sort_order&order=class_rank.asc,sort_order.asc,id.asc&limit=500&offset='+offset,undefined,'GET');if(epoch!==childEpoch)return;rows.push(...page);if(page.length<500)break;offset+=500;}
- childRows=rows;const visible=rows.filter(r=>(!className||r.assignments.includes(className))&&(month===null||r.birth_month===month));if(month!==null)visible.sort((a,b)=>a.birth_day-b.birth_day||a.full_name.localeCompare(b.full_name,'vi'));if(target==='#birthday-child-body')childBirthdayGroups(visible);else if(target==='#class-child-body'){classChildRows=visible;drawClassChildren();}else childDraw(target,target==='#child-body'?null:visible,target==='#child-body');if(target==='#birthday-child-body')$('#birthday-child-count').textContent=visible.length+' thiếu nhi';
+ childRows=rows;const visible=rows.filter(r=>(!className||r.assignments.includes(className))&&(month===null||r.birth_month===month));if(month!==null)visible.sort((a,b)=>a.birth_day-b.birth_day||a.full_name.localeCompare(b.full_name,'vi'));if(target==='#birthday-child-body')childBirthdayList(visible);else if(target==='#class-child-body'){classChildRows=visible;drawClassChildren();}else childDraw(target,target==='#child-body'?null:visible,target==='#child-body');if(target==='#birthday-child-body')$('#birthday-child-count').textContent=visible.length+' thiếu nhi';
  }catch(e){if(epoch===childEpoch){$(target).textContent=e.message;$(target).append(childButton('Thử lại',()=>renderChildren(target,className,month)));}}
 }
 function childOpen(r=null){
@@ -178,13 +178,12 @@ for(let i=1;i<=12;i++){const o=textElement('option','','Tháng '+i);o.value=Stri
 $('#child-birthday-month').value=String(new Date().getMonth()+1);
 $('#child-birthday-form').addEventListener('submit',e=>{e.preventDefault();if(state.user)renderChildren('#birthday-child-body','',Number($('#child-birthday-month').value));});
 
-function childBirthdayGroups(rows){
+function childBirthdayList(rows){
  const body=$('#birthday-child-body');body.replaceChildren();
  if(!rows.length){body.textContent='Không có thiếu nhi có sinh nhật trong tháng này.';return;}
- CHILD_CLASSES.forEach(name=>{const group=rows.filter(r=>r.assignments.includes(name));if(!group.length)return;
- const section=textElement('section','birthday-group','');section.append(textElement('h2','',childClassLabel(name)+' · '+group.length+' em'));
- const target=document.createElement('div');section.append(target);body.append(section);childDraw(target,group,false);});
+ childDraw('#birthday-child-body',rows,false);
 }
+
 
 let classChildRows=[];
 function drawClassChildren(){const rows=classChildRows.filter(r=>rosterMatch(r,$('#class-child-search').value));childDraw('#class-child-body',rows,false);$('#class-child-count').textContent=$('#class-child-search').value.trim()?rows.length+' / '+classChildRows.length+' thiếu nhi':classChildRows.length+' thiếu nhi';}

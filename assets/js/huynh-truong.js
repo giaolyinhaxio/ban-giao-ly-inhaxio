@@ -162,8 +162,7 @@ async function findStaffBirthdays(){
  while(true){const page=await staffCall('giaoly_staff?select=id,saint_name,full_name,assignments,birth_day,birth_month&birth_month=eq.'+month+'&order=birth_day.asc,full_name.asc,id.asc&limit=500&offset='+offset,undefined,'GET');if(epoch!==staffBirthdayEpoch)return;rows.push(...page);if(page.length<500)break;offset+=500;}
  body.replaceChildren();$('#birthday-staff-count').textContent=rows.length+' thành viên';
  if(!rows.length){body.textContent='Không có Huynh trưởng – Giáo lý viên sinh nhật trong tháng này.';return;}
- const groupKey=r=>STAFF_CLASSES.find(c=>r.assignments.includes(c))||'Chưa phân lớp';
- [...STAFF_CLASSES,'Chưa phân lớp'].forEach(name=>{const group=rows.filter(r=>groupKey(r)===name);if(!group.length)return;const section=textElement('section','birthday-group','');section.append(textElement('h2','',staffClassLabel(name)+' · '+group.length+' người'));const target=document.createElement('div');section.append(target);body.append(section);staffDraw(target,group,false);});
+ staffDraw('#birthday-staff-body',rows,false);
  }catch(err){if(epoch===staffBirthdayEpoch){body.textContent=err.message;body.append(staffButton('Thử lại',findStaffBirthdays));}}
 }
 for(let i=1;i<=12;i++){const o=textElement('option','','Tháng '+i);o.value=String(i);$('#staff-birthday-month').append(o);}
