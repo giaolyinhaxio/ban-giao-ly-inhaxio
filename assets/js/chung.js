@@ -19,12 +19,48 @@ let electionPoll = null;
 let lastRoute = "";
 let previousPages = [];
 let returningToPage = false;
-try { previousPages = JSON.parse(sessionStorage.getItem("inhaxio-previous-pages") || "[]"); } catch {}
+try { previousPages = JSON.parse(sessionStorage.getItem("inhaxio-previous-pages") || "[]"); } catch { }
 if (!Array.isArray(previousPages)) previousPages = [];
 function goToPreviousPage() {
-  const target = previousPages.pop() || "trang-chu";
-  try { sessionStorage.setItem("inhaxio-previous-pages", JSON.stringify(previousPages)); } catch {}
-  if (target === lastRoute) return;
+  const page = lastRoute || location.hash.slice(1) || 'trang-chu';
+
+  // Chi tiết sự kiện → danh sách sự kiện.
+  if (
+    page === 'su-kien' &&
+    typeof selectedEvent !== 'undefined' &&
+    selectedEvent !== null
+  ) {
+    selectedEvent = null;
+    renderEvents();
+    return;
+  }
+
+  const parents = {
+    'huynh-truong': 'ban-giao-ly',
+    'sinh-nhat-huynh-truong': 'ban-giao-ly',
+    'so-do-ban': 'ban-giao-ly',
+
+    'chien-con': 'lop-giao-ly',
+    'au-nhi': 'lop-giao-ly',
+    'thieu-nhi': 'lop-giao-ly',
+    'danh-sach-thieu-nhi': 'lop-giao-ly',
+    'sinh-nhat-thieu-nhi': 'lop-giao-ly',
+    'lich-hoc': 'lop-giao-ly',
+
+    'danh-sach-chien-con': 'chien-con',
+    'danh-sach-au-nhi': 'au-nhi',
+    'danh-sach-thieu-nhi-lop': 'thieu-nhi',
+
+    'ban-giao-ly': 'trang-chu',
+    'lop-giao-ly': 'trang-chu',
+    'su-kien': 'trang-chu',
+    'quan-tri': 'trang-chu'
+  };
+
+  const target = parents[page] || 'trang-chu';
+
+  if (page === target) return;
+
   returningToPage = true;
   location.hash = target;
 }
@@ -53,22 +89,22 @@ function toggleMenu(open) {
 
 function route() {
   let path = location.hash.slice(1) || "trang-chu";
-  if(path==='bau-cu') {const u=window.APP_CONFIG.electionUrl;if(/^https:\/\//.test(u)){location.assign(u);return;}notify('Chưa cấu hình liên kết app Bầu cử.');path='trang-chu';}
-  const classLists=['danh-sach-chien-con','danh-sach-au-nhi','danh-sach-thieu-nhi-lop'];
+  if (path === 'bau-cu') { const u = window.APP_CONFIG.electionUrl; if (/^https:\/\//.test(u)) { location.assign(u); return; } notify('Chưa cấu hình liên kết app Bầu cử.'); path = 'trang-chu'; }
+  const classLists = ['danh-sach-chien-con', 'danh-sach-au-nhi', 'danh-sach-thieu-nhi-lop'];
   // The Thiếu Nhi class uses an explicit suffix to distinguish the all-children list.
-  if (!["lich-hoc","trang-chu","lop-giao-ly","ban-giao-ly","huynh-truong","danh-sach-thieu-nhi","sinh-nhat-thieu-nhi","sinh-nhat-huynh-truong","so-do-ban","su-kien","bau-cu","quan-tri",...classLists].includes(path) && !Object.hasOwn(classInfo,path)) path='trang-chu';
-  if (["lich-hoc","danh-sach-thieu-nhi","sinh-nhat-thieu-nhi",...classLists].includes(path) && !state.user) path='lop-giao-ly';
-  if(['sinh-nhat-huynh-truong','so-do-ban'].includes(path)&&!state.user)path='ban-giao-ly';
-  if (path==='quan-tri'&&state.user?.role!=='admin')path='trang-chu';
-  const isClass=Object.hasOwn(classInfo,path),isClassList=classLists.includes(path);
-  document.querySelectorAll('[data-staff-member]').forEach(n=>n.hidden=!state.user);
+  if (!["lich-hoc", "trang-chu", "lop-giao-ly", "ban-giao-ly", "huynh-truong", "danh-sach-thieu-nhi", "sinh-nhat-thieu-nhi", "sinh-nhat-huynh-truong", "so-do-ban", "su-kien", "bau-cu", "quan-tri", ...classLists].includes(path) && !Object.hasOwn(classInfo, path)) path = 'trang-chu';
+  if (["lich-hoc", "danh-sach-thieu-nhi", "sinh-nhat-thieu-nhi", ...classLists].includes(path) && !state.user) path = 'lop-giao-ly';
+  if (['sinh-nhat-huynh-truong', 'so-do-ban'].includes(path) && !state.user) path = 'ban-giao-ly';
+  if (path === 'quan-tri' && state.user?.role !== 'admin') path = 'trang-chu';
+  const isClass = Object.hasOwn(classInfo, path), isClassList = classLists.includes(path);
+  document.querySelectorAll('[data-staff-member]').forEach(n => n.hidden = !state.user);
   staffBirthdayEpoch++;
   clearOrg();
-  if(path==='sinh-nhat-huynh-truong'){$('#birthday-staff-body').textContent='Chọn tháng và nhấn Tìm.';$('#birthday-staff-count').textContent='';}
+  if (path === 'sinh-nhat-huynh-truong') { $('#birthday-staff-body').textContent = 'Chọn tháng và nhấn Tìm.'; $('#birthday-staff-count').textContent = ''; }
   if (lastRoute && lastRoute !== path && !returningToPage) {
     previousPages.push(lastRoute);
     previousPages = previousPages.slice(-50);
-    try { sessionStorage.setItem("inhaxio-previous-pages", JSON.stringify(previousPages)); } catch {}
+    try { sessionStorage.setItem("inhaxio-previous-pages", JSON.stringify(previousPages)); } catch { }
   }
   returningToPage = false;
   lastRoute = path;
@@ -76,11 +112,11 @@ function route() {
   document.querySelectorAll(".page").forEach((page) => { page.hidden = true; });
   $(isClass ? "#page-class" : isClassList ? "#page-danh-sach-lop" : `#page-${path}`).hidden = false;
   document.querySelectorAll("[data-nav]").forEach((link) => {
-    link.classList.toggle("active", link.dataset.nav === (isClass || isClassList || ["lich-hoc","danh-sach-thieu-nhi","sinh-nhat-thieu-nhi"].includes(path) ? "lop-giao-ly" : ["huynh-truong","sinh-nhat-huynh-truong","so-do-ban"].includes(path) ? "ban-giao-ly" : path));
+    link.classList.toggle("active", link.dataset.nav === (isClass || isClassList || ["lich-hoc", "danh-sach-thieu-nhi", "sinh-nhat-thieu-nhi"].includes(path) ? "lop-giao-ly" : ["huynh-truong", "sinh-nhat-huynh-truong", "so-do-ban"].includes(path) ? "ban-giao-ly" : path));
   });
   if (isClass) renderClass(path);
   calendarRoute(path);
-  if(path==='so-do-ban')renderOrg();
+  if (path === 'so-do-ban') renderOrg();
   if (path === "su-kien") renderEvents();
   if (path === "huynh-truong") renderStaff();
 
@@ -97,4 +133,4 @@ function textElement(tag, className, value) {
 }
 
 
-function rosterMatch(row,query){const normal=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/gi,'d').toLowerCase().trim();return normal((row.saint_name||'')+' '+row.full_name).includes(normal(query));}
+function rosterMatch(row, query) { const normal = s => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/gi, 'd').toLowerCase().trim(); return normal((row.saint_name || '') + ' ' + row.full_name).includes(normal(query)); }

@@ -109,3 +109,46 @@
 
 .roster-controls .roster-total{margin:0}.roster-search{display:flex;align-items:center;gap:10px;color:#61738a;font-size:.9rem}.roster-search input{width:min(280px,50vw);font:inherit;padding:10px 12px;border:1px solid #cbd8e8;border-radius:10px;background:white}.staff-entry-card[hidden]{display:none!important}
 @media(max-width:600px){.roster-controls{gap:12px}.roster-search{margin-left:auto}.roster-search input{width:170px;max-width:48vw}}
+
+/* Mũi tên quay lại: vùng bấm rộng hơn */
+body .page-intro > .page-back,
+body .home-breadcrumb > .page-back,
+body a.staff-back,
+body #cal-back {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  min-height: 44px;
+  box-sizing: border-box;
+  flex-shrink: 0;
+
+  padding: 0;
+  margin: 0 8px 0 0;
+  border: 1px solid #d5e2f1;
+  border-radius: 12px;
+  background: #edf4fc;
+  color: #24558c;
+  box-shadow: none;
+
+  font-size: 22px;
+  line-height: 1;
+  text-decoration: none;
+  vertical-align: middle;
+  cursor: pointer;
+}
+
+body .page-back:focus-visible,
+body a.staff-back:focus-visible,
+body #cal-back:focus-visible {
+  outline: 2px solid #2563eb;
+  outline-offset: 3px;
+}
+
+/* Trang chủ không còn mục cha để quay lại */
+body .home-breadcrumb > .page-back {
+  display: none;
+}
