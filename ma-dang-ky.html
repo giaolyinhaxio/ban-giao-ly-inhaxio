@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f9fc">
+  <title>Đăng ký · Giáo lý Inhaxio</title>
+  <link rel="icon" href="assets/logo-inhaxio.jpg">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <script src="assets/js/dang-ky-links.js?v=qr1" defer></script>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; background: #f7f9fc; color: #19365e; font: 16px/1.6 system-ui, -apple-system, sans-serif; }
+    a { color: inherit; }
+    [hidden] { display: none !important; }
+    .registration-page { width: min(100% - 40px, 1152px); margin: 24px auto 48px; flex: 1; }
+    .registration-nav { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; color: #7184a3; font-size: 14px; }
+    .registration-nav a { text-decoration: none; }
+    .registration-back { display: grid; place-items: center; flex: 0 0 44px; width: 44px; height: 44px; border: 1px solid #cdddf1; border-radius: 12px; color: #194f94; background: #edf4ff; font-size: 23px; }
+    h1 { margin: 28px auto 30px; max-width: 800px; font-size: clamp(24px, 4vw, 32px); line-height: 1.35; text-align: center; text-transform: uppercase; }
+    .registration-qr-card { max-width: 460px; margin: 0 auto; padding: 28px; border: 1px solid #d4e1f2; border-radius: 20px; background: #fff; display: grid; justify-items: center; gap: 24px; }
+    .registration-qr-card img { display: block; width: min(100%, 320px); height: auto; background: white; }
+    .registration-open { display: flex; align-items: center; justify-content: center; min-height: 48px; width: 100%; padding: 12px 18px; border-radius: 12px; background: #194f94; color: white; text-align: center; text-decoration: none; font-weight: 700; }
+    .registration-open:hover { background: #123f78; }
+    a:focus-visible { outline: 3px solid #2463b0; outline-offset: 4px; }
+    .registration-error { text-align: center; }
+    footer { padding: 20px; border-top: 1px solid #e1e9f3; text-align: center; color: #7184a3; background: #fff; font-size: 14px; }
+    footer strong { display: block; margin-bottom: 4px; color: #194f94; }
+    @media (max-width: 480px) { .registration-page { width: calc(100% - 32px); margin-top: 16px; } .registration-qr-card { padding: 20px; } }
+  </style>
+</head>
+<body>
+  <main class="registration-page">
+    <nav class="registration-nav" aria-label="Đường dẫn trang">
+      <a id="registration-back" class="registration-back" href="./#trang-chu" aria-label="Về trang chủ">←</a>
+      <a href="./#trang-chu">Trang chủ</a>
+      <span aria-hidden="true">/</span>
+      <a id="registration-parent" href="./#trang-chu">Đăng ký</a>
+    </nav>
+    <h1 id="registration-heading">Đăng ký</h1>
+    <section id="registration-card" class="registration-qr-card" aria-labelledby="registration-heading" hidden>
+      <img id="registration-image" width="540" height="540" alt="">
+      <a id="registration-open" class="registration-open" target="_blank" rel="noopener noreferrer">Mở link đăng ký ↗</a>
+    </section>
+    <p id="registration-error" class="registration-error" role="status" hidden></p>
+    <noscript><p class="registration-error">Hãy bật JavaScript để hiển thị mã QR đăng ký.</p></noscript>
+  </main>
+  <footer><strong>GIÁO LÝ INHAXIO</strong>Mọi sự cho vinh danh Thiên Chúa hơn</footer>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const key = new URLSearchParams(location.search).get('loai');
+      const entries = window.GIAOLY_REGISTRATION;
+      if (!entries || !['giao-ly', 'huynh-truong'].includes(key) || !Object.hasOwn(entries, key)) {
+        const error = document.getElementById('registration-error');
+        error.textContent = 'Chưa mở được mục đăng ký. Hãy trở về trang chủ và chọn lại ô đăng ký.';
+        error.hidden = false;
+        return;
+      }
+      const entry = entries[key];
+      const parentName = key === 'giao-ly' ? 'Lớp Giáo lý' : 'Ban Giáo lý';
+      const parentUrl = key === 'giao-ly' ? './#lop-giao-ly' : './#ban-giao-ly';
+      const back = document.getElementById('registration-back');
+      const parent = document.getElementById('registration-parent');
+      back.href = parentUrl;
+      back.setAttribute('aria-label', 'Về ' + parentName);
+      back.title = 'Về ' + parentName;
+      parent.href = parentUrl;
+      parent.textContent = parentName;
+      document.title = entry.title + ' · Giáo lý Inhaxio';
+      document.getElementById('registration-heading').textContent = entry.title;
+      const image = document.getElementById('registration-image');
+      image.src = entry.qr;
+      image.alt = 'Mã QR ' + entry.title.toLocaleLowerCase('vi');
+      document.getElementById('registration-open').href = entry.formUrl;
+      document.getElementById('registration-card').hidden = false;
+    });
+  </script>
+</body>
+</html>
