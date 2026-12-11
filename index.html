@@ -11,7 +11,7 @@
   <link rel="stylesheet" href="assets/app.css?v=staff1">
   <script src="assets/config.js" defer></script>
   <script src="assets/js/cloud.js" defer></script>
-  <script src="assets/js/chung.js?v=back2" defer></script>
+  <script src="assets/js/chung.js?v=back1" defer></script>
   <script src="assets/js/lop-giao-ly.js?v=staff1" defer></script>
   <script src="assets/js/su-kien.js?v=staff1" defer></script>
   <script src="assets/js/quan-tri.js?v=staff1" defer></script>
@@ -29,6 +29,9 @@
   <link rel="manifest" href="assets/site.webmanifest?v=1">
   <link rel="stylesheet" href="assets/css/15-huynh-truong.css?v=back1">
   <link rel="stylesheet" href="assets/css/16-so-do-ban.css?v=8">
+  <link rel="stylesheet" href="assets/css/18-dang-ky-qr.css?v=qr1">
+  <script src="assets/js/dang-ky-links.js?v=qr1" defer></script>
+  <script src="assets/js/dang-ky-qr.js?v=qr1" defer></script>
 </head>
 
 <body>
@@ -91,20 +94,39 @@
       </section>
 
       <section id="page-lop-giao-ly" class="page content-page" hidden>
-        <div class="page-intro"><button class="page-back" type="button" aria-label="Quay lại trang trước" title="Quay lại trang trước">←</button><a href="#trang-chu" class="breadcrumb">Trang chủ</a><span>/</span><span>Lớp Giáo lý</span>
-          <h1>LỚP GIÁO LÝ</h1>
-        </div>
-        <div class="class-grid">
-          <a href="#chien-con" class="class-card class-card-pink"><h2>CHIÊN CON</h2><p class="class-motto">Hiền lành</p></a>
-          <a href="#au-nhi" class="class-card class-card-lime"><h2>ẤU NHI</h2><p class="class-motto">Ngoan</p></a>
-          <a href="#thieu-nhi" class="class-card class-card-blue"><h2>THIẾU NHI</h2><p class="class-motto">Hy sinh</p></a>
-        </div>
-        <div class="child-entry-grid" data-children-admin hidden>
-          <a class="staff-entry-card" href="#danh-sach-thieu-nhi"><h2>DANH SÁCH THIẾU NHI</h2><span aria-hidden="true">→</span></a>
-          <a class="staff-entry-card" href="#sinh-nhat-thieu-nhi"><h2>DANH SÁCH SINH NHẬT</h2><span aria-hidden="true">→</span></a>
-        </div>
-        <a class="registration-card" href="https://docs.google.com/forms/d/e/1FAIpQLSd8ZV_BDSrn7PqBRAOFoMsmqDlAR2LhwHBN8oljJdczEzmNow/viewform" target="_blank" rel="noopener noreferrer"><div><h2>ĐĂNG KÝ HỌC GIÁO LÝ</h2><p>Đăng ký để các em cùng tham gia học và sinh hoạt.</p></div><span aria-hidden="true">↗</span></a>
-      </section>
+  <div class="page-intro"><button class="page-back" type="button" aria-label="Quay lại trang trước"
+      title="Quay lại trang trước">←</button><a href="#trang-chu" class="breadcrumb">Trang
+      chủ</a><span>/</span><span>Lớp Giáo lý</span>
+    <h1>LỚP GIÁO LÝ</h1>
+  </div>
+  <div class="class-grid">
+    <a href="#chien-con" class="class-card class-card-pink">
+      <h2>CHIÊN CON</h2>
+      <p class="class-motto">Hiền lành</p>
+    </a>
+    <a href="#au-nhi" class="class-card class-card-lime">
+      <h2>ẤU NHI</h2>
+      <p class="class-motto">Ngoan</p>
+    </a>
+    <a href="#thieu-nhi" class="class-card class-card-blue">
+      <h2>THIẾU NHI</h2>
+      <p class="class-motto">Hy sinh</p>
+    </a>
+  </div>
+  <div class="child-entry-grid" data-children-admin hidden>
+    <a class="staff-entry-card" href="#danh-sach-thieu-nhi">
+      <h2>DANH SÁCH THIẾU NHI</h2><span aria-hidden="true">→</span>
+    </a>
+    <a class="staff-entry-card" href="#sinh-nhat-thieu-nhi">
+      <h2>DANH SÁCH SINH NHẬT</h2><span aria-hidden="true">→</span>
+    </a>
+  </div>
+  <button class="registration-card" type="button" data-registration="giao-ly" aria-haspopup="dialog"
+    aria-controls="registration-qr-dialog">
+    <span class="registration-title">ĐĂNG KÝ HỌC GIÁO LÝ</span>
+    <span aria-hidden="true">→</span>
+  </button>
+</section>
       <section id="page-danh-sach-thieu-nhi" class="page content-page roster-page" hidden>
  <div class="roster-page-top"><nav class="roster-crumbs" aria-label="Đường dẫn"><a class="staff-back" href="#lop-giao-ly" aria-label="Quay lại Lớp Giáo lý">←</a><a class="breadcrumb" href="#trang-chu">Trang chủ</a><span>/</span><a class="breadcrumb" href="#lop-giao-ly">Lớp Giáo lý</a></nav>
  <div class="staff-top-actions"><button id="child-reload" type="button" class="staff-icon" aria-label="Tải lại danh sách" title="Tải lại danh sách">↻</button><div id="child-admin" class="staff-heading-actions" hidden><button id="child-import-open" type="button" class="secondary-button">Nhập CSV</button><button id="child-add" type="button" class="primary-button">+ Thêm</button></div></div></div>
@@ -148,32 +170,47 @@
       <a id="class-child-entry" class="staff-entry-card" href="#lop-giao-ly" data-children-admin hidden><h2>DANH SÁCH</h2><span aria-hidden="true">→</span></a></section>
 
       <section id="page-ban-giao-ly" class="page content-page" hidden>
-        <div class="page-intro"><button class="page-back" type="button" aria-label="Quay lại trang trước" title="Quay lại trang trước">←</button><a href="#trang-chu" class="breadcrumb">Trang chủ</a><span>/</span><span>Ban Giáo
-            lý</span>
-          <h1>Ban Giáo lý</h1>
-          
-        </div>
-        <div class="ban-about">
-          <h2>ĐỒNG HÀNH CÙNG CÁC EM</h2>
-          <p>Ban Giáo lý quy tụ các anh chị giáo lý viên và huynh trưởng cùng đồng hành với thiếu nhi trong cộng đoàn Công giáo Việt Nam tại Inhaxio, Tokyo. Các lớp Chiên Con, Ấu Nhi và Thiếu Nhi giúp các em từng bước tìm hiểu Lời Chúa, tập cầu nguyện và sống đức tin trong đời thường.</p>
-          <p>Bên cạnh những giờ học, các em được tham gia sinh hoạt chung, các dịp lễ và hoạt động của cộng đoàn. Ban phối hợp với quý cha, quý sơ và phụ huynh để chăm sóc đời sống đức tin của các em, nuôi dưỡng lòng yêu thương và tinh thần phục vụ.</p>
-        </div>
-        <div class="resource-panel">
-          <div><span class="eyebrow">THÔNG TIN NỘI BỘ</span>
-            <h2>Tổng hợp thông tin của Ban</h2>
-            <p>Cùng kết nối, chia sẻ và chuẩn bị các hoạt động dành cho các em.</p>
-          </div><a id="ban-link" class="primary-button" hidden target="_blank" rel="noopener noreferrer">Xem thông tin Ban Giáo lý</a>
-        </div>
-        <a class="staff-entry-card" href="#huynh-truong">
-          <h2>DANH SÁCH HUYNH TRƯỞNG – GIÁO LÝ VIÊN</h2>
-          <span aria-hidden="true">→</span>
-        </a>
-        <a class="staff-entry-card" href="#sinh-nhat-huynh-truong" data-staff-member hidden><h2>TÌM SINH NHẬT HUYNH TRƯỞNG</h2><span aria-hidden="true">→</span></a>
-        <a class="staff-entry-card" href="#so-do-ban" data-staff-member hidden><h2>SƠ ĐỒ BAN GIÁO LÝ</h2><span aria-hidden="true">→</span></a>
-        <a class="registration-card" href="https://docs.google.com/forms/d/e/1FAIpQLSeYKQPOyLJb2ZZSW-aSAr9D_IC4daOXKkHkCHnwUeUVkEloZg/viewform" target="_blank" rel="noopener noreferrer">
-          <div><h2>ĐĂNG KÝ HUYNH TRƯỞNG – GIÁO LÝ VIÊN</h2><p>Cùng đồng hành, hướng dẫn và phục vụ các em trong hành trình đức tin.</p></div><span aria-hidden="true">↗</span>
-        </a>
-      
+  <div class="page-intro"><button class="page-back" type="button" aria-label="Quay lại trang trước"
+      title="Quay lại trang trước">←</button><a href="#trang-chu" class="breadcrumb">Trang
+      chủ</a><span>/</span><span>Ban Giáo
+      lý</span>
+    <h1>Ban Giáo lý</h1>
+
+  </div>
+  <div class="ban-about">
+    <h2>ĐỒNG HÀNH CÙNG CÁC EM</h2>
+    <p>Ban Giáo lý quy tụ các anh chị giáo lý viên và huynh trưởng cùng đồng hành với thiếu nhi trong cộng đoàn Công
+      giáo Việt Nam tại Inhaxio, Tokyo. Các lớp Chiên Con, Ấu Nhi và Thiếu Nhi giúp các em từng bước tìm hiểu Lời Chúa,
+      tập cầu nguyện và sống đức tin trong đời thường.</p>
+    <p>Bên cạnh những giờ học, các em được tham gia sinh hoạt chung, các dịp lễ và hoạt động của cộng đoàn. Ban phối hợp
+      với quý cha, quý sơ và phụ huynh để chăm sóc đời sống đức tin của các em, nuôi dưỡng lòng yêu thương và tinh thần
+      phục vụ.</p>
+  </div>
+  <div class="resource-panel">
+    <div><span class="eyebrow">THÔNG TIN NỘI BỘ</span>
+      <h2>Tổng hợp thông tin của Ban</h2>
+      <p>Cùng kết nối, chia sẻ và chuẩn bị các hoạt động dành cho các em.</p>
+    </div><a id="ban-link" class="primary-button" hidden target="_blank" rel="noopener noreferrer">Xem thông tin Ban
+      Giáo lý</a>
+  </div>
+  <a class="staff-entry-card" href="#huynh-truong">
+    <h2>DANH SÁCH HUYNH TRƯỞNG – GIÁO LÝ VIÊN</h2>
+    <span aria-hidden="true">→</span>
+  </a>
+  <a class="staff-entry-card" href="#sinh-nhat-huynh-truong" data-staff-member hidden>
+    <h2>TÌM SINH NHẬT HUYNH TRƯỞNG</h2><span aria-hidden="true">→</span>
+  </a>
+  <a class="staff-entry-card" href="#so-do-ban" data-staff-member hidden>
+    <h2>SƠ ĐỒ BAN GIÁO LÝ</h2><span aria-hidden="true">→</span>
+  </a>
+  <button class="registration-card" type="button" data-registration="huynh-truong" aria-haspopup="dialog"
+    aria-controls="registration-qr-dialog">
+    <span class="registration-title">
+      ĐĂNG KÝ HUYNH TRƯỞNG – GIÁO LÝ VIÊN
+    </span>
+    <span aria-hidden="true">→</span>
+  </button>
+
 </section>
       <section id="page-huynh-truong" class="page content-page roster-page" hidden>
  <div class="roster-page-top"><nav class="roster-crumbs" aria-label="Đường dẫn"><a class="staff-back" href="#ban-giao-ly" aria-label="Quay lại Ban Giáo lý">←</a><a class="breadcrumb" href="#trang-chu">Trang chủ</a><span>/</span><a class="breadcrumb" href="#ban-giao-ly">Ban Giáo lý</a></nav>
@@ -219,7 +256,7 @@
         <div class="gentle-note">Tài khoản thường được xem các trang và sự kiện. Chỉ tài khoản quản trị được sửa liên
           kết và sự kiện. Quyền chi tiết có thể thay đổi ở phiên bản sau.</div>
       </section>
-       <section id="page-lich-hoc" class="page content-page roster-page" hidden>
+      <section id="page-lich-hoc" class="page content-page roster-page" hidden>
  <div class="roster-page-top"><nav class="roster-crumbs" aria-label="Đường dẫn"><a id="cal-back" href="#lop-giao-ly" aria-label="Quay lại">←</a><a href="#trang-chu">Trang chủ</a><span>/</span><a href="#lop-giao-ly">Lớp Giáo lý</a></nav><button id="cal-reload" type="button" class="staff-icon" aria-label="Tải lại lịch" title="Tải lại lịch">↻</button></div>
  <div class="page-intro"><h1>LỊCH HỌC GIÁO LÝ</h1></div>
  <form id="cal-filters" class="cal-filters">
