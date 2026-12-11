@@ -115,6 +115,7 @@ function route() {
     link.classList.toggle("active", link.dataset.nav === (isClass || isClassList || ["lich-hoc", "danh-sach-thieu-nhi", "sinh-nhat-thieu-nhi"].includes(path) ? "lop-giao-ly" : ["huynh-truong", "sinh-nhat-huynh-truong", "so-do-ban"].includes(path) ? "ban-giao-ly" : path));
   });
   if (isClass) renderClass(path);
+  childrenRoute(path);
   calendarRoute(path);
   if (path === 'so-do-ban') renderOrg();
   if (path === "su-kien") renderEvents();
