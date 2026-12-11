@@ -56,8 +56,8 @@ function route() {
   if(path==='bau-cu') {const u=window.APP_CONFIG.electionUrl;if(/^https:\/\//.test(u)){location.assign(u);return;}notify('Chưa cấu hình liên kết app Bầu cử.');path='trang-chu';}
   const classLists=['danh-sach-chien-con','danh-sach-au-nhi','danh-sach-thieu-nhi-lop'];
   // The Thiếu Nhi class uses an explicit suffix to distinguish the all-children list.
-  if (!["trang-chu","lop-giao-ly","ban-giao-ly","huynh-truong","danh-sach-thieu-nhi","sinh-nhat-thieu-nhi","sinh-nhat-huynh-truong","so-do-ban","su-kien","bau-cu","quan-tri",...classLists].includes(path) && !Object.hasOwn(classInfo,path)) path='trang-chu';
-  if (["danh-sach-thieu-nhi","sinh-nhat-thieu-nhi",...classLists].includes(path) && !state.user) path='lop-giao-ly';
+  if (!["lich-hoc","trang-chu","lop-giao-ly","ban-giao-ly","huynh-truong","danh-sach-thieu-nhi","sinh-nhat-thieu-nhi","sinh-nhat-huynh-truong","so-do-ban","su-kien","bau-cu","quan-tri",...classLists].includes(path) && !Object.hasOwn(classInfo,path)) path='trang-chu';
+  if (["lich-hoc","danh-sach-thieu-nhi","sinh-nhat-thieu-nhi",...classLists].includes(path) && !state.user) path='lop-giao-ly';
   if(['sinh-nhat-huynh-truong','so-do-ban'].includes(path)&&!state.user)path='ban-giao-ly';
   if (path==='quan-tri'&&state.user?.role!=='admin')path='trang-chu';
   const isClass=Object.hasOwn(classInfo,path),isClassList=classLists.includes(path);
@@ -76,10 +76,10 @@ function route() {
   document.querySelectorAll(".page").forEach((page) => { page.hidden = true; });
   $(isClass ? "#page-class" : isClassList ? "#page-danh-sach-lop" : `#page-${path}`).hidden = false;
   document.querySelectorAll("[data-nav]").forEach((link) => {
-    link.classList.toggle("active", link.dataset.nav === (isClass || isClassList || ["danh-sach-thieu-nhi","sinh-nhat-thieu-nhi"].includes(path) ? "lop-giao-ly" : ["huynh-truong","sinh-nhat-huynh-truong","so-do-ban"].includes(path) ? "ban-giao-ly" : path));
+    link.classList.toggle("active", link.dataset.nav === (isClass || isClassList || ["lich-hoc","danh-sach-thieu-nhi","sinh-nhat-thieu-nhi"].includes(path) ? "lop-giao-ly" : ["huynh-truong","sinh-nhat-huynh-truong","so-do-ban"].includes(path) ? "ban-giao-ly" : path));
   });
   if (isClass) renderClass(path);
-  childrenRoute(path);
+  calendarRoute(path);
   if(path==='so-do-ban')renderOrg();
   if (path === "su-kien") renderEvents();
   if (path === "huynh-truong") renderStaff();

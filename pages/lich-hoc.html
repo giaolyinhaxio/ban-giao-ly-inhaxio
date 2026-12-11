@@ -1,0 +1,23 @@
+<section id="page-lich-hoc" class="page content-page roster-page" hidden>
+ <div class="roster-page-top"><nav class="roster-crumbs" aria-label="Đường dẫn"><a id="cal-back" href="#lop-giao-ly" aria-label="Quay lại">←</a><a href="#trang-chu">Trang chủ</a><span>/</span><a href="#lop-giao-ly">Lớp Giáo lý</a></nav><button id="cal-reload" type="button" class="staff-icon" aria-label="Tải lại lịch" title="Tải lại lịch">↻</button></div>
+ <div class="page-intro"><h1>LỊCH HỌC GIÁO LÝ</h1></div>
+ <form id="cal-filters" class="cal-filters">
+  <label>Năm học<select id="cal-year"></select></label>
+  <label>Tháng<select id="cal-month"></select></label>
+  <label>Lớp<select id="cal-class"><option value="all">Tất cả các lớp</option><option value="chien-con">Chiên Con (Khai Tâm)</option><option value="au-nhi">Ấu Nhi (XTRL)</option><option value="thieu-nhi">Thiếu Nhi (Thêm Sức)</option></select></label>
+  <div class="cal-month-nav"><button type="button" id="cal-prev" class="staff-icon" aria-label="Tháng trước">‹</button><button type="button" id="cal-next" class="staff-icon" aria-label="Tháng sau">›</button></div>
+ </form>
+ <div id="cal-body" aria-live="polite"></div>
+</section>
+<dialog id="cal-dialog" class="staff-dialog cal-dialog" aria-labelledby="cal-edit-title">
+ <header><h2 id="cal-edit-title">SỬA LỊCH HỌC</h2><button type="button" class="staff-icon" data-close-dialog aria-label="Đóng">×</button></header>
+ <form id="cal-form" class="staff-content">
+  <p id="cal-edit-date" class="cal-edit-date"></p>
+  <p id="cal-staff-error" class="staff-error"></p>
+  <datalist id="cal-staff-options"></datalist>
+  <div id="cal-edit-rows"></div>
+  <button id="cal-add-row" type="button" class="secondary-button">+ Thêm tiết</button>
+  <p id="cal-error" role="alert" class="staff-error"></p>
+  <footer><button type="button" class="secondary-button" data-close-dialog>Hủy</button><button id="cal-save" type="submit" class="primary-button">Lưu lịch</button></footer>
+ </form>
+</dialog>
