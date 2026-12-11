@@ -20,7 +20,7 @@
   <script src="assets/js/so-do-ban.js?v=8" defer></script>
   <script src="assets/js/dang-nhap.js?v=8" defer></script>
   <script src="assets/js/dieu-huong.js?v=staff1" defer></script>
-  <script src="assets/js/lich-hoc.js?v=1" defer></script>
+  <script src="assets/js/lich-hoc.js?v=2" defer></script>
   <link rel="stylesheet" href="assets/css/17-lich-hoc.css?v=1">
   <script src="assets/app.js?v=staff1" defer></script>
   <!-- Mobile icons v1 -->
@@ -224,10 +224,9 @@
  <div class="page-intro"><h1>LỊCH HỌC GIÁO LÝ</h1></div>
  <form id="cal-filters" class="cal-filters">
   <label>Năm học<select id="cal-year"></select></label>
-  <label>Tháng<select id="cal-month"></select></label>
   <label>Lớp<select id="cal-class"><option value="all">Tất cả các lớp</option><option value="chien-con">Chiên Con (Khai Tâm)</option><option value="au-nhi">Ấu Nhi (XTRL)</option><option value="thieu-nhi">Thiếu Nhi (Thêm Sức)</option></select></label>
-  <div class="cal-month-nav"><button type="button" id="cal-prev" class="staff-icon" aria-label="Tháng trước">‹</button><button type="button" id="cal-next" class="staff-icon" aria-label="Tháng sau">›</button></div>
  </form>
+ <p id="cal-range" class="cal-empty"></p>
  <div id="cal-body" aria-live="polite"></div>
 </section>
 <dialog id="cal-dialog" class="staff-dialog cal-dialog" aria-labelledby="cal-edit-title">

@@ -3,10 +3,9 @@
  <div class="page-intro"><h1>LỊCH HỌC GIÁO LÝ</h1></div>
  <form id="cal-filters" class="cal-filters">
   <label>Năm học<select id="cal-year"></select></label>
-  <label>Tháng<select id="cal-month"></select></label>
   <label>Lớp<select id="cal-class"><option value="all">Tất cả các lớp</option><option value="chien-con">Chiên Con (Khai Tâm)</option><option value="au-nhi">Ấu Nhi (XTRL)</option><option value="thieu-nhi">Thiếu Nhi (Thêm Sức)</option></select></label>
-  <div class="cal-month-nav"><button type="button" id="cal-prev" class="staff-icon" aria-label="Tháng trước">‹</button><button type="button" id="cal-next" class="staff-icon" aria-label="Tháng sau">›</button></div>
  </form>
+ <p id="cal-range" class="cal-empty"></p>
  <div id="cal-body" aria-live="polite"></div>
 </section>
 <dialog id="cal-dialog" class="staff-dialog cal-dialog" aria-labelledby="cal-edit-title">

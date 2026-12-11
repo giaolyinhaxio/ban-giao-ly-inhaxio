@@ -7,21 +7,27 @@ function calButton(text,label,fn){const b=textElement('button','staff-icon',text
 function calDateLabel(iso){const [y,m,d]=iso.split('-');return d+'/'+m+'/'+y;}
 // Calendar dates use UTC arithmetic only; displayed values are plain dates.
 function calDates(year,month){const days=[];let ordinal=0;for(let d=1;d<=new Date(Date.UTC(year,month,0)).getUTCDate();d++){if(new Date(Date.UTC(year,month-1,d)).getUTCDay()!==0)continue;ordinal++;if([1,3,5].includes(ordinal))days.push(year+'-'+String(month).padStart(2,'0')+'-'+String(d).padStart(2,'0'));}return days;}
-function calMonths(selected){const y=Number(calEl('cal-year').value),select=calEl('cal-month');select.replaceChildren();for(let i=0;i<12;i++){const m=(8+i)%12+1,yy=y+(m<9?1:0),value=yy+'-'+String(m).padStart(2,'0');select.append(new Option(String(m).padStart(2,'0')+'/'+yy,value));}if([...select.options].some(o=>o.value===selected))select.value=selected;}
+function calSchoolDates(year){
+ const dates=[];
+ for(let month=9;month<=12;month++)dates.push(...calDates(year,month));
+ for(let month=1;month<=7;month++)dates.push(...calDates(year+1,month));
+ return dates;
+}
 function clearCalendar(){calEpoch++;calEditEpoch++;calRows=[];calEditing=null;calSaving=false;calEl('cal-body').replaceChildren();calEl('cal-edit-rows').replaceChildren();calEl('cal-staff-options').replaceChildren();if(calEl('cal-dialog').open)calEl('cal-dialog').close();}
 function calendarRoute(path){clearCalendar();document.querySelectorAll('[data-calendar-member]').forEach(n=>n.hidden=!state.user);const entry=calEl('class-calendar-entry');if(CAL_CLASSES.some(c=>c[0]===path))entry.dataset.class=path;if(path==='lich-hoc')renderCalendar();}
 async function calCall(path,body,method='POST'){const token=await cloudToken();if(!token)throw Error('Vui lòng đăng nhập lại.');return cloudFetch('/rest/v1/'+path,body,token,method);}
 async function renderCalendar(){
  const epoch=++calEpoch,body=calEl('cal-body');body.replaceChildren();
  if(!state.user){body.textContent='Đăng nhập để xem lịch học.';return;}
- const [year,month]=calEl('cal-month').value.split('-').map(Number),start=calEl('cal-month').value+'-01',end=year+'-'+String(month).padStart(2,'0')+'-'+new Date(Date.UTC(year,month,0)).getUTCDate();
+ const year=Number(calEl('cal-year').value),start=year+'-09-01',end=(year+1)+'-07-31';
+ calEl('cal-range').textContent='Từ 01/09/'+year+' đến 31/07/'+(year+1);
  body.textContent='Đang tải lịch học…';
- try{const rows=await calCall('giaoly_class_schedule?select=class_key,lesson_date,lessons,revision&lesson_date=gte.'+start+'&lesson_date=lte.'+end+'&order=lesson_date.asc,class_key.asc&limit=100',undefined,'GET');if(epoch!==calEpoch)return;calRows=rows;drawCalendar(year,month);}
+ try{const rows=await calCall('giaoly_class_schedule?select=class_key,lesson_date,lessons,revision&lesson_date=gte.'+start+'&lesson_date=lte.'+end+'&order=lesson_date.asc,class_key.asc&limit=500',undefined,'GET');if(epoch!==calEpoch)return;calRows=rows;drawCalendar(year);}
  catch(err){if(epoch===calEpoch){body.textContent='Không tải được lịch học. '+err.message;body.append(calButton('↻','Thử lại',renderCalendar));}}
 }
-function drawCalendar(year,month){
+function drawCalendar(year){
  const body=calEl('cal-body');body.replaceChildren();const choice=calEl('cal-class').value;
- for(const date of calDates(year,month)){
+ for(const date of calSchoolDates(year)){
   const card=textElement('article','cal-day',''),header=document.createElement('header');header.append(textElement('h2','','CHÚA NHẬT · '+calDateLabel(date)));card.append(header);
   for(const [key,label] of CAL_CLASSES.filter(c=>choice==='all'||c[0]===choice)){
    const section=textElement('section','cal-section','');section.dataset.class=key;const top=textElement('div','cal-section-heading','');top.append(textElement('h3','',label));
@@ -66,12 +72,9 @@ calEl('cal-add-row').addEventListener('click',()=>{if(state.user?.role==='admin'
 const calToday=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Tokyo',year:'numeric',month:'2-digit'}).formatToParts(new Date());
 const calNowYear=Number(calToday.find(x=>x.type==='year').value),calNowMonth=Number(calToday.find(x=>x.type==='month').value);
 for(let y=2020;y<=calNowYear+10;y++)calEl('cal-year').append(new Option(y+'–'+(y+1),String(y)));
-calEl('cal-year').value=String(calNowYear-(calNowMonth<9?1:0));calMonths(calNowYear+'-'+String(calNowMonth).padStart(2,'0'));
-calEl('cal-year').addEventListener('change',()=>{calMonths();clearCalendar();renderCalendar();});
-for(const id of ['cal-month','cal-class'])calEl(id).addEventListener('change',()=>{clearCalendar();renderCalendar();});
+calEl('cal-year').value=String(calNowYear-(calNowMonth<9?1:0));
+for(const id of ['cal-year','cal-class'])calEl(id).addEventListener('change',()=>{clearCalendar();renderCalendar();});
 calEl('cal-filters').addEventListener('submit',e=>e.preventDefault());calEl('cal-reload').addEventListener('click',()=>{clearCalendar();renderCalendar();});
-function calShift(delta){const [y,m]=calEl('cal-month').value.split('-').map(Number),d=new Date(Date.UTC(y,m-1+delta,1)),yy=d.getUTCFullYear(),mm=d.getUTCMonth()+1,school=yy-(mm<9?1:0);if(![...calEl('cal-year').options].some(o=>Number(o.value)===school))return;calEl('cal-year').value=String(school);calMonths(yy+'-'+String(mm).padStart(2,'0'));clearCalendar();renderCalendar();}
-calEl('cal-prev').addEventListener('click',()=>calShift(-1));calEl('cal-next').addEventListener('click',()=>calShift(1));
 // Entry cards are installed once after the static HTML is loaded.
 for(const [parent,id,choice] of [['page-lop-giao-ly','all-calendar-entry','all'],['page-class','class-calendar-entry','all']]){
  const a=textElement('a','staff-entry-card cal-entry','');a.id=id;a.href='#lich-hoc';a.dataset.calendarMember='';a.dataset.class=choice;a.hidden=true;a.append(textElement('h2','','LỊCH HỌC'),textElement('span','','→'));a.addEventListener('click',()=>{calEl('cal-class').value=a.dataset.class;calEl('cal-back').href=a.dataset.class==='all'?'#lop-giao-ly':'#'+a.dataset.class;});
