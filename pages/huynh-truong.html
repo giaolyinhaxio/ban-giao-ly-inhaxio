@@ -1,20 +1,7 @@
-<section id="page-huynh-truong" class="page content-page" hidden>
-  <div class="page-intro">
-    <a class="staff-back" href="#ban-giao-ly" aria-label="Quay lại Ban Giáo lý" title="Quay lại Ban Giáo lý">←</a>
-    <a class="breadcrumb" href="#trang-chu">Trang chủ</a><span>/</span>
-    <a class="breadcrumb" href="#ban-giao-ly">Ban Giáo lý</a>
-    <h1>DANH SÁCH HUYNH TRƯỞNG – GIÁO LÝ VIÊN</h1>
-  </div>
-    <div class="staff-panel-heading">
-      <span id="staff-count"></span>
-      <div class="staff-top-actions"><button type="button" id="staff-reload" class="staff-icon" title="Tải lại danh sách" aria-label="Tải lại danh sách">↻</button>
-      <div id="staff-admin" class="staff-heading-actions" hidden>
-        <button type="button" id="staff-import-open" class="secondary-button">Nhập CSV</button>
-        <button type="button" id="staff-add" class="primary-button" aria-label="Thêm Huynh trưởng – Giáo lý viên">+ Thêm</button>
-      </div>
-      </div>
-    </div>
-  <section class="staff-panel" aria-label="Danh sách Huynh trưởng – Giáo lý viên">
-    <div id="staff-body" aria-live="polite"></div>
-  </section>
+<section id="page-huynh-truong" class="page content-page roster-page" hidden>
+ <div class="roster-page-top"><nav class="roster-crumbs" aria-label="Đường dẫn"><a class="staff-back" href="#ban-giao-ly" aria-label="Quay lại Ban Giáo lý">←</a><a class="breadcrumb" href="#trang-chu">Trang chủ</a><span>/</span><a class="breadcrumb" href="#ban-giao-ly">Ban Giáo lý</a></nav>
+ <div class="staff-top-actions"><button id="staff-reload" type="button" class="staff-icon" aria-label="Tải lại danh sách" title="Tải lại danh sách">↻</button><div id="staff-admin" class="staff-heading-actions" hidden><button id="staff-import-open" type="button" class="secondary-button">Nhập CSV</button><button id="staff-add" type="button" class="primary-button">+ Thêm</button></div></div></div>
+ <div class="page-intro"><h1>DANH SÁCH HUYNH TRƯỞNG – GIÁO LÝ VIÊN</h1></div>
+ <div class="roster-controls"><div class="roster-total" id="staff-count"></div><label class="roster-search">Tìm tên<input id="staff-search" type="search" placeholder="Nhập tên cần tìm…" autocomplete="off"></label></div>
+ <section class="staff-panel" aria-label="Danh sách Huynh trưởng – Giáo lý viên"><div id="staff-body" aria-live="polite"></div></section>
 </section>

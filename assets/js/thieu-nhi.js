@@ -12,7 +12,7 @@ function childClassValue(label){return CHILD_CLASSES.find(value=>childClassLabel
 let childMoving=false, childIdentityEpoch=0;
 let childEpoch=0, childRows=[], childImport=[], childEditing=null;
 function clearChildren(){
- childIdentityEpoch++;
+ childIdentityEpoch++;classChildRows=[];$('#child-search').value='';$('#class-child-search').value='';
  for(const id of ['child-add','child-import-open','child-reload']){const b=document.getElementById(id);if(b)b.disabled=false;}
  childEpoch++;document.querySelectorAll('#class-child-body,#birthday-child-body').forEach(n=>n.replaceChildren());$('#class-child-count').textContent='';$('#birthday-child-count').textContent=''; childRows=[];childImport=[];childEditing=null;
  document.querySelector('#child-body')?.replaceChildren();
@@ -40,10 +40,10 @@ async function childCall(path,body,method='POST'){
  return cloudFetch('/rest/v1/'+path,body,token,method);
 }
 function childDraw(target='#child-body',rows=null,editable=true){
- const body=$(target);body.replaceChildren();
- if(!rows){const selected=$('#child-filter').value;rows=childRows.filter(r=>!selected||r.assignments.includes(selected));}
- if(target==='#child-body')$('#child-count').textContent=rows.length+' thiếu nhi';
- if(!rows.length){body.append(textElement('p','','Chưa có Thiếu nhi.'));return;}
+ const body=typeof target==='string'?$(target):target;body.replaceChildren();
+ if(!rows)rows=childRows;
+ if(target==='#child-body'){const total=rows.length;rows=rows.filter(r=>rosterMatch(r,$('#child-search').value));$('#child-count').textContent=$('#child-search').value.trim()?rows.length+' / '+total+' thiếu nhi':total+' thiếu nhi';}
+ if(!rows.length){body.append(textElement('p','','Không có thiếu nhi phù hợp.'));return;}
  const admin=editable&&state.user?.role==='admin';
  const wrap=textElement('div','staff-table-wrap',''),table=document.createElement('table');
  const headers=['STT','Tên Thánh','Họ tên','Lớp','Ngày sinh',...(admin?['Thao tác']:[])];
@@ -57,7 +57,7 @@ function childDraw(target='#child-body',rows=null,editable=true){
  if(i===3){const tags=textElement('div','staff-tags','');r.assignments.forEach(v=>{const tag=textElement('span','staff-class-tag',childClassLabel(v));tag.dataset.group=String(CHILD_CLASSES.indexOf(v));tags.append(tag);});if(!r.assignments.length)tags.textContent='—';td.append(tags);}});
  if(admin){const td=tr.insertCell();td.dataset.label='Thao tác';td.className='staff-actions-cell';const actions=textElement('div','staff-row-actions','');
  const edit=childButton('✎',()=>childOpen(r),'staff-icon');edit.title='Sửa thông tin';edit.setAttribute('aria-label','Sửa '+r.full_name);edit.disabled=childMoving;actions.append(edit);
- for(const direction of [-1,1]){const label=direction<0?'Đưa lên':'Đưa xuống';const b=childButton(direction<0?'↑':'↓',()=>childMove(r.id,direction),'staff-icon');b.title=label;b.setAttribute('aria-label',label+' '+r.full_name);b.dataset.member=r.id;b.dataset.direction=String(direction);const neighbor=rows[index+direction];b.disabled=childMoving||!neighbor||neighbor.assignments[0]!==r.assignments[0];actions.append(b);}
+ for(const direction of [-1,1]){const label=direction<0?'Đưa lên':'Đưa xuống';const b=childButton(direction<0?'↑':'↓',()=>childMove(r.id,direction),'staff-icon');b.title=label;b.setAttribute('aria-label',label+' '+r.full_name);b.dataset.member=r.id;b.dataset.direction=String(direction);const neighbor=rows[index+direction];b.disabled=childMoving||!!$('#child-search').value.trim()||!neighbor||neighbor.assignments[0]!==r.assignments[0];actions.append(b);}
  td.append(actions);}
  });
  wrap.append(table);body.append(wrap);
@@ -76,13 +76,14 @@ async function childMove(id,direction){
 }
 async function renderChildren(target='#child-body',className='',month=null){
  const epoch=++childEpoch, allowed=!!state.user,admin=state.user?.role==='admin';
+ if(target==='#class-child-body'){classChildRows=[];$('#class-child-count').textContent='';}
  $('#child-admin').hidden=!admin;$('#child-count').textContent='';$(target).replaceChildren();
  if(!allowed){$(target).textContent='Đăng nhập để xem danh sách này.';return;}
  $(target).textContent='Đang tải danh sách…';
  try{
  let rows=[],offset=0;
  while(true){const page=await childCall('giaoly_children?select=id,saint_name,full_name,assignments,birth_day,birth_month,birth_year,updated_at,sort_order&order=class_rank.asc,sort_order.asc,id.asc&limit=500&offset='+offset,undefined,'GET');if(epoch!==childEpoch)return;rows.push(...page);if(page.length<500)break;offset+=500;}
- childRows=rows;const visible=rows.filter(r=>(!className||r.assignments.includes(className))&&(month===null||r.birth_month===month));if(month!==null)visible.sort((a,b)=>a.birth_day-b.birth_day||a.full_name.localeCompare(b.full_name,'vi'));childDraw(target,target==='#child-body'?null:visible,target==='#child-body');if(target==='#class-child-body')$('#class-child-count').textContent=visible.length+' thiếu nhi';if(target==='#birthday-child-body')$('#birthday-child-count').textContent=visible.length+' thiếu nhi';
+ childRows=rows;const visible=rows.filter(r=>(!className||r.assignments.includes(className))&&(month===null||r.birth_month===month));if(month!==null)visible.sort((a,b)=>a.birth_day-b.birth_day||a.full_name.localeCompare(b.full_name,'vi'));if(target==='#birthday-child-body')childBirthdayGroups(visible);else if(target==='#class-child-body'){classChildRows=visible;drawClassChildren();}else childDraw(target,target==='#child-body'?null:visible,target==='#child-body');if(target==='#birthday-child-body')$('#birthday-child-count').textContent=visible.length+' thiếu nhi';
  }catch(e){if(epoch===childEpoch){$(target).textContent=e.message;$(target).append(childButton('Thử lại',()=>renderChildren(target,className,month)));}}
 }
 function childOpen(r=null){
@@ -167,10 +168,25 @@ function childrenRoute(path){
  if(!state.user){clearChildren();return;}
  if(path==='danh-sach-thieu-nhi')renderChildren();
  const classes={'chien-con':'Chiên Con','au-nhi':'Ấu Nhi','thieu-nhi':'Thiếu Nhi'};
- if(classes[path])renderChildren('#class-child-body',classes[path]);
+ if(classes[path])$('#class-child-entry').href='#danh-sach-'+path+(path==='thieu-nhi'?'-lop':'');
+ const key=path==='danh-sach-thieu-nhi-lop'?'thieu-nhi':path.replace(/^danh-sach-/,'');
+ if(path!=='danh-sach-thieu-nhi'&&path.startsWith('danh-sach-')&&classes[key]){$('#class-child-search').value='';$('#class-list-back').href='#'+key;$('#class-list-label').textContent=childClassLabel(classes[key]);renderChildren('#class-child-body',classes[key]);}
  if(path==='sinh-nhat-thieu-nhi'){$('#birthday-child-body').textContent='Chọn tháng và nhấn Tìm.';$('#birthday-child-count').textContent='';}
 }
-$('#child-filter').addEventListener('change',()=>{if(state.user)childDraw();});
+
 for(let i=1;i<=12;i++){const o=textElement('option','','Tháng '+i);o.value=String(i);$('#child-birthday-month').append(o);}
 $('#child-birthday-month').value=String(new Date().getMonth()+1);
 $('#child-birthday-form').addEventListener('submit',e=>{e.preventDefault();if(state.user)renderChildren('#birthday-child-body','',Number($('#child-birthday-month').value));});
+
+function childBirthdayGroups(rows){
+ const body=$('#birthday-child-body');body.replaceChildren();
+ if(!rows.length){body.textContent='Không có thiếu nhi có sinh nhật trong tháng này.';return;}
+ CHILD_CLASSES.forEach(name=>{const group=rows.filter(r=>r.assignments.includes(name));if(!group.length)return;
+ const section=textElement('section','birthday-group','');section.append(textElement('h2','',childClassLabel(name)+' · '+group.length+' em'));
+ const target=document.createElement('div');section.append(target);body.append(section);childDraw(target,group,false);});
+}
+
+let classChildRows=[];
+function drawClassChildren(){const rows=classChildRows.filter(r=>rosterMatch(r,$('#class-child-search').value));childDraw('#class-child-body',rows,false);$('#class-child-count').textContent=$('#class-child-search').value.trim()?rows.length+' / '+classChildRows.length+' thiếu nhi':classChildRows.length+' thiếu nhi';}
+$('#child-search').addEventListener('input',()=>childDraw());
+$('#class-child-search').addEventListener('input',drawClassChildren);

@@ -54,10 +54,17 @@ function toggleMenu(open) {
 function route() {
   let path = location.hash.slice(1) || "trang-chu";
   if(path==='bau-cu') {const u=window.APP_CONFIG.electionUrl;if(/^https:\/\//.test(u)){location.assign(u);return;}notify('Chưa cấu hình liên kết app Bầu cử.');path='trang-chu';}
-  const isClass = Object.hasOwn(classInfo, path);
-  if (!["trang-chu", "lop-giao-ly", "ban-giao-ly", "huynh-truong", "danh-sach-thieu-nhi", "sinh-nhat-thieu-nhi", "su-kien", "bau-cu", "quan-tri"].includes(path) && !isClass) path = "trang-chu";
-  if (["danh-sach-thieu-nhi","sinh-nhat-thieu-nhi"].includes(path) && !state.user) path="lop-giao-ly";
-  if (path === "quan-tri" && state.user?.role !== "admin") path = "trang-chu";
+  const classLists=['danh-sach-chien-con','danh-sach-au-nhi','danh-sach-thieu-nhi-lop'];
+  // The Thiếu Nhi class uses an explicit suffix to distinguish the all-children list.
+  if (!["trang-chu","lop-giao-ly","ban-giao-ly","huynh-truong","danh-sach-thieu-nhi","sinh-nhat-thieu-nhi","sinh-nhat-huynh-truong","so-do-ban","su-kien","bau-cu","quan-tri",...classLists].includes(path) && !Object.hasOwn(classInfo,path)) path='trang-chu';
+  if (["danh-sach-thieu-nhi","sinh-nhat-thieu-nhi",...classLists].includes(path) && !state.user) path='lop-giao-ly';
+  if(['sinh-nhat-huynh-truong','so-do-ban'].includes(path)&&!state.user)path='ban-giao-ly';
+  if (path==='quan-tri'&&state.user?.role!=='admin')path='trang-chu';
+  const isClass=Object.hasOwn(classInfo,path),isClassList=classLists.includes(path);
+  document.querySelectorAll('[data-staff-member]').forEach(n=>n.hidden=!state.user);
+  staffBirthdayEpoch++;
+  clearOrg();
+  if(path==='sinh-nhat-huynh-truong'){$('#birthday-staff-body').textContent='Chọn tháng và nhấn Tìm.';$('#birthday-staff-count').textContent='';}
   if (lastRoute && lastRoute !== path && !returningToPage) {
     previousPages.push(lastRoute);
     previousPages = previousPages.slice(-50);
@@ -67,12 +74,13 @@ function route() {
   lastRoute = path;
 
   document.querySelectorAll(".page").forEach((page) => { page.hidden = true; });
-  $(isClass ? "#page-class" : `#page-${path}`).hidden = false;
+  $(isClass ? "#page-class" : isClassList ? "#page-danh-sach-lop" : `#page-${path}`).hidden = false;
   document.querySelectorAll("[data-nav]").forEach((link) => {
-    link.classList.toggle("active", link.dataset.nav === (isClass || ["danh-sach-thieu-nhi","sinh-nhat-thieu-nhi"].includes(path) ? "lop-giao-ly" : path === "huynh-truong" ? "ban-giao-ly" : path));
+    link.classList.toggle("active", link.dataset.nav === (isClass || isClassList || ["danh-sach-thieu-nhi","sinh-nhat-thieu-nhi"].includes(path) ? "lop-giao-ly" : ["huynh-truong","sinh-nhat-huynh-truong","so-do-ban"].includes(path) ? "ban-giao-ly" : path));
   });
   if (isClass) renderClass(path);
   childrenRoute(path);
+  if(path==='so-do-ban')renderOrg();
   if (path === "su-kien") renderEvents();
   if (path === "huynh-truong") renderStaff();
 
@@ -88,3 +96,5 @@ function textElement(tag, className, value) {
   return node;
 }
 
+
+function rosterMatch(row,query){const normal=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/gi,'d').toLowerCase().trim();return normal((row.saint_name||'')+' '+row.full_name).includes(normal(query));}

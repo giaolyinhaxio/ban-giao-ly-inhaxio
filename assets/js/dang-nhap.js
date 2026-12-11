@@ -22,7 +22,7 @@ async function refresh() {
   const version=++accountRefreshVersion;
   const incoming = await request("/api/state");
   if(version!==accountRefreshVersion)return;
-  clearStaff(); clearChildren();
+  clearStaff(); clearChildren(); clearOrg();
   Object.assign(state, incoming);
   renderAccount();
   const ban=$('#ban-link');if(ban){ban.hidden=!state.user||!state.links.ban_giao_ly;ban.removeAttribute('href');if(!ban.hidden)ban.href=state.links.ban_giao_ly;}
@@ -73,7 +73,7 @@ $("#drawer-auth").addEventListener("click", () => { toggleMenu(false); openAuth(
 $("#drawer-logout").addEventListener("click", async () => {
   toggleMenu(false);
   accountRefreshVersion++;
-  clearStaff(); clearChildren(); state.user=null; renderAccount(); route();
+  clearStaff(); clearChildren(); clearOrg(); state.user=null; renderAccount(); route();
   try { await request("/api/logout", "POST", {}); await refresh(); notify("Đã đăng xuất."); }
   catch (err) { notify(err.message); }
 });

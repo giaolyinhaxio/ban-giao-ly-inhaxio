@@ -9,10 +9,12 @@ const STAFF_CLASS_LABELS = {
 function staffClassLabel(value){return STAFF_CLASS_LABELS[value]||value;}
 function staffClassValue(label){return STAFF_CLASSES.find(value=>staffClassLabel(value)===label)||label;}
 
+let staffBirthdayEpoch=0;
 let staffMoving=false, staffIdentityEpoch=0;
 let staffEpoch=0, staffRows=[], staffImport=[], staffEditing=null;
 function clearStaff(){
- staffIdentityEpoch++;
+ staffBirthdayEpoch++;$('#birthday-staff-body').replaceChildren();$('#birthday-staff-count').textContent='';
+ staffIdentityEpoch++;$('#staff-search').value='';
  for(const id of ['staff-add','staff-import-open','staff-reload']){const b=document.getElementById(id);if(b)b.disabled=false;}
  staffEpoch++; staffRows=[];staffImport=[];staffEditing=null;
  document.querySelector('#staff-body')?.replaceChildren();
@@ -32,24 +34,24 @@ async function staffCall(path,body,method='POST'){
  const token=await cloudToken();if(!token)throw Error('Vui lòng đăng nhập lại.');
  return cloudFetch('/rest/v1/'+path,body,token,method);
 }
-function staffDraw(){
- const body=$('#staff-body');body.replaceChildren();
- $('#staff-count').textContent=staffRows.length+' thành viên';
- if(!staffRows.length){body.append(textElement('p','','Chưa có Huynh trưởng – Giáo lý viên.'));return;}
- const admin=state.user?.role==='admin';
+function staffDraw(target='#staff-body',rows=staffRows,editable=true){
+ const body=typeof target==='string'?$(target):target;body.replaceChildren();
+ if(target==='#staff-body'){const total=rows.length;rows=rows.filter(r=>rosterMatch(r,$('#staff-search').value));$('#staff-count').textContent=$('#staff-search').value.trim()?rows.length+' / '+total+' thành viên':total+' thành viên';}
+ if(!rows.length){body.append(textElement('p','',$('#staff-search').value.trim()?'Không tìm thấy tên phù hợp.':'Chưa có Huynh trưởng – Giáo lý viên.'));return;}
+ const admin=editable&&state.user?.role==='admin';
  const wrap=textElement('div','staff-table-wrap',''),table=document.createElement('table');
  const headers=['STT','Tên Thánh','Họ tên','Phụ trách','Sinh nhật',...(admin?['Thao tác']:[])];
  const head=table.createTHead().insertRow();
  headers.forEach(t=>{const th=textElement('th','',t);th.scope='col';head.append(th);});
  const tb=table.createTBody();
- staffRows.forEach((r,index)=>{
+ rows.forEach((r,index)=>{
  const tr=tb.insertRow();
  const values=[String(index+1),r.saint_name||'—',r.full_name,'',r.birth_day?String(r.birth_day).padStart(2,'0')+'/'+String(r.birth_month).padStart(2,'0'):'—'];
  values.forEach((value,i)=>{const td=textElement('td','staff-col-'+i,value);td.dataset.label=headers[i];tr.append(td);
  if(i===3){const tags=textElement('div','staff-tags','');r.assignments.forEach(v=>{const tag=textElement('span','staff-class-tag',staffClassLabel(v));tag.dataset.group=String(STAFF_CLASSES.indexOf(v));tags.append(tag);});if(!r.assignments.length)tags.textContent='—';td.append(tags);}});
  if(admin){const td=tr.insertCell();td.dataset.label='Thao tác';td.className='staff-actions-cell';const actions=textElement('div','staff-row-actions','');
  const edit=staffButton('✎',()=>staffOpen(r),'staff-icon');edit.title='Sửa thông tin';edit.setAttribute('aria-label','Sửa '+r.full_name);edit.disabled=staffMoving;actions.append(edit);
- for(const direction of [-1,1]){const label=direction<0?'Đưa lên':'Đưa xuống';const b=staffButton(direction<0?'↑':'↓',()=>staffMove(r.id,direction),'staff-icon');b.title=label;b.setAttribute('aria-label',label+' '+r.full_name);b.dataset.member=r.id;b.dataset.direction=String(direction);b.disabled=staffMoving||(direction<0?index===0:index===staffRows.length-1);actions.append(b);}
+ for(const direction of [-1,1]){const label=direction<0?'Đưa lên':'Đưa xuống';const b=staffButton(direction<0?'↑':'↓',()=>staffMove(r.id,direction),'staff-icon');b.title=label;b.setAttribute('aria-label',label+' '+r.full_name);b.dataset.member=r.id;b.dataset.direction=String(direction);b.disabled=staffMoving||!!$('#staff-search').value.trim()||(direction<0?index===0:index===rows.length-1);actions.append(b);}
  td.append(actions);}
  });
  wrap.append(table);body.append(wrap);
@@ -151,3 +153,21 @@ $('#staff-import-open').addEventListener('click',()=>{if(state.user?.role!=='adm
 $('#staff-reload').addEventListener('click',renderStaff);
 for(const [id,max] of [['staff-day',31],['staff-month',12]])for(let i=1;i<=max;i++){const o=textElement('option','',String(i));o.value=String(i);$('#'+id).append(o);}
 STAFF_CLASSES.forEach(value=>{const label=document.createElement('label'),input=document.createElement('input');input.type='checkbox';input.name='staff-class';input.value=value;label.append(input,document.createTextNode(' '+staffClassLabel(value)));$('#staff-classes').append(label);});
+
+async function findStaffBirthdays(){
+ if(!state.user)return;
+ const epoch=++staffBirthdayEpoch,month=Number($('#staff-birthday-month').value),body=$('#birthday-staff-body');body.textContent='Đang tìm sinh nhật…';$('#birthday-staff-count').textContent='';
+ try{
+ let rows=[],offset=0;
+ while(true){const page=await staffCall('giaoly_staff?select=id,saint_name,full_name,assignments,birth_day,birth_month&birth_month=eq.'+month+'&order=birth_day.asc,full_name.asc,id.asc&limit=500&offset='+offset,undefined,'GET');if(epoch!==staffBirthdayEpoch)return;rows.push(...page);if(page.length<500)break;offset+=500;}
+ body.replaceChildren();$('#birthday-staff-count').textContent=rows.length+' thành viên';
+ if(!rows.length){body.textContent='Không có Huynh trưởng – Giáo lý viên sinh nhật trong tháng này.';return;}
+ const groupKey=r=>STAFF_CLASSES.find(c=>r.assignments.includes(c))||'Chưa phân lớp';
+ [...STAFF_CLASSES,'Chưa phân lớp'].forEach(name=>{const group=rows.filter(r=>groupKey(r)===name);if(!group.length)return;const section=textElement('section','birthday-group','');section.append(textElement('h2','',staffClassLabel(name)+' · '+group.length+' người'));const target=document.createElement('div');section.append(target);body.append(section);staffDraw(target,group,false);});
+ }catch(err){if(epoch===staffBirthdayEpoch){body.textContent=err.message;body.append(staffButton('Thử lại',findStaffBirthdays));}}
+}
+for(let i=1;i<=12;i++){const o=textElement('option','','Tháng '+i);o.value=String(i);$('#staff-birthday-month').append(o);}
+$('#staff-birthday-month').value=String(new Date().getMonth()+1);
+$('#staff-birthday-form').addEventListener('submit',e=>{e.preventDefault();findStaffBirthdays();});
+
+$('#staff-search').addEventListener('input',()=>staffDraw());

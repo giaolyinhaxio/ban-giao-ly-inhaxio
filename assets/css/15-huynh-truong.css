@@ -94,3 +94,18 @@
 @media(max-width:700px){.roster-page .staff-col-4:before,#class-children .staff-col-4:before{content:'Ngày sinh: '}.child-dialog .staff-birthday{flex-wrap:wrap}.child-dialog .staff-birthday label{min-width:80px}}
 
 @media(max-width:700px){.roster-page .staff-col-4,#class-children .staff-col-4{white-space:normal}}
+
+.roster-page-top{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:20px}
+.roster-crumbs{display:flex;align-items:center;gap:8px;flex-wrap:wrap;color:#718198;font-size:.85rem}
+.roster-crumbs a{color:inherit;text-decoration:none}
+.roster-crumbs a:hover{text-decoration:underline}
+.roster-page-top .staff-top-actions,.roster-page-top .staff-heading-actions{display:flex;align-items:center;flex-direction:row;gap:8px}
+.roster-page-top [hidden]{display:none!important}
+.roster-total{color:#61738a;font-size:.95rem;margin:0 0 16px}
+.roster-subtitle{text-align:center}
+.birthday-group+.birthday-group{margin-top:26px}
+.birthday-group h2{font:600 1.05rem Arial,sans-serif;text-align:left!important;margin:0 0 12px;color:#34557d}
+@media(max-width:600px){.roster-page-top{gap:8px;align-items:flex-start}.roster-page-top .roster-crumbs{font-size:.78rem;gap:5px;min-width:0}.roster-page-top .staff-top-actions{flex-wrap:nowrap;gap:5px;flex-shrink:0}.roster-page .roster-page-top .primary-button,.roster-page .roster-page-top .secondary-button{font-size:.75rem;padding:8px}.roster-page-top .staff-top-actions>.staff-icon{width:30px}.roster-page-top .staff-heading-actions{gap:5px}}
+
+.roster-controls .roster-total{margin:0}.roster-search{display:flex;align-items:center;gap:10px;color:#61738a;font-size:.9rem}.roster-search input{width:min(280px,50vw);font:inherit;padding:10px 12px;border:1px solid #cbd8e8;border-radius:10px;background:white}.staff-entry-card[hidden]{display:none!important}
+@media(max-width:600px){.roster-controls{gap:12px}.roster-search{margin-left:auto}.roster-search input{width:170px;max-width:48vw}}

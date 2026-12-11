@@ -1,0 +1,10 @@
+<dialog id="org-dialog" class="staff-dialog org-dialog">
+ <header><h2 id="org-edit-title">CHỈNH SỬA</h2><button class="staff-icon" type="button" data-close-dialog aria-label="Đóng">×</button></header>
+ <form id="org-form" class="staff-content">
+  <p class="org-help">Chọn người từ danh sách hoặc nhập tên trực tiếp. Thay đổi ở đây chỉ áp dụng cho sơ đồ.</p>
+  <label for="org-picker">Chọn Huynh trưởng – Giáo lý viên</label><div class="org-picker-row"><select id="org-picker"><option value="">Đang tải…</option></select><button type="button" id="org-pick-add" class="secondary-button">Thêm</button></div><p id="org-picker-error" class="staff-error"></p>
+  <div id="org-edit-rows"></div><button id="org-person-add" type="button" class="secondary-button">+ Thêm người</button>
+  <p id="org-error" class="staff-error" role="alert"></p>
+  <footer><button type="button" class="secondary-button" data-close-dialog>Hủy</button><button id="org-save" type="submit" class="primary-button">Lưu thay đổi</button></footer>
+ </form>
+</dialog>
