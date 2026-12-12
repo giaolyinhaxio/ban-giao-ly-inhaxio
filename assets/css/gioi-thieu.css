@@ -6,10 +6,10 @@ body .page-intro { max-width:none; text-align:center; margin-bottom:28px }
 body .page.content-page { padding-bottom:144px }
 body .site-footer { padding-bottom:calc(84px + env(safe-area-inset-bottom,0px)) }
 #app-parent {
-  position:fixed; z-index:15; left:max(16px,env(safe-area-inset-left,0px));
-  bottom:calc(16px + env(safe-area-inset-bottom,0px));
+  position:sticky; z-index:15; align-self:flex-start; flex:none; margin:16px 0 0 max(18px, calc((100% - 1152px)/2));
+  top:calc(10px + env(safe-area-inset-top,0px));
   width:48px; height:48px; border:1px solid #c5d9f3; padding:0;
-  border-radius:50%; background:white; color:#194f94; font:24px/1 system-ui;
+  border-radius:12px; background:#edf4ff; color:#194f94; font:24px/1 system-ui;
   box-shadow:0 4px 16px #173e7826; cursor:pointer;
 }
 #app-parent:hover { background:#edf4ff }
@@ -27,7 +27,7 @@ body .bio-screen h1 { font:700 clamp(23px,3vw,32px)/1.4 system-ui; text-align:ce
 .bio-full > p { margin:0; white-space:pre-wrap; overflow-wrap:anywhere; font-size:17px; line-height:1.85 }
 .bio-full > button { display:block; margin:24px 0 0 auto }
 .bio-editor { display:grid; gap:14px }
-.bio-editor textarea { width:100%; min-width:0; resize:vertical; padding:14px; border:1px solid #b3c9e4; border-radius:12px; font:16px/1.6 system-ui; color:#183961 }
+.bio-editor input,.bio-editor textarea { width:100%; min-width:0; resize:vertical; padding:14px; border:1px solid #b3c9e4; border-radius:12px; font:16px/1.6 system-ui; color:#183961 }
 .bio-actions { display:flex; justify-content:flex-end; gap:10px }
 .bio-full .bio-status:not(:empty) { margin-top:12px; font-size:15px; color:#8d3a33 }
 .ban-grid { display:grid; gap:16px; grid-template-columns:repeat(2,minmax(0,1fr)); grid-auto-rows:1fr }
@@ -58,7 +58,7 @@ body .bio-screen h1 { font:700 clamp(23px,3vw,32px)/1.4 system-ui; text-align:ce
     align-items:center; background:#fff; border-top:1px solid #dce6f3;
     padding:9px 16px calc(9px + env(safe-area-inset-bottom,0px));
   }
-  body #app-parent { bottom:calc(9px + env(safe-area-inset-bottom,0px)) }
+
   body #scroll-top-button,body #app-parent,body #refresh-page-button { height:46px; box-shadow:none }
   body #app-parent { width:46px }
   body .toast { bottom:calc(78px + env(safe-area-inset-bottom,0px)) }
@@ -73,4 +73,35 @@ body .bio-screen h1 { font:700 clamp(23px,3vw,32px)/1.4 system-ui; text-align:ce
 }
 @media(min-width:761px) {
   body .site-footer { padding-left:max(84px,5%); padding-right:max(164px,5%) }
+}
+
+.bio-screen h1 {overflow-wrap:anywhere}
+.bio-editor {grid-template-columns:minmax(0,1fr)}
+.bio-editor label {font-weight:600;color:#25456e}
+.bio-editor input {font-weight:600}
+.bio-editor textarea {line-height:1.65}
+.site-shell:has(#app-parent:not([hidden])) main > .page.content-page {padding-top:12px}
+#app-parent { margin-bottom:0; box-shadow:0 3px 9px #173e7812 }
+
+#page-lop-giao-ly .class-actions {
+ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); grid-auto-rows:1fr;
+ gap:16px; margin-top:24px
+}
+.class-actions .child-entry-grid:not([hidden]) {display:contents}
+.class-actions .child-entry-grid[hidden] ~ .registration-card {grid-column:1/-1}
+#page-lop-giao-ly .class-actions a:not([hidden]){
+ display:flex;align-items:center;justify-content:space-between;gap:12px;
+ min-height:104px;padding:24px 28px;margin:0;border-radius:18px;
+ border:1px solid var(--edge);background:var(--wash);color:var(--ink)
+}
+.class-actions [href="#danh-sach-thieu-nhi"] {--wash:#e1f5ea;--edge:#b6decb;--ink:#215d4b}
+.class-actions [href="#sinh-nhat-thieu-nhi"] {--wash:#ffebf1;--edge:#f5c5d6;--ink:#903453}
+.class-actions #all-calendar-entry {--wash:#fff2db;--edge:#f1d5a5;--ink:#814d17}
+.class-actions .registration-card {--wash:#efe9ff;--edge:#d6c9f4;--ink:#59408b}
+#page-lop-giao-ly .class-actions h2 {margin:0;color:inherit;font:700 clamp(16px,1.6vw,20px)/1.45 system-ui;text-align:left}
+#page-lop-giao-ly .class-actions a > span {font:400 24px/1 system-ui;color:inherit}
+#page-lop-giao-ly .class-actions a:hover {border-color:var(--ink)}
+@media(max-width:760px){
+ #page-lop-giao-ly .class-actions {grid-template-columns:1fr;gap:12px;margin-top:16px}
+ #page-lop-giao-ly .class-actions a:not([hidden]) {padding:14px 16px;min-height:80px}
 }

@@ -15,6 +15,7 @@ const GioiThieu = (() => {
     const el=document.createElement(tag);
     el.className=cls; el.textContent=label; return el;
   };
+  const titleFor = k => rows.get(k)?.title || defaults[k][0];
   const textFor = k => rows.get(k)?.content || defaults[k][1];
   const detailKey = path => path.startsWith('tieu-su-') && Object.hasOwn(defaults,path.slice(8)) ? path.slice(8) : '';
   let current='', detail='', draft=null, loading=true, saving=false;
@@ -27,20 +28,32 @@ const GioiThieu = (() => {
     if (key==='ban-giao-ly') ban.replaceWith(card);
     else pageFor(key).querySelector('.page-intro').after(card);
   }
+  const classPage=pageFor('lop-giao-ly');
+  const lists=classPage.querySelector('.child-entry-grid');
+  const calendar=classPage.querySelector('#all-calendar-entry');
+  const signup=classPage.querySelector('.registration-card');
+  if(lists && calendar && signup){
+    const grid=node('div','class-actions');
+    lists.before(grid);
+    grid.append(lists,calendar,signup);
+  }
   const back=node('button','', '←');
   back.id='app-parent';back.type='button';back.title='Quay lại';back.setAttribute('aria-label','Quay lại');
-  document.body.append(back);
+  document.querySelector('main').before(back);
   const screen=node('section','page content-page bio-screen');
   screen.id='page-tieu-su'; screen.hidden=true;
   const heading=node('h1',''), article=node('article','bio-full'), copy=node('p','');
   const edit=node('button','secondary-button','Chỉnh sửa');
   const form=node('form','bio-editor'), field=node('textarea','');
+  const titleInput=node('input',''), titleLabel=node('label','','Tiêu đề giới thiệu');
+  titleInput.id='intro-title';titleInput.type='text';titleInput.required=true;titleInput.maxLength=120;
+  titleLabel.htmlFor=titleInput.id;
   field.required=true;field.maxLength=6000;field.rows=12;field.id='intro-text';
   const label=node('label','','Nội dung giới thiệu công khai');label.htmlFor=field.id;
   const save=node('button','primary-button','Lưu'), cancel=node('button','secondary-button','Hủy');
   cancel.type='button';
   const actions=node('div','bio-actions'); actions.append(cancel,save);
-  form.append(label,field,actions);
+  form.append(titleLabel,titleInput,label,field,actions);
   const status=node('p','bio-status');status.setAttribute('role','status');
   article.append(copy,edit,form,status);screen.append(heading,article);
   document.querySelector('main').append(screen);
@@ -48,13 +61,15 @@ const GioiThieu = (() => {
   function draw() {
     for(const [key,card] of cards) {
       card.hidden = key!==current || !!detail;
+      card.querySelector('h2').textContent=titleFor(key);
+      card.setAttribute('aria-label','Đọc toàn bộ giới thiệu · '+titleFor(key));
       card.querySelector('p').textContent=textFor(key);
     }
     screen.hidden=!detail;
     back.hidden=current==='trang-chu';
     if (!detail) return;
     pageFor(detail).hidden=true;
-    heading.textContent=defaults[detail][0];
+    heading.textContent=titleFor(detail);
     copy.textContent=textFor(detail);
     form.hidden=!draft;
     copy.hidden=!!draft;
@@ -70,24 +85,26 @@ const GioiThieu = (() => {
   edit.onclick=()=>{
     if(!admin()||!rows.has(detail))return;
     draft={key:detail,revision:rows.get(detail).revision};
-    field.value=textFor(detail);draw();field.focus();
+    titleInput.value=titleFor(detail);field.value=textFor(detail);draw();titleInput.focus();
   };
   cancel.onclick=()=>{ draft=null;draw(); };
   form.onsubmit=async e=>{
     e.preventDefault();
     if(!admin()||saving||!draft)return;
+    const title=titleInput.value.trim();
+    if(!title){status.textContent='Hãy nhập tiêu đề.';titleInput.focus();return;}
     const content=field.value.trim(), item=draft;
     if(!content){status.textContent='Hãy nhập nội dung giới thiệu.';return;}
-    saving=save.disabled=cancel.disabled=field.disabled=true;
+    saving=save.disabled=cancel.disabled=titleInput.disabled=field.disabled=true;
     status.textContent='Đang lưu…';
     try {
-      const row=await cloudFetch('/rest/v1/rpc/giaoly_intro_save',{p_slug:item.key,p_content:content,p_revision:item.revision},await cloudToken());
-      if(row.slug!==item.key||!row.content)throw Error('Chưa xác nhận được thay đổi.');
+      const row=await cloudFetch('/rest/v1/rpc/giaoly_intro_title_save',{p_slug:item.key,p_title:title,p_content:content,p_revision:item.revision},await cloudToken());
+      if(row.slug!==item.key||row.title!==title||!row.content)throw Error('Chưa xác nhận được thay đổi.');
       rows.set(item.key,row);
       if(item===draft){draft=null;notify('Đã lưu giới thiệu.');}
       draw();
     } catch(err){ if(item===draft)status.textContent=err.message; }
-    finally {saving=save.disabled=cancel.disabled=field.disabled=false;}
+    finally {saving=save.disabled=cancel.disabled=titleInput.disabled=field.disabled=false;}
   };
   back.onclick=()=>{
     if(detail){location.hash=detail;return;}
@@ -99,7 +116,7 @@ const GioiThieu = (() => {
   }
   async function load(){
     try{
-      const data=await cloudFetch('/rest/v1/giaoly_intro?select=slug,content,revision',undefined,null,'GET');
+      const data=await cloudFetch('/rest/v1/giaoly_intro?select=slug,title,content,revision',undefined,null,'GET');
       for(const row of data)if(Object.hasOwn(defaults,row.slug)) rows.set(row.slug,row);
     }catch{ /* Nội dung mặc định vẫn đọc được khi không có mạng. */ }
     finally{loading=false;draw();}

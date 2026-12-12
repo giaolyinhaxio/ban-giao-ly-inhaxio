@@ -27,8 +27,8 @@
     footer { padding: 20px; border-top: 1px solid #e1e9f3; text-align: center; color: #7184a3; background: #fff; font-size: 14px; }
     footer strong { display: block; margin-bottom: 4px; color: #194f94; }
     @media (max-width: 480px) { .registration-page { width: calc(100% - 32px); margin-top: 16px; } .registration-qr-card { padding: 20px; } }
-    #registration-back { position: fixed; bottom: calc(16px + env(safe-area-inset-bottom,0px)); left: 16px; border-radius: 50%; background: white; box-shadow: 0 4px 16px #173e7826; }
-    body { padding-bottom: 72px; }
+    #registration-back { position: fixed; top: calc(12px + env(safe-area-inset-top,0px)); left: max(16px, calc((100% - 1152px)/2)); border-radius: 12px; box-shadow: 0 4px 16px #173e7826; }
+    body { padding-top: calc(26px + env(safe-area-inset-top,0px)); }
   </style>
 </head>
 <body>
