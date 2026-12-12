@@ -27,15 +27,14 @@
     footer { padding: 20px; border-top: 1px solid #e1e9f3; text-align: center; color: #7184a3; background: #fff; font-size: 14px; }
     footer strong { display: block; margin-bottom: 4px; color: #194f94; }
     @media (max-width: 480px) { .registration-page { width: calc(100% - 32px); margin-top: 16px; } .registration-qr-card { padding: 20px; } }
+    #registration-back { position: fixed; bottom: calc(16px + env(safe-area-inset-bottom,0px)); left: 16px; border-radius: 50%; background: white; box-shadow: 0 4px 16px #173e7826; }
+    body { padding-bottom: 72px; }
   </style>
 </head>
 <body>
   <main class="registration-page">
     <nav class="registration-nav" aria-label="Đường dẫn trang">
       <a id="registration-back" class="registration-back" href="./#trang-chu" aria-label="Về trang chủ">←</a>
-      <a href="./#trang-chu">Trang chủ</a>
-      <span aria-hidden="true">/</span>
-      <a id="registration-parent" href="./#trang-chu">Đăng ký</a>
     </nav>
     <h1 id="registration-heading">Đăng ký</h1>
     <section id="registration-card" class="registration-qr-card" aria-labelledby="registration-heading" hidden>
@@ -58,14 +57,11 @@
       }
       const entry = entries[key];
       const parentName = key === 'giao-ly' ? 'Lớp Giáo lý' : 'Ban Giáo lý';
-      const parentUrl = key === 'giao-ly' ? './#lop-giao-ly' : './#ban-giao-ly';
+      const parentUrl = key === 'giao-ly' ? 'index.html#lop-giao-ly' : 'index.html#ban-giao-ly';
       const back = document.getElementById('registration-back');
-      const parent = document.getElementById('registration-parent');
       back.href = parentUrl;
       back.setAttribute('aria-label', 'Về ' + parentName);
       back.title = 'Về ' + parentName;
-      parent.href = parentUrl;
-      parent.textContent = parentName;
       document.title = entry.title + ' · Giáo lý Inhaxio';
       document.getElementById('registration-heading').textContent = entry.title;
       const image = document.getElementById('registration-image');
