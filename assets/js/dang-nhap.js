@@ -1,6 +1,11 @@
 "use strict";
 let accountRefreshVersion=0;
 function renderAccount() {
+  // Clear links even when signing out on another page or while offline.
+  $("#class-link").removeAttribute("href");
+  $("#class-link").hidden = $("#class-empty").hidden = true;
+  if (!state.user) state.links = {};
+  if (state.user?.role !== "admin") $("#links-form").reset();
   $("#header-auth").hidden = !!state.user;
   $("#header-logout").hidden = !state.user;
   $("#drawer-logout").hidden = !state.user;

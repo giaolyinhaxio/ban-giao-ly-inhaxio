@@ -6,9 +6,11 @@ function renderClass(path) {
   const mottos = { "chien-con": "Hiền lành", "au-nhi": "Ngoan", "thieu-nhi": "Hy sinh" };
   $("#class-description").textContent = mottos[path];
   $("#page-class").dataset.className = path;
-  const link = state.links[info.key] || info.materialsUrl;
-  $("#class-link").hidden = !link;
-  $("#class-empty").hidden = !!link;
-  if (link) $("#class-link").href = link;
+  const link = $("#class-link");
+  link.removeAttribute("href");
+  const url = state.user && state.links?.[info.key];
+  const ready = !!url && /^https:\/\/(?:drive|docs)\.google\.com\//i.test(url);
+  link.hidden = !ready;
+  $("#class-empty").hidden = !state.user || ready;
+  if (ready) link.href = url;
 }
-

@@ -5,9 +5,9 @@ const $ = (selector) => document.querySelector(selector);
 document.querySelectorAll("[data-close-dialog]").forEach((button) => button.addEventListener("click", () => button.closest("dialog").close()));
 const state = { initialized: true, user: null, links: {}, events: [] };
 const classInfo = {
-  "chien-con": { title: "Chiên Con", description: "Những bước đầu tiên làm quen với Chúa và cộng đoàn.", key: "chien_con", materialsUrl: "https://drive.google.com/drive/folders/1mZdYIKdlgh3rO6v77OMRa1jwuwBGa08i?usp=share_link" },
-  "au-nhi": { title: "Ấu Nhi", description: "Cùng tìm hiểu, đặt câu hỏi và lớn lên trong đức tin.", key: "au_nhi", materialsUrl: "https://drive.google.com/drive/folders/1br7xLF0zghy7j3fA7uKXOxBe-zczAi4x?usp=share_link" },
-  "thieu-nhi": { title: "Thiếu Nhi", description: "Học hỏi và đem điều đã học vào cuộc sống mỗi ngày.", key: "thieu_nhi", materialsUrl: "https://drive.google.com/drive/folders/1ZxfTxryogrUajqP_exw8UraWYUahg_Yx?usp=share_link" }
+  "chien-con": { title: "Chiên Con", description: "Những bước đầu tiên làm quen với Chúa và cộng đoàn.", key: "chien_con" },
+  "au-nhi": { title: "Ấu Nhi", description: "Cùng tìm hiểu, đặt câu hỏi và lớn lên trong đức tin.", key: "au_nhi" },
+  "thieu-nhi": { title: "Thiếu Nhi", description: "Học hỏi và đem điều đã học vào cuộc sống mỗi ngày.", key: "thieu_nhi" }
 };
 let authMode = "login";
 let toastTimer;

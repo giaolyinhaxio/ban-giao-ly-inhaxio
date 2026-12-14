@@ -11,15 +11,15 @@
   <link rel="stylesheet" href="assets/app.css?v=staff1">
   <script src="assets/config.js" defer></script>
   <script src="assets/js/cloud.js?v=14" defer></script>
-  <script src="assets/js/chung.js?v=12" defer></script>
-  <script src="assets/js/lop-giao-ly.js?v=staff1" defer></script>
+  <script src="assets/js/chung.js?v=15" defer></script>
+  <script src="assets/js/lop-giao-ly.js?v=15" defer></script>
   <script src="assets/js/su-kien.js?v=staff1" defer></script>
   <script src="assets/js/quan-tri.js?v=staff1" defer></script>
   <script src="assets/js/huynh-truong.js?v=10" defer></script>
   <script src="assets/js/thieu-nhi.js?v=10" defer></script>
   <script src="assets/js/so-do-ban.js?v=8" defer></script>
-  <link rel="stylesheet" href="assets/css/ghi-nho.css?v=14">
-  <script src="assets/js/dang-nhap.js?v=14" defer></script>
+  <link rel="stylesheet" href="assets/css/ghi-nho.css?v=15">
+  <script src="assets/js/dang-nhap.js?v=15" defer></script>
   <script src="assets/js/dieu-huong.js?v=staff1" defer></script>
   <script src="assets/js/lich-hoc.js?v=back1" defer></script>
   <link rel="stylesheet" href="assets/css/17-lich-hoc.css?v=1">
@@ -32,6 +32,7 @@
   <link rel="stylesheet" href="assets/css/15-huynh-truong.css?v=back1">
   <link rel="stylesheet" href="assets/css/16-so-do-ban.css?v=8">
   <link rel="stylesheet" href="assets/css/gioi-thieu.css?v=13">
+  <link rel="stylesheet" href="assets/css/bo-loc-va-lop.css?v=15">
 </head>
 
 <body>
@@ -82,7 +83,6 @@
           <div class="home-welcome-copy">
             <h1>Lớp Giáo Lý Inhaxio</h1>
             <p class="home-welcome-description">Giáo lý Inhaxio là nơi các em thiếu nhi trong cộng đoàn cùng học Lời Chúa, cầu nguyện và lớn lên trong đức tin. Qua ba lớp Chiên Con, Ấu Nhi và Thiếu Nhi, các anh chị giáo lý viên đồng hành cùng các em, gắn kết với gia đình và nuôi dưỡng tinh thần yêu thương, phục vụ.</p>
-            <a href="#ban-giao-ly" class="primary-button">Xem chi tiết</a>
           </div>
         </div>
         <div class="feature-grid">
@@ -160,15 +160,14 @@
           <h1 id="class-title"></h1>
           <p id="class-description"></p>
         </div>
-        <div class="resource-panel">
-          <div><span class="eyebrow">TÀI LIỆU LỚP HỌC</span>
-            <h2>Giáo án</h2>
-            <p id="class-help">Các bài học và tài liệu đồng hành cùng lớp.</p>
-          </div><a id="class-link" class="primary-button" href="#" target="_blank" rel="noopener noreferrer" hidden>Mở tài liệu lớp <span aria-hidden="true">↗</span></a><span id="class-empty" class="empty-label" hidden>Chưa gắn
-            liên kết</span>
+        <a id="class-link" class="staff-entry-card" target="_blank" rel="noopener noreferrer" hidden>
+          <h2>GIÁO ÁN</h2>
+        </a>
+        <div id="class-empty" class="staff-entry-card" hidden>
+          <h2>GIÁO ÁN</h2><small>Chưa có liên kết</small>
         </div>
-
-      <a id="class-child-entry" class="staff-entry-card" href="#lop-giao-ly" data-children-admin hidden><h2>DANH SÁCH</h2><span aria-hidden="true">→</span></a></section>
+        <a id="class-child-entry" class="staff-entry-card" href="#lop-giao-ly" data-children-admin hidden><h2>DANH SÁCH</h2></a>
+      </section>
 
       <section id="page-ban-giao-ly" class="page content-page" hidden>
   <div class="page-intro"><button class="page-back" type="button" aria-label="Quay lại trang trước"
@@ -340,7 +339,7 @@
           name="password" type="password" autocomplete="current-password" required minlength="8"></label>
       <label id="auth-remember-row">
         <input type="checkbox" id="auth-remember" autocomplete="off">
-        <span>Ghi nhớ đăng nhập trong 30 ngày<small>Chỉ chọn trên thiết bị cá nhân.</small></span>
+        <span>Ghi nhớ đăng nhập</span>
       </label>
       <p id="auth-error" class="form-error" role="alert" hidden></p><button id="auth-submit" type="submit"
         class="primary-button full-width">Đăng nhập</button><button id="auth-switch" type="button"

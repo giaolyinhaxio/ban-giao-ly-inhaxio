@@ -1,0 +1,87 @@
+/* Bỏ ký hiệu trang trí, giữ nút quay lại và các nút điều khiển. */
+main .staff-entry-card > span[aria-hidden="true"],
+main .registration-card > span[aria-hidden="true"],
+main .cal-entry > span { display: none }
+#page-class > .staff-entry-card:not([hidden]) {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  box-sizing: border-box;
+  width: 100%;
+  gap: 8px;
+  min-height: 104px;
+  padding: 20px 28px;
+  margin: 16px 0 0;
+  border: 1px solid var(--edge);
+  border-radius: 18px;
+  color: var(--ink);
+  background: var(--wash);
+}
+#page-class .staff-entry-card h2 {
+  margin: 0;
+  font: 700 clamp(16px,1.6vw,20px)/1.45 system-ui;
+  color: inherit;
+}
+#class-link, #class-empty { --wash:#efe9ff; --edge:#d6c9f4; --ink:#59408b }
+#class-child-entry { --wash:#e1f5ea; --edge:#b6decb; --ink:#215d4b }
+#class-calendar-entry { --wash:#fff2db; --edge:#f1d5a5; --ink:#814d17 }
+#page-class > a.staff-entry-card:not([hidden]):hover { border-color:var(--ink) }
+#class-empty { cursor:default }
+#cal-filters, #child-birthday-form, #staff-birthday-form {
+  box-sizing: border-box;
+  display: grid;
+  align-items: end;
+  gap: 8px 16px;
+  width: 100%;
+  background: #fff;
+  border: 1px solid #d6e4f5;
+  border-radius: 18px;
+  margin: 0 0 22px;
+  padding: 18px 20px;
+  box-shadow: 0 4px 15px #173e7806;
+}
+#cal-filters { grid-template-columns:minmax(175px, 1fr) minmax(260px, 1.7fr) }
+#child-birthday-form, #staff-birthday-form {
+  grid-template-columns: minmax(135px,240px) auto 1fr;
+  grid-template-areas: "label . ." "month submit count";
+}
+.roster-filter[id$="-birthday-form"] label { grid-area:label }
+.roster-filter[id$="-birthday-form"] select { grid-area:month }
+.roster-filter[id$="-birthday-form"] button {
+  grid-area: submit; height:48px; min-width:88px; padding:0 22px; border-radius:12px;
+}
+.roster-filter[id$="-birthday-form"] > span {
+  grid-area:count; align-self:center; justify-self:end; color:#2e5076; font-size:1rem; font-weight:600;
+}
+#cal-filters label, .roster-filter[id$="-birthday-form"] label {
+  display:grid; gap:8px; min-width:0; font:650 15px/1.4 system-ui; color:#233e63;
+}
+#cal-filters select, .roster-filter[id$="-birthday-form"] select {
+  box-sizing:border-box;
+  appearance:none;
+  -webkit-appearance:none;
+  min-width:0;
+  width:100%;
+  height:48px;
+  border:1px solid #b6cce7;
+  border-radius:12px;
+  padding:0 37px 0 14px;
+  background: #f5f9ff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='10' viewBox='0 0 16 10'%3E%3Cpath d='M2 2l6 6 6-6' fill='none' stroke='%23345682' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") right 14px center no-repeat;
+  color:#142e55;
+  cursor:pointer;
+  font:550 16px/1.3 system-ui;
+}
+#cal-filters select:focus-visible, .roster-filter select:focus-visible {
+  outline:3px solid #96beef; outline-offset:2px;
+}
+@media (max-width:760px) {
+  #page-class > .staff-entry-card:not([hidden]) { min-height:80px; padding:14px 16px; margin-top:12px }
+  #cal-filters, #child-birthday-form, #staff-birthday-form { padding:14px; column-gap:10px; }
+  #cal-filters { grid-template-columns:minmax(0,1fr); row-gap:14px }
+  #child-birthday-form, #staff-birthday-form {
+    grid-template-columns:minmax(0,1fr) auto;
+    grid-template-areas:"label count" "month submit";
+  }
+  .roster-filter[id$="-birthday-form"] > span { font-size:.88rem }
+}
