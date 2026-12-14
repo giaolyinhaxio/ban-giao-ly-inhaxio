@@ -35,6 +35,7 @@ function setAuthMode(mode) {
   const login = mode === "login";
   $("#auth-title").textContent = setup ? "Tạo quản trị viên" : login ? "Đăng nhập" : "Tạo tài khoản";
   $("#auth-subtitle").textContent = setup ? "Bước đầu tiên: tạo tài khoản quản trị trên máy này." : login ? "Đăng nhập bằng tên tài khoản và mật khẩu." : "Tạo tài khoản người dùng để xem thông tin nội bộ.";
+  $("#auth-remember-row").hidden = !login;
   $("#auth-name-row").hidden = login;
   $("#auth-name").required = !login;
   $("#auth-password").autocomplete = login ? "current-password" : "new-password";
@@ -47,6 +48,7 @@ function setAuthMode(mode) {
 function openAuth() {
   setAuthMode("login");
   $("#auth-form").reset();
+  $("#auth-remember").checked = false;
   $("#auth-dialog").showModal();
 }
 
@@ -55,18 +57,25 @@ async function submitAuth(event) {
   const error = $("#auth-error");
   error.hidden = true;
   const body = { username: $("#auth-username").value.trim(), password: $("#auth-password").value };
+  body.remember = authMode === "login" && $("#auth-remember").checked;
   if (authMode !== "login") body.name = $("#auth-name").value.trim();
   try {
-    await request("/api/login", "POST", body);
+    $("#auth-submit").disabled = true;
+    const result = await request("/api/login", "POST", body);
+    $("#auth-password").value = "";
     $("#auth-dialog").close();
     await refresh();
-    notify(state.user?`Xin chào, ${state.user.name}!`:'Tài khoản chưa được cấp quyền. Liên hệ quản trị viên.');
+    if (result.warning) notify(result.warning);
+    else notify(state.user?`Xin chào, ${state.user.name}!`:'Tài khoản chưa được cấp quyền. Liên hệ quản trị viên.');
   } catch (err) {
     error.textContent = err.message;
     error.hidden = false;
+  } finally {
+    $("#auth-submit").disabled = false;
   }
 }
 
+$("#auth-dialog").addEventListener("close", () => $("#auth-form").reset());
 $("#header-auth").addEventListener("click", openAuth);
 $("#header-logout").addEventListener("click", () => $("#drawer-logout").click());
 $("#drawer-auth").addEventListener("click", () => { toggleMenu(false); openAuth(); });
