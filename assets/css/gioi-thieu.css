@@ -445,3 +445,28 @@ body .bio-screen h1 {
     font-size: 14px;
   }
 }
+
+:root {
+  --header-height: 90px;
+}
+
+@media (max-width: 670px) {
+  :root {
+    --header-height: 72px;
+  }
+}
+
+body .site-header {
+  position: sticky;
+  top: 0;
+  z-index: 16;
+  flex-shrink: 0;
+  box-sizing: border-box;
+  height: calc(var(--header-height) + env(safe-area-inset-top, 0px));
+  padding-top: env(safe-area-inset-top, 0px);
+  background: #fff;
+}
+
+body #app-parent {
+  top: calc(var(--header-height) + env(safe-area-inset-top, 0px) + 10px);
+}
