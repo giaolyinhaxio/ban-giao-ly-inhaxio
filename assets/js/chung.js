@@ -32,7 +32,7 @@ function goToPreviousPage() {
   ) {
     selectedEvent = null;
     renderEvents();
-    window.scrollTo(0,0);
+    window.scrollTo(0, 0);
     return;
   }
 
@@ -95,7 +95,7 @@ function route() {
   if (path === 'bau-cu') { const u = window.APP_CONFIG.electionUrl; if (/^https:\/\//.test(u)) { location.replace(u); return; } notify('Chưa cấu hình liên kết app Bầu cử.'); path = 'trang-chu'; }
   const classLists = ['danh-sach-chien-con', 'danh-sach-au-nhi', 'danh-sach-thieu-nhi-lop'];
   // The Thiếu Nhi class uses an explicit suffix to distinguish the all-children list.
-  if (!["lich-hoc", "trang-chu", "lop-giao-ly", "ban-giao-ly", "huynh-truong", "danh-sach-thieu-nhi", "sinh-nhat-thieu-nhi", "sinh-nhat-huynh-truong", "so-do-ban", "su-kien", "bau-cu", "quan-tri", ...classLists].includes(path) && !Object.hasOwn(classInfo, path)) path = 'trang-chu';
+  if (!["kho-do-dung", "lich-hoc", "trang-chu", "lop-giao-ly", "ban-giao-ly", "huynh-truong", "danh-sach-thieu-nhi", "sinh-nhat-thieu-nhi", "sinh-nhat-huynh-truong", "so-do-ban", "su-kien", "bau-cu", "quan-tri", ...classLists].includes(path) && !Object.hasOwn(classInfo, path)) path = 'trang-chu';
   if (["lich-hoc", "danh-sach-thieu-nhi", "sinh-nhat-thieu-nhi", ...classLists].includes(path) && !state.user) path = 'lop-giao-ly';
   if (['sinh-nhat-huynh-truong', 'so-do-ban'].includes(path) && !state.user) path = 'ban-giao-ly';
   if (path === 'quan-tri' && state.user?.role !== 'admin') path = 'trang-chu';
@@ -125,6 +125,7 @@ function route() {
   if (path === "huynh-truong") renderStaff();
 
   if (path === "quan-tri") renderAdmin();
+  KhoDoDung.route(path);
   GioiThieu.show(path, bioKey);
   if (!$("#drawer").inert) toggleMenu(false);
   scrollTo({ top: 0, behavior: "auto" });

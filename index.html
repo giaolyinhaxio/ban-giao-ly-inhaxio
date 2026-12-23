@@ -24,6 +24,7 @@
   <script src="assets/js/lich-hoc.js?v=back1" defer></script>
   <link rel="stylesheet" href="assets/css/17-lich-hoc.css?v=1">
   <script src="assets/js/gioi-thieu.js?v=13" defer></script>
+  <script src="assets/js/kho-do-dung.js?v=3" defer></script>
   <script src="assets/app.js?v=staff1" defer></script>
   <!-- Mobile icons v1 -->
   <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png?v=1">
@@ -33,6 +34,7 @@
   <link rel="stylesheet" href="assets/css/16-so-do-ban.css?v=8">
   <link rel="stylesheet" href="assets/css/gioi-thieu.css?v=18">
   <link rel="stylesheet" href="assets/css/bo-loc-va-lop.css?v=16">
+  <link rel="stylesheet" href="assets/css/kho-do-dung.css?v=4">
 </head>
 
 <body>
@@ -78,20 +80,155 @@
 
     <main>
       <section id="page-trang-chu" class="page home-page" hidden>
-        <div class="home-breadcrumb"><button class="page-back" type="button" aria-label="Quay lại trang trước" title="Quay lại trang trước">←</button><span>Trang chủ</span></div>
-        <div class="home-welcome">
-          <div class="home-welcome-copy">
-            <h1>Lớp Giáo Lý Inhaxio</h1>
-            <p class="home-welcome-description">Giáo lý Inhaxio là nơi các em thiếu nhi trong cộng đoàn cùng học Lời Chúa, cầu nguyện và lớn lên trong đức tin. Qua ba lớp Chiên Con, Ấu Nhi và Thiếu Nhi, các anh chị giáo lý viên đồng hành cùng các em, gắn kết với gia đình và nuôi dưỡng tinh thần yêu thương, phục vụ.</p>
-          </div>
+  <div class="home-breadcrumb"><button class="page-back" type="button" aria-label="Quay lại trang trước"
+      title="Quay lại trang trước">←</button><span>Trang chủ</span></div>
+  <div class="home-welcome">
+    <div class="home-welcome-copy">
+      <h1>Lớp Giáo Lý Inhaxio</h1>
+      <p class="home-welcome-description">Giáo lý Inhaxio là nơi các em thiếu nhi trong cộng đoàn cùng học Lời Chúa, cầu
+        nguyện và lớn lên trong đức tin. Qua ba lớp Chiên Con, Ấu Nhi và Thiếu Nhi, các anh chị giáo lý viên đồng hành
+        cùng các em, gắn kết với gia đình và nuôi dưỡng tinh thần yêu thương, phục vụ.</p>
+    </div>
+  </div>
+  <div class="feature-grid">
+    <a href="#lop-giao-ly" class="feature-card feature-blue">
+      <h3>Lớp Giáo lý</h3>
+      <p>Chiên Con - Ấu Nhi - Thiếu Nhi</p>
+    </a>
+    <a href="#ban-giao-ly" class="feature-card feature-red">
+      <h3>Ban Giáo lý</h3>
+      <p>Tổng hợp thông tin của Ban Giáo lý.</p>
+    </a>
+    <a href="#su-kien" class="feature-card feature-green">
+      <h3>Sự kiện</h3>
+      <p>Cập nhật lịch sinh hoạt và các hoạt động của Ban Giáo lý.</p>
+    </a>
+    <a href="#bau-cu" class="feature-card feature-yellow">
+      <h3>Bầu cử</h3>
+      <p>Bầu chọn Ban Đại diện và theo dõi kết quả bầu cử.</p>
+    </a>
+    <a href="#kho-do-dung" class="feature-card feature-purple">
+      <h3>Kho đồ dùng</h3>
+      <p>Xem số lượng và quản lý đồ dùng của Ban Giáo lý.</p>
+    </a>
+  </div>
+</section>
+      <section id="page-kho-do-dung" class="page content-page" hidden>
+    <div class="page-intro">
+        <button class="page-back" type="button" aria-label="Quay lại trang trước">←</button>
+        <a href="#trang-chu" class="breadcrumb">Trang chủ</a>
+        <span>/ Kho đồ dùng</span>
+        <h1>QUẢN LÝ KHO ĐỒ DÙNG</h1>
+    </div>
+
+    <p id="kho-login-message" hidden>
+        Vui lòng đăng nhập để xem danh sách đồ dùng.
+    </p>
+
+    <div id="kho-content" hidden>
+        <div class="kho-toolbar">
+            <div class="kho-search-label">
+                <input id="kho-search" type="search" placeholder="Tìm đồ dùng" aria-label="Tìm đồ dùng">
+            </div>
+
+            <div class="kho-actions">
+                <button id="kho-add" class="primary-button" type="button" hidden>
+                    ＋ Thêm đồ dùng
+                </button>
+            </div>
         </div>
-        <div class="feature-grid">
-          <a href="#lop-giao-ly" class="feature-card feature-blue"><h3>Lớp Giáo lý</h3><p>Chiên Con - Ấu Nhi - Thiếu Nhi</p></a>
-          <a href="#ban-giao-ly" class="feature-card feature-red"><h3>Ban Giáo lý</h3><p>Tổng hợp thông tin của Ban Giáo lý.</p></a>
-          <a href="#su-kien" class="feature-card feature-green"><h3>Sự kiện</h3><p>Cập nhật lịch sinh hoạt và các hoạt động của Ban Giáo lý.</p></a>
-          <a href="#bau-cu" class="feature-card feature-yellow"><h3>Bầu cử</h3><p>Bầu chọn Ban Đại diện và theo dõi kết quả bầu cử.</p></a>
+
+        <p id="kho-status" role="status" aria-live="polite"></p>
+
+        <div class="kho-table-wrap" tabindex="0" role="region" aria-label="Danh sách kho đồ dùng">
+            <table class="kho-table">
+                <thead>
+                    <tr>
+                        <th scope="col">STT</th>
+                        <th scope="col">Tên đồ dùng</th>
+                        <th scope="col">Phân loại</th>
+                        <th scope="col">Đơn vị</th>
+                        <th scope="col">Số lượng tồn</th>
+                        <th scope="col">Ghi chú</th>
+                        <th id="kho-actions-heading" scope="col" hidden>Thao tác</th>
+                    </tr>
+                </thead>
+                <tbody id="kho-body"></tbody>
+            </table>
         </div>
-      </section>
+
+        <p class="kho-help">“—” nghĩa là chưa có số liệu.</p>
+    </div>
+</section>
+
+<dialog id="kho-dialog" aria-labelledby="kho-dialog-title">
+    <form id="kho-form">
+        <div class="kho-dialog-heading">
+            <h2 id="kho-dialog-title">Thêm đồ dùng</h2>
+            <button class="secondary-button" type="button" data-close-dialog aria-label="Đóng">✕</button>
+        </div>
+
+        <div class="kho-form-grid">
+            <label>
+                Tên đồ dùng *
+                <input name="item_name" type="text" required maxlength="160" placeholder="Ví dụ: Áo thiếu nhi">
+            </label>
+
+            <label>
+                Phân loại
+                <input name="variant" type="text" maxlength="160" placeholder="Ví dụ: Size 1">
+            </label>
+
+            <div class="kho-unit-field">
+                <label id="kho-unit-label" for="kho-unit-select">Đơn vị</label>
+
+                <div class="kho-unit-control">
+                    <select id="kho-unit-select" name="unit">
+                        <option value="">Chưa xác định</option>
+                        <option>Cái</option>
+                        <option>Bộ</option>
+                        <option>Đôi</option>
+                        <option>Quyển</option>
+                        <option>Hộp</option>
+                        <option>Bịch</option>
+                        <option>Chai</option>
+                        <option>Can</option>
+                        <option>Xấp</option>
+                        <option value="__other__">Khác</option>
+                    </select>
+
+                    <div id="kho-custom-unit" class="kho-custom-unit" hidden>
+                        <input id="kho-unit-input" name="other_unit" type="text" maxlength="40"
+                            placeholder="Nhập đơn vị…" disabled>
+
+                        <button id="kho-unit-list" type="button" title="Chọn từ danh sách"
+                            aria-label="Quay lại danh sách đơn vị">▾</button>
+                    </div>
+                </div>
+            </div>
+
+            <label>
+                Số lượng tồn
+                <input name="quantity" type="number" min="0" max="2147483647" step="1" inputmode="numeric"
+                    placeholder="Để trống nếu chưa có số liệu">
+            </label>
+
+            <label class="kho-form-wide">
+                Ghi chú
+                <textarea name="notes" rows="3" maxlength="2000"></textarea>
+            </label>
+        </div>
+
+        <p id="kho-error" role="alert" hidden></p>
+
+        <div class="kho-dialog-actions">
+            <button class="secondary-button" type="button" data-close-dialog>Hủy</button>
+            <button id="kho-save" class="primary-button" type="submit">
+                Lưu đồ dùng
+            </button>
+        </div>
+    </form>
+</dialog>
 
       <section id="page-lop-giao-ly" class="page content-page" hidden>
   <div class="page-intro"><button class="page-back" type="button" aria-label="Quay lại trang trước"
