@@ -385,12 +385,12 @@
     color: #fff;
 }
 
-.kho-table .kho-group-blue > * {
-  background: #f0f7fc;
+.kho-table .kho-group-blue>* {
+    background: #f0f7fc;
 }
 
-.kho-table .kho-group-purple > * {
-  background: #fcf2f5;
+.kho-table .kho-group-purple>* {
+    background: #fcf2f5;
 }
 
 .kho-table th,
@@ -412,8 +412,8 @@
     color: #173f6b;
 }
 
-.kho-table tbody tr:hover > td:not(.kho-group-number) {
-  background: #eaf0f7;
+.kho-table tbody tr:hover>td:not(.kho-group-number) {
+    background: #eaf0f7;
 }
 
 .kho-edit-button {
@@ -495,4 +495,210 @@
 #kho-status,
 .kho-help {
     color: #48576a;
+}
+
+/* Kho đồ dùng trên điện thoại */
+@media (max-width: 700px) {
+    #page-kho-do-dung {
+        min-width: 0;
+        max-width: 100%;
+        box-sizing: border-box;
+    }
+
+    #page-kho-do-dung .page-intro h1 {
+        font-size: 24px;
+        line-height: 1.35;
+        white-space: normal;
+        overflow-wrap: anywhere;
+        letter-spacing: 0;
+        text-align: left;
+        padding-left: 56px;
+        margin: 18px 0 24px;
+    }
+
+    #kho-content {
+        padding: 12px;
+        border-radius: 16px;
+    }
+
+    #page-kho-do-dung .kho-toolbar {
+        gap: 10px;
+        margin-bottom: 16px;
+    }
+
+    #page-kho-do-dung .kho-search-label {
+        flex: 1 1 100%;
+        max-width: none;
+        min-width: 0;
+    }
+
+    #page-kho-do-dung .kho-actions {
+        width: 100%;
+    }
+
+    #page-kho-do-dung .kho-actions button {
+        width: 100%;
+        min-height: 46px;
+        padding: 10px 14px;
+        font-size: 15px;
+    }
+
+    /* Bỏ chiều rộng tối thiểu của bảng */
+    #page-kho-do-dung .kho-table-wrap {
+        overflow: visible;
+        border: 0;
+        background: transparent;
+    }
+
+    #page-kho-do-dung .kho-table,
+    #page-kho-do-dung .kho-table tbody {
+        display: block;
+        width: 100%;
+        min-width: 0;
+    }
+
+    #page-kho-do-dung .kho-table thead {
+        display: none;
+    }
+
+    /* Mỗi phân loại là một khối gọn */
+    #page-kho-do-dung .kho-table tbody tr {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        grid-template-areas:
+            "name name"
+            "variant variant"
+            "unit quantity"
+            "notes notes"
+            "actions actions";
+        gap: 8px 12px;
+        padding: 14px;
+        margin: 0;
+        border: 1px solid #dce3ed;
+        border-top: 0;
+    }
+
+    #page-kho-do-dung .kho-table .kho-group-blue {
+        background: #f0f7fc;
+    }
+
+    #page-kho-do-dung .kho-table .kho-group-purple {
+        background: #fcf2f5;
+    }
+
+    #page-kho-do-dung .kho-table tbody tr.kho-group-start {
+        margin-top: 18px;
+        border-top: 1px solid #dce3ed;
+        border-radius: 12px 12px 0 0;
+    }
+
+    #page-kho-do-dung .kho-table tbody tr:first-child {
+        margin-top: 0;
+    }
+
+    #page-kho-do-dung .kho-table tbody tr>th,
+    #page-kho-do-dung .kho-table tbody tr>td {
+        display: block;
+        width: auto;
+        min-width: 0;
+        max-width: none;
+        padding: 0;
+        border: 0;
+        background: transparent;
+        text-align: left;
+        font-size: 15px;
+        line-height: 1.5;
+        overflow-wrap: anywhere;
+    }
+
+    #page-kho-do-dung .kho-table .kho-group-number {
+        display: none;
+    }
+
+    #page-kho-do-dung .kho-table .kho-group-name {
+        grid-area: name;
+        padding-bottom: 12px;
+        margin-bottom: 4px;
+        border-bottom: 1px solid #ccd7e5;
+        color: #243b60;
+        font-size: 17px;
+        font-weight: 700;
+    }
+
+    #page-kho-do-dung .kho-table .kho-variant {
+        grid-area: variant;
+        font-weight: 600;
+        color: #27394d;
+    }
+
+    #page-kho-do-dung .kho-table .kho-unit {
+        grid-area: unit;
+        color: #52617a;
+        align-self: center;
+    }
+
+    #page-kho-do-dung .kho-table .kho-unit::before {
+        content: "Đơn vị: ";
+    }
+
+    #page-kho-do-dung .kho-table .kho-quantity {
+        grid-area: quantity;
+        align-self: center;
+        padding: 5px 10px;
+        border-radius: 8px;
+        background: #ffffff;
+        color: #244975;
+        font-weight: 700;
+        text-align: right;
+    }
+
+    #page-kho-do-dung .kho-table .kho-quantity::before {
+        content: "Tồn: ";
+        font-weight: 400;
+    }
+
+    #page-kho-do-dung .kho-table .kho-notes {
+        grid-area: notes;
+        color: #59657a;
+        font-size: 14px;
+        white-space: pre-wrap;
+    }
+
+    #page-kho-do-dung .kho-table .kho-notes:empty {
+        display: none;
+    }
+
+    #page-kho-do-dung .kho-table .kho-notes:not(:empty)::before {
+        content: "Ghi chú: ";
+        font-weight: 600;
+    }
+
+    #page-kho-do-dung .kho-table .kho-row-actions {
+        grid-area: actions;
+        justify-self: end;
+    }
+
+    #page-kho-do-dung .kho-edit-button {
+        min-height: 44px;
+        padding: 8px 20px;
+        font-size: 14px;
+    }
+
+    #kho-dialog {
+        width: calc(100% - 24px);
+        padding: 18px;
+    }
+
+    #kho-dialog .kho-form-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    #kho-dialog .kho-dialog-actions {
+        gap: 10px;
+    }
+
+    #kho-dialog .kho-dialog-actions button {
+        flex: 1;
+        padding: 12px;
+    }
 }
