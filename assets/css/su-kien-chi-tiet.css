@@ -497,7 +497,7 @@
     line-height: 1.5;
 }
 
-#events-list .ev3-task-table td:last-child button {
+#events-list .ev3-task-table tbody td:last-child button {
     width: 40px;
     min-height: 40px;
     padding: 0;
@@ -589,4 +589,70 @@
     .ev3-savebar button {
         flex: 1;
     }
+}
+
+/* Các ô trong bảng công việc cao bằng nhau */
+#events-list .ev3-task-table tbody input,
+#events-list .ev3-task-table tbody textarea,
+#events-list .ev3-task-table tbody select {
+    box-sizing: border-box;
+    height: 48px;
+    min-height: 48px;
+    padding: 11px 10px;
+    line-height: 24px;
+    vertical-align: middle;
+}
+
+#events-list .ev3-task-table tbody textarea {
+    resize: none;
+    overflow-y: auto;
+}
+
+#events-list .ev3-task-table tbody td:last-child button {
+    box-sizing: border-box;
+    width: 44px;
+    height: 48px;
+    min-height: 48px;
+    padding: 0;
+}
+
+/* Nút thêm ở hàng cuối */
+#events-list .ev3-task-table tfoot td {
+    text-align: left;
+}
+
+#events-list .ev3-task-table tfoot button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: auto;
+    min-width: 100px;
+    height: 44px;
+    min-height: 44px;
+    padding: 0 18px;
+    white-space: nowrap;
+    word-break: normal;
+    overflow-wrap: normal;
+    border: 1px dashed #b5cbe3;
+    background: #edf4fc;
+    color: #255a92;
+    font-size: 15px;
+}
+
+/* Chỉ ẩn phần giới thiệu khi đang xem chi tiết sự kiện */
+#page-su-kien:has(#events-list .ev-heading)>.page-intro,
+#page-su-kien:has(#events-list .ev-heading)>.bio-card,
+#page-su-kien:has(#events-list .ev-heading)>.events-toolbar {
+    display: none !important;
+}
+
+/* Bỏ nút Danh sách sự kiện trong phần nội dung */
+#page-su-kien:has(#events-list .ev-heading) #events-list>button.secondary-button:first-child,
+#page-su-kien:has(#events-list .ev-heading) #events-list>.ev-detail-toolbar {
+    display: none !important;
+}
+
+#events-list>.ev-heading {
+    margin-top: 12px;
+    margin-bottom: 20px;
 }

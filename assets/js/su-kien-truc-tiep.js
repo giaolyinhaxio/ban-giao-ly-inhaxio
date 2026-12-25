@@ -340,7 +340,7 @@ function renderEventDetail(e, root) {
 
     addCell.append(
         evButton(
-            "＋ Thêm công việc",
+            "+ Thêm",
             () => addTask()?.focus()
         )
     );
