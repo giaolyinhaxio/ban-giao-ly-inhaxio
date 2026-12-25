@@ -219,7 +219,7 @@ function evBeginEditor(box, title, build, save) {
         ?.focus({ preventScroll: true });
 }
 
-function renderEventDetail(e, root) {
+function renderEventDetailReadOnly(e, root) {
     const top = evNode("div", "", "ev-detail-toolbar");
 
     top.append(
