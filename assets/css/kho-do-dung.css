@@ -852,3 +852,33 @@
         justify-content: end;
     }
 }
+
+/* Thứ tự ngang: lên, xuống, sửa, xóa */
+#page-kho-do-dung .kho-row-tools {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 6px;
+}
+
+#page-kho-do-dung .kho-row-tools .kho-tool-button {
+  flex: 0 0 44px;
+  width: 44px;
+  min-width: 44px;
+  height: 44px;
+  align-self: center;
+}
+
+@media (min-width: 701px) {
+  #page-kho-do-dung .kho-table .kho-row-actions {
+    width: 194px;
+    min-width: 194px;
+  }
+}
+
+@media (max-width: 700px) {
+  #page-kho-do-dung .kho-row-tools {
+    justify-content: flex-end;
+  }
+}
