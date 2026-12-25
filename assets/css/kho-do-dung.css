@@ -702,3 +702,81 @@
         padding: 12px;
     }
 }
+
+/* Thêm phân loại, di chuyển và xóa */
+
+#page-kho-do-dung .kho-group-tools,
+#page-kho-do-dung .kho-row-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+#page-kho-do-dung .kho-group-tools {
+  margin-top: 12px;
+}
+
+#page-kho-do-dung .kho-row-actions {
+  width: 185px;
+  min-width: 185px;
+}
+
+#page-kho-do-dung .kho-tool-button {
+  min-width: 40px;
+  min-height: 44px;
+  padding: 8px 10px;
+  border: 1px solid #c5d2e4;
+  border-radius: 9px;
+  background: #fff;
+  color: #294e7d;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+#page-kho-do-dung .kho-tool-button:hover {
+  background: #e8f0fb;
+}
+
+#page-kho-do-dung .kho-delete-button {
+  color: #a33131;
+  border-color: #e8c5c5;
+  background: #fff6f6;
+}
+
+#page-kho-do-dung .kho-delete-button:hover {
+  background: #fbe5e5;
+}
+
+#page-kho-do-dung .kho-tool-button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+#page-kho-do-dung .kho-tool-button:focus-visible {
+  outline: 3px solid #a9c9ed;
+  outline-offset: 2px;
+}
+
+#kho-dialog input[readonly] {
+  background: #eaf0f7;
+  color: #425570;
+}
+
+@media (max-width: 700px) {
+  #page-kho-do-dung .kho-table .kho-row-actions {
+    width: auto;
+    min-width: 0;
+    justify-self: stretch;
+  }
+
+  #page-kho-do-dung .kho-row-tools {
+    justify-content: flex-end;
+  }
+
+  #page-kho-do-dung .kho-group-tools {
+    margin-top: 10px;
+  }
+}
