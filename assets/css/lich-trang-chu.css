@@ -422,3 +422,38 @@
         min-height: 46px;
     }
 }
+
+/* Mỗi năm một khối lịch riêng */
+.home-calendar-year+.home-calendar-year {
+    margin-top: 28px;
+}
+
+.home-calendar-year .hc-year-title {
+    margin: 0 0 12px;
+    padding: 12px 16px;
+    border: 1px solid #d4e0f0;
+    border-radius: 12px;
+    background: #eaf1fc;
+    color: #25446d;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 22px;
+    text-align: left;
+}
+
+#hc-dialog .hc-range {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+#hc-dialog .hc-range label:first-child {
+    grid-column: auto;
+}
+
+@media (max-width: 500px) {
+    #hc-dialog .hc-range {
+        grid-template-columns: 1fr;
+    }
+
+    .home-calendar-year .hc-year-title {
+        font-size: 20px;
+    }
+}

@@ -2,15 +2,13 @@
 
 const HomeCalendar = (() => {
     const el = id => document.getElementById(id);
-    const table = el("hc-table");
-    const body = el("hc-body");
+    const container = el("hc-table");
     const status = el("hc-status");
     const edit = el("hc-edit");
     const dialog = el("hc-dialog");
     const form = el("hc-form");
     const editor = el("hc-editor");
     const error = el("hc-error");
-    const year = el("hc-year");
     const start = el("hc-start");
     const end = el("hc-end");
     const merge = el("hc-merge");
@@ -31,6 +29,8 @@ const HomeCalendar = (() => {
     const admin = () => state.user?.role === "admin";
     const copy = value => JSON.parse(JSON.stringify(value));
     const pad = value => String(value).padStart(2, "0");
+    const iso = date => date.toISOString().slice(0, 10);
+    const dateLabel = value => value.split("-").reverse().join("/");
 
     function node(tag, text = "", className = "") {
         const item = document.createElement(tag);
@@ -42,22 +42,109 @@ const HomeCalendar = (() => {
     function setError(message) {
         error.textContent = message;
         error.hidden = !message;
+
+        if (message && dialog.open) {
+            error.scrollIntoView({ block: "nearest" });
+        }
     }
 
-    function sundays(y, first, last) {
+    function parseDate(value) {
+        if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) {
+            throw Error("Vui lòng chọn đầy đủ ngày bắt đầu và kết thúc.");
+        }
+
+        const date = new Date(`${value}T00:00:00Z`);
+
+        if (!Number.isFinite(date.getTime()) || iso(date) !== value) {
+            throw Error("Ngày không hợp lệ.");
+        }
+
+        return date;
+    }
+
+    function maximumEnd(value) {
+        const date = parseDate(value);
+        const y = date.getUTCFullYear() + 3;
+        const m = date.getUTCMonth();
+        const day = Math.min(
+            date.getUTCDate(),
+            new Date(Date.UTC(y, m + 1, 0)).getUTCDate()
+        );
+
+        return iso(new Date(Date.UTC(y, m, day - 1)));
+    }
+
+    function readRange() {
+        const first = start.value;
+        const last = end.value;
+
+        parseDate(first);
+        parseDate(last);
+
+        if (first < "2000-01-01" || last > "2200-12-31") {
+            throw Error("Chọn ngày trong khoảng năm 2000–2200.");
+        }
+
+        if (last < first) {
+            throw Error("Ngày kết thúc phải bằng hoặc sau ngày bắt đầu.");
+        }
+
+        const maximum = maximumEnd(first);
+
+        if (last > maximum) {
+            throw Error(
+                `Chỉ được hiển thị tối đa 3 năm. Ngày kết thúc muộn nhất là ${dateLabel(maximum)}.`
+            );
+        }
+
+        return { first, last };
+    }
+
+    function sundays(first, last) {
+        const date = parseDate(first);
+        const finish = parseDate(last);
         const result = [];
 
-        for (let month = first; month <= last; month++) {
-            const total = new Date(Date.UTC(y, month, 0)).getUTCDate();
+        date.setUTCDate(
+            date.getUTCDate() + (7 - date.getUTCDay()) % 7
+        );
 
-            for (let day = 1; day <= total; day++) {
-                if (new Date(Date.UTC(y, month - 1, day)).getUTCDay() === 0) {
-                    result.push(`${y}-${pad(month)}-${pad(day)}`);
-                }
-            }
+        while (date <= finish) {
+            result.push(iso(date));
+            date.setUTCDate(date.getUTCDate() + 7);
         }
 
         return result;
+    }
+
+    function monthSundays(y, m) {
+        return sundays(
+            `${y}-${pad(m)}-01`,
+            iso(new Date(Date.UTC(y, m, 0)))
+        );
+    }
+
+    // Đọc được cả dữ liệu lịch một năm đã lưu trước đây.
+    function normalizeData(data) {
+        const result = copy(data);
+
+        if (!result.start_date) {
+            result.start_date =
+                `${result.year}-${pad(result.start_month)}-01`;
+
+            result.end_date = iso(
+                new Date(Date.UTC(result.year, result.end_month, 0))
+            );
+        }
+
+        return {
+            start_date: result.start_date,
+            end_date: result.end_date,
+            merge_rest: result.merge_rest === true,
+            days: result.days.slice().sort(
+                (a, b) => a.date.localeCompare(b.date)
+            )
+        };
     }
 
     function sync(path) {
@@ -69,104 +156,162 @@ const HomeCalendar = (() => {
         }
     }
 
+    function createYear(y) {
+        const section = node("section", "", "home-calendar-year");
+        const heading = node("h3", `NĂM ${y}`, "hc-year-title");
+        heading.id = `hc-year-${y}`;
+        section.setAttribute("aria-labelledby", heading.id);
+
+        const table = node("table", "", "home-calendar-table");
+        table.append(node(
+            "caption",
+            `Lịch học Giáo lý năm ${y}`,
+            "home-calendar-sr"
+        ));
+
+        const header = table.createTHead().insertRow();
+
+        for (const label of [
+            "Tháng", "Tuần 1", "Tuần 2", "Tuần 3", "Tuần 4", "Tuần 5"
+        ]) {
+            const th = node("th", label);
+            th.scope = "col";
+            header.append(th);
+        }
+
+        const tbody = table.createTBody();
+        section.append(heading, table);
+        container.append(section);
+
+        return tbody;
+    }
+
+    function drawMonth(tbody, y, m, data, byDate) {
+        const dates = monthSundays(y, m);
+        const tr = document.createElement("tr");
+        const heading = node("th", `Tháng ${m}`);
+        heading.scope = "row";
+        tr.append(heading);
+
+        for (let index = 0; index < 5;) {
+            const current = byDate.get(dates[index]);
+
+            // Giữ đúng cột tuần, kể cả khi bắt đầu giữa tháng.
+            if (!current) {
+                tr.append(node("td", "", "home-calendar-empty"));
+                index++;
+                continue;
+            }
+
+            let span = 1;
+
+            if (data.merge_rest && current.kind === "rest") {
+                while (index + span < dates.length) {
+                    const next = byDate.get(dates[index + span]);
+
+                    if (
+                        !next ||
+                        next.kind !== "rest" ||
+                        next.note.trim() !== current.note.trim()
+                    ) break;
+
+                    span++;
+                }
+            }
+
+            const cell = document.createElement("td");
+            cell.colSpan = span;
+            cell.dataset.week = span > 1
+                ? `Tuần ${index + 1}–${index + span}`
+                : `Tuần ${index + 1}`;
+
+            if (current.kind === "study") {
+                cell.classList.add("home-calendar-study");
+                cell.append(node("span", "Học Giáo lý", "home-calendar-sr"));
+            }
+
+            if (current.kind === "rest") {
+                cell.classList.add("home-calendar-vacation");
+            }
+
+            if (span > 1) {
+                cell.classList.add("hc-merged");
+                cell.append(
+                    node("span", current.note || "Nghỉ học"),
+                    node(
+                        "span",
+                        `Từ ${dateLabel(current.date)} đến ${dateLabel(dates[index + span - 1])}`,
+                        "home-calendar-sr"
+                    )
+                );
+            } else {
+                cell.append(node("strong", Number(current.date.slice(8))));
+
+                if (current.note) cell.append(node("span", current.note));
+
+                if (current.kind === "rest" && !/nghỉ/i.test(current.note)) {
+                    cell.append(node("span", "Nghỉ học", "hc-rest-label"));
+                }
+            }
+
+            tr.append(cell);
+            index += span;
+        }
+
+        tbody.append(tr);
+    }
+
     function draw() {
         if (!saved) return;
 
         const data = saved.data;
-        body.replaceChildren();
+        const first = parseDate(data.start_date);
+        const last = parseDate(data.end_date);
+        const cursor = new Date(Date.UTC(
+            first.getUTCFullYear(), first.getUTCMonth(), 1
+        ));
+        const byDate = new Map(data.days.map(day => [day.date, day]));
 
-        el("hc-caption").textContent =
-            `Lịch Chúa nhật tháng ${data.start_month}–${data.end_month}/${data.year}`;
+        container.replaceChildren();
 
-        for (let month = data.start_month; month <= data.end_month; month++) {
-            const days = data.days.filter(
-                day => Number(day.date.slice(5, 7)) === month
-            );
+        let previousYear = null;
+        let tbody = null;
 
-            const tr = document.createElement("tr");
-            const heading = node("th", `Tháng ${month}`);
-            heading.scope = "row";
-            tr.append(heading);
+        while (cursor <= last) {
+            const y = cursor.getUTCFullYear();
+            const m = cursor.getUTCMonth() + 1;
 
-            for (let index = 0; index < days.length;) {
-                const current = days[index];
-                let span = 1;
-
-                if (data.merge_rest && current.kind === "rest") {
-                    while (
-                        index + span < days.length &&
-                        days[index + span].kind === "rest" &&
-                        days[index + span].note.trim() === current.note.trim()
-                    ) {
-                        span++;
-                    }
-                }
-
-                const cell = document.createElement("td");
-                cell.colSpan = span;
-                cell.dataset.week = span > 1
-                    ? `Tuần ${index + 1}–${index + span}`
-                    : `Tuần ${index + 1}`;
-
-                if (current.kind === "study") {
-                    cell.classList.add("home-calendar-study");
-                    cell.append(node("span", "Học Giáo lý", "home-calendar-sr"));
-                }
-
-                if (current.kind === "rest") {
-                    cell.classList.add("home-calendar-vacation");
-                }
-
-                if (span > 1) {
-                    cell.classList.add("hc-merged");
-                    cell.append(
-                        node("span", current.note || "Nghỉ học"),
-                        node(
-                            "span",
-                            `Từ ${current.date} đến ${days[index + span - 1].date}`,
-                            "home-calendar-sr"
-                        )
-                    );
-                } else {
-                    cell.append(node("strong", Number(current.date.slice(8))));
-
-                    if (current.note) {
-                        cell.append(node("span", current.note));
-                    }
-
-                    if (current.kind === "rest" && !/nghỉ/i.test(current.note)) {
-                        cell.append(node("span", "Nghỉ học", "hc-rest-label"));
-                    }
-                }
-
-                tr.append(cell);
-                index += span;
+            if (y !== previousYear) {
+                tbody = createYear(y);
+                previousYear = y;
             }
 
-            for (let index = days.length; index < 5; index++) {
-                tr.append(node("td", "", "home-calendar-empty"));
-            }
-
-            body.append(tr);
+            drawMonth(tbody, y, m, data, byDate);
+            cursor.setUTCMonth(cursor.getUTCMonth() + 1);
         }
 
-        table.hidden = false;
-        status.hidden = true;
+        container.hidden = false;
+        status.textContent = data.days.length
+            ? ""
+            : "Khoảng thời gian đã chọn không có ngày Chúa nhật.";
+        status.hidden = !status.textContent;
     }
 
     async function load() {
         try {
             const incoming = await cloudFetch(
-                "/rest/v1/rpc/giaoly_home_calendar_get",
-                {},
-                null
+                "/rest/v1/rpc/giaoly_home_calendar_get", {}, null
             );
 
             if (!incoming?.data || !Array.isArray(incoming.data.days)) {
                 throw Error("Chưa có dữ liệu lịch.");
             }
 
-            saved = incoming;
+            saved = {
+                data: normalizeData(incoming.data),
+                revision: incoming.revision
+            };
+
             draw();
         } catch (err) {
             status.textContent = `Không tải được lịch: ${err.message}`;
@@ -180,27 +325,36 @@ const HomeCalendar = (() => {
         editor.replaceChildren();
         let previousMonth = "";
 
-        for (const day of draft.days) {
-            const month = day.date.slice(5, 7);
+        if (!draft.days.length) {
+            editor.append(node(
+                "p",
+                "Khoảng đã chọn không có ngày Chúa nhật.",
+                "hc-help"
+            ));
+        }
 
-            if (month !== previousMonth) {
-                editor.append(node("h3", `Tháng ${Number(month)}/${draft.year}`));
-                previousMonth = month;
+        for (const day of draft.days) {
+            const monthKey = day.date.slice(0, 7);
+
+            if (monthKey !== previousMonth) {
+                editor.append(node(
+                    "h3",
+                    `Tháng ${Number(day.date.slice(5, 7))}/${day.date.slice(0, 4)}`
+                ));
+                previousMonth = monthKey;
             }
 
             const row = node("div", "", "hc-edit-day");
-            const dateLabel =
-                `${day.date.slice(8)}/${month}/${draft.year}`;
-
-            const date = node("strong", `CN ${dateLabel}`);
+            const label = dateLabel(day.date);
+            const date = node("strong", `CN ${label}`);
             const type = document.createElement("select");
 
-            for (const [value, label] of kinds) {
-                type.append(new Option(label, value));
+            for (const [value, text] of kinds) {
+                type.append(new Option(text, value));
             }
 
             type.value = day.kind;
-            type.setAttribute("aria-label", `Loại lịch ngày ${dateLabel}`);
+            type.setAttribute("aria-label", `Loại lịch ngày ${label}`);
             type.addEventListener("change", () => {
                 day.kind = type.value;
             });
@@ -210,7 +364,7 @@ const HomeCalendar = (() => {
             note.maxLength = 500;
             note.value = day.note;
             note.placeholder = "Ghi chú, ví dụ: Nghỉ hè";
-            note.setAttribute("aria-label", `Ghi chú ngày ${dateLabel}`);
+            note.setAttribute("aria-label", `Ghi chú ngày ${label}`);
             note.addEventListener("input", () => {
                 day.note = note.value;
             });
@@ -220,28 +374,13 @@ const HomeCalendar = (() => {
         }
     }
 
-    function readRange() {
-        const y = Number(year.value);
-        const first = Number(start.value);
-        const last = Number(end.value);
-
-        if (
-            !Number.isInteger(y) || y < 2000 || y > 2200 ||
-            first < 1 || last > 12 || first > last
-        ) {
-            throw Error("Kiểm tra năm và khoảng tháng.");
-        }
-
-        return { y, first, last };
-    }
-
     function applyRange() {
         if (!draft || busy) return;
         setError("");
 
         try {
-            const { y, first, last } = readRange();
-            const dates = sundays(y, first, last);
+            const { first, last } = readRange();
+            const dates = sundays(first, last);
             const retained = new Set(dates);
             const removed = draft.days.some(
                 day => !retained.has(day.date)
@@ -251,15 +390,14 @@ const HomeCalendar = (() => {
             if (
                 removed &&
                 !window.confirm(
-                    "Khung lịch mới sẽ bỏ một số ngày đã có nội dung khỏi bản đang sửa. Tiếp tục?"
+                    "Khoảng mới sẽ bỏ một số ngày đã có nội dung khỏi lịch nếu lưu. Tiếp tục cập nhật khung?"
                 )
             ) return;
 
             const existing = new Map(draft.days.map(day => [day.date, day]));
 
-            draft.year = y;
-            draft.start_month = first;
-            draft.end_month = last;
+            draft.start_date = first;
+            draft.end_date = last;
             draft.days = dates.map(date =>
                 existing.get(date) || { date, kind: "normal", note: "" }
             );
@@ -276,13 +414,13 @@ const HomeCalendar = (() => {
         editEpoch++;
         draft = copy(saved.data);
         draftRevision = saved.revision;
-        year.value = draft.year;
-        start.value = draft.start_month;
-        end.value = draft.end_month;
+        start.value = draft.start_date;
+        end.value = draft.end_date;
         merge.checked = draft.merge_rest;
         setError("");
         drawEditor();
         dialog.showModal();
+        dialog.querySelector(".hc-dialog-body").scrollTop = 0;
     }
 
     function setBusy(value) {
@@ -304,12 +442,11 @@ const HomeCalendar = (() => {
         setError("");
 
         try {
-            const { y, first, last } = readRange();
+            const { first, last } = readRange();
 
             if (
-                y !== draft.year ||
-                first !== draft.start_month ||
-                last !== draft.end_month
+                first !== draft.start_date ||
+                last !== draft.end_date
             ) {
                 throw Error("Nhấn “Cập nhật khung lịch” trước khi lưu.");
             }
@@ -323,7 +460,6 @@ const HomeCalendar = (() => {
         const revision = draftRevision;
         const current = editEpoch;
         const userId = state.user.id;
-
         setBusy(true);
 
         try {
@@ -341,7 +477,11 @@ const HomeCalendar = (() => {
                 state.user?.id !== userId
             ) return;
 
-            saved = result;
+            saved = {
+                data: normalizeData(result.data),
+                revision: result.revision
+            };
+
             draw();
             dialog.close();
             notify("Đã lưu lịch trang chủ.");
@@ -373,11 +513,6 @@ const HomeCalendar = (() => {
         editor.replaceChildren();
         setError("");
     });
-
-    for (let month = 1; month <= 12; month++) {
-        start.append(new Option(`Tháng ${month}`, month));
-        end.append(new Option(`Tháng ${month}`, month));
-    }
 
     edit.addEventListener("click", openEditor);
     el("hc-apply").addEventListener("click", applyRange);

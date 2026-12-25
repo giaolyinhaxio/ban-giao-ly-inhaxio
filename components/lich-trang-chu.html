@@ -1,89 +1,82 @@
 <section class="home-calendar" aria-labelledby="home-calendar-title">
-    <header class="home-calendar-heading">
-        <h2 id="home-calendar-title">LỊCH HỌC GIÁO LÝ THIẾU NHI</h2>
+  <header class="home-calendar-heading">
+    <h2 id="home-calendar-title">LỊCH HỌC GIÁO LÝ THIẾU NHI</h2>
 
-        <p class="home-calendar-legend">
-            <span aria-hidden="true"></span>
-            Ô màu xanh là ngày học Giáo lý.
-        </p>
-
-        <button id="hc-edit" type="button" class="secondary-button" hidden>
-            ✎ Chỉnh sửa lịch
-        </button>
-    </header>
-
-    <p id="hc-status" role="status" aria-live="polite">
-        Đang tải lịch…
+    <p class="home-calendar-legend">
+      <span aria-hidden="true"></span>
+      Ô màu xanh là ngày học Giáo lý.
     </p>
 
-    <table id="hc-table" class="home-calendar-table" hidden>
-        <caption id="hc-caption" class="home-calendar-sr"></caption>
-        <thead>
-            <tr>
-                <th scope="col">Tháng</th>
-                <th scope="col">Tuần 1</th>
-                <th scope="col">Tuần 2</th>
-                <th scope="col">Tuần 3</th>
-                <th scope="col">Tuần 4</th>
-                <th scope="col">Tuần 5</th>
-            </tr>
-        </thead>
-        <tbody id="hc-body"></tbody>
-    </table>
+    <button id="hc-edit" type="button"
+      class="secondary-button" hidden>
+      ✎ Chỉnh sửa lịch
+    </button>
+  </header>
+
+  <p id="hc-status" role="status" aria-live="polite">
+    Đang tải lịch…
+  </p>
+
+  <div id="hc-table" hidden></div>
 </section>
 
 <dialog id="hc-dialog" aria-labelledby="hc-dialog-title">
-    <form id="hc-form">
-        <div class="hc-dialog-heading">
-            <h2 id="hc-dialog-title">Chỉnh sửa lịch</h2>
-            <button type="button" class="secondary-button" data-close-dialog aria-label="Đóng">×</button>
-        </div>
+  <form id="hc-form">
+    <div class="hc-dialog-heading">
+      <h2 id="hc-dialog-title">Chỉnh sửa lịch</h2>
+      <button type="button" class="secondary-button"
+        data-close-dialog aria-label="Đóng">×</button>
+    </div>
 
-        <div class="hc-dialog-body">
-
-        <div class="hc-range">
-            <label>
-                Năm
-                <input id="hc-year" type="number" min="2000" max="2200" required>
-            </label>
-            <label>
-                Từ tháng
-                <select id="hc-start"></select>
-            </label>
-            <label>
-                Đến tháng
-                <select id="hc-end"></select>
-            </label>
-        </div>
-
-        <button id="hc-apply" type="button" class="secondary-button">
-            Cập nhật khung lịch
-        </button>
-
-        <p class="hc-help">
-            Khi đổi năm hoặc khoảng tháng, nhấn “Cập nhật khung lịch”.
-            Các ngày mới chưa được đánh dấu là ngày học.
-        </p>
-
-        <label class="hc-merge-option">
-            <input id="hc-merge" type="checkbox">
-            Gộp các tuần nghỉ liên tiếp có cùng ghi chú trong một tháng
+    <div class="hc-dialog-body">
+      <div class="hc-range">
+        <label>
+          Từ ngày
+          <input id="hc-start" type="date"
+            min="2000-01-01" max="2200-12-31" required>
         </label>
 
-        <p class="hc-help">
-            Ví dụ: chọn “Nghỉ học” và ghi “Nghỉ hè” cho các tuần cần gộp.
-        </p>
+        <label>
+          Đến ngày
+          <input id="hc-end" type="date"
+            min="2000-01-01" max="2200-12-31" required>
+        </label>
+      </div>
 
-        <div id="hc-editor"></div>
+      <p class="hc-help">
+        Chọn khoảng thời gian tối đa 3 năm.
+        Lịch hiển thị các ngày Chúa nhật và chia thành từng năm.
+      </p>
 
-        <p id="hc-error" role="alert" hidden></p>
-        </div>
+      <button id="hc-apply" type="button" class="secondary-button">
+        Cập nhật khung lịch
+      </button>
 
-        <div class="hc-dialog-actions">
-            <button type="button" class="secondary-button" data-close-dialog>Hủy</button>
-            <button id="hc-save" type="submit" class="primary-button">
-                Lưu lịch
-            </button>
-        </div>
-    </form>
+      <p class="hc-help">
+        Ngày mới chưa được đánh dấu là ngày học.
+        Cập nhật khung lịch chưa lưu lên website.
+      </p>
+
+      <p id="hc-error" role="alert" hidden></p>
+
+      <label class="hc-merge-option">
+        <input id="hc-merge" type="checkbox">
+        Gộp các tuần nghỉ liên tiếp có cùng ghi chú trong một tháng
+      </label>
+
+      <p class="hc-help">
+        Ví dụ: chọn “Nghỉ học” và ghi “Nghỉ hè” cho các tuần cần gộp.
+      </p>
+
+      <div id="hc-editor"></div>
+    </div>
+
+    <div class="hc-dialog-actions">
+      <button type="button" class="secondary-button"
+        data-close-dialog>Hủy</button>
+      <button id="hc-save" type="submit" class="primary-button">
+        Lưu lịch
+      </button>
+    </div>
+  </form>
 </dialog>
