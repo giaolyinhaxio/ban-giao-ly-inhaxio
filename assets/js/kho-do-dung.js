@@ -210,20 +210,55 @@ const KhoDoDung = (() => {
                     const rowIndex = group.rows.findIndex(item => item.id === row.id);
                     const rowLabel = `${row.item_name} · ${row.variant || "Không phân loại"}`;
 
+                    const editButton = makeButton(
+                        "",
+                        `Sửa ${rowLabel}`,
+                        () => openForm(row),
+                        false,
+                        "kho-edit-icon"
+                    );
+
+                    const pencil = document.createElementNS(
+                        "http://www.w3.org/2000/svg",
+                        "svg"
+                    );
+                    pencil.setAttribute("viewBox", "0 0 24 24");
+                    pencil.setAttribute("width", "20");
+                    pencil.setAttribute("height", "20");
+                    pencil.setAttribute("fill", "none");
+                    pencil.setAttribute("stroke", "currentColor");
+                    pencil.setAttribute("stroke-width", "1.8");
+                    pencil.setAttribute("stroke-linecap", "round");
+                    pencil.setAttribute("stroke-linejoin", "round");
+                    pencil.setAttribute("aria-hidden", "true");
+
+                    const pencilPath = document.createElementNS(
+                        "http://www.w3.org/2000/svg",
+                        "path"
+                    );
+                    pencilPath.setAttribute(
+                        "d",
+                        "M16 3l5 5L8 21H3v-5L16 3z M13 6l5 5"
+                    );
+                    pencil.append(pencilPath);
+                    editButton.append(pencil);
+
                     tools.append(
-                        makeButton("+", `Sửa ${rowLabel}`, () => openForm(row)),
                         makeButton(
                             "↑",
                             query ? "Xóa nội dung tìm kiếm để di chuyển" : `Đưa ${rowLabel} lên`,
                             () => moveRow(row.id, -1),
-                            !!query || rowIndex === 0
+                            !!query || rowIndex === 0,
+                            "kho-move-up"
                         ),
                         makeButton(
                             "↓",
                             query ? "Xóa nội dung tìm kiếm để di chuyển" : `Đưa ${rowLabel} xuống`,
                             () => moveRow(row.id, 1),
-                            !!query || rowIndex === group.rows.length - 1
+                            !!query || rowIndex === group.rows.length - 1,
+                            "kho-move-down"
                         ),
+                        editButton,
                         makeButton(
                             "×",
                             `Xóa ${rowLabel}`,
