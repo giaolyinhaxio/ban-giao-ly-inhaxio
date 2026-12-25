@@ -135,6 +135,85 @@ function calTeacherControl(value = "") {
     return wrap;
 }
 
+function calTypeControl(value = "Giáo lý") {
+    const wrap = document.createElement("div");
+    wrap.className = "cal-type-control";
+
+    const select = document.createElement("select");
+    select.className = "cal-type-select";
+    select.setAttribute("aria-label", "Chọn tiết học");
+
+    const standardTypes = CAL_TYPES.filter(type => type !== "Khác");
+
+    standardTypes.forEach(type => {
+        select.append(new Option(type, type));
+    });
+
+    select.append(new Option("Khác", "__other__"));
+
+    const custom = document.createElement("div");
+    custom.className = "cal-type-custom";
+
+    const input = document.createElement("input");
+    input.type = "text";
+    input.className = "cal-type-input";
+    input.maxLength = 80;
+    input.value = value;
+    input.placeholder = "Nhập tên tiết học…";
+    input.setAttribute("aria-label", "Tên tiết học");
+
+    const back = document.createElement("button");
+    back.type = "button";
+    back.className = "cal-type-back";
+    back.textContent = "▾";
+    back.title = "Chọn từ danh sách";
+    back.setAttribute("aria-label", "Quay lại danh sách tiết học");
+
+    custom.append(input, back);
+    wrap.append(select, custom);
+
+    select.value = standardTypes.includes(value)
+        ? value
+        : "__other__";
+
+    function update(focus = false) {
+        const other = select.value === "__other__";
+
+        select.hidden = other;
+        custom.hidden = !other;
+        input.required = other;
+
+        if (!other) input.value = select.value;
+
+        if (focus) {
+            (other ? input : select).focus();
+        }
+    }
+
+    select.addEventListener("change", () => {
+        if (calSaving) return;
+
+        if (select.value === "__other__") {
+            input.value = "";
+        }
+
+        update(true);
+    });
+
+    back.addEventListener("click", () => {
+        if (calSaving) return;
+
+        select.value = standardTypes.includes(input.value.trim())
+            ? input.value.trim()
+            : "Giáo lý";
+
+        update(true);
+    });
+
+    update();
+    return wrap;
+}
+
 function calLessonRow(
     lesson = { type: "Giáo lý", content: "", teacher: "" }
 ) {
@@ -168,10 +247,7 @@ function calLessonRow(
     top.append(actions);
     wrap.append(top);
 
-    const type = document.createElement("select");
-    type.className = "cal-type-input";
-    CAL_TYPES.forEach(value => type.append(new Option(value, value)));
-    type.value = lesson.type;
+    const type = calTypeControl(lesson.type || "Giáo lý");
 
     const content = document.createElement("textarea");
     content.className = "cal-content-input";

@@ -353,3 +353,84 @@
     font-size: 22px;
     cursor: pointer;
 }
+
+/* Ô tiết học bằng kích thước ô người phụ trách */
+#cal-dialog select.cal-type-input {
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+    height: 48px;
+    min-height: 48px;
+    padding: 10px 42px 10px 12px;
+    border: 1px solid #b9cce8;
+    border-radius: 10px;
+    background-color: #fff;
+    color: #263f65;
+    font: inherit;
+    font-size: 16px;
+    -webkit-appearance: none;
+    appearance: none;
+    background-image:
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%23263f65' stroke-width='2'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 12px center;
+}
+
+/* Tiết học: chọn hoặc nhập trực tiếp, cao bằng Người phụ trách */
+#cal-dialog .cal-type-control {
+    width: 100%;
+    min-width: 0;
+}
+
+#cal-dialog .cal-type-control [hidden] {
+    display: none !important;
+}
+
+#cal-dialog .cal-type-select,
+#cal-dialog input.cal-type-input {
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+    height: 48px;
+    min-height: 48px;
+    padding: 10px 12px;
+    border: 1px solid #b9cce8;
+    border-radius: 10px;
+    background-color: #fff;
+    color: #263f65;
+    font: inherit;
+    font-size: 16px;
+}
+
+#cal-dialog .cal-type-select {
+    -webkit-appearance: none;
+    appearance: none;
+    padding-right: 42px;
+    background-image:
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%23263f65' stroke-width='2'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 12px center;
+}
+
+#cal-dialog .cal-type-custom {
+    position: relative;
+}
+
+#cal-dialog .cal-type-custom input {
+    padding-right: 52px;
+}
+
+#cal-dialog .cal-type-back {
+    position: absolute;
+    right: 2px;
+    top: 2px;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 0;
+    border-radius: 8px;
+    background: #e8f0fc;
+    color: #294e7d;
+    font-size: 22px;
+    cursor: pointer;
+}
