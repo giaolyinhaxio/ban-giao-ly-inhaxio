@@ -780,3 +780,30 @@
     margin-top: 10px;
   }
 }
+
+/* Bốn nút thao tác nằm cùng một hàng */
+#page-kho-do-dung .kho-row-tools {
+  flex-wrap: nowrap;
+  gap: 6px;
+}
+
+#page-kho-do-dung .kho-row-tools .kho-tool-button {
+  flex: 0 0 40px;
+  width: 40px;
+  min-width: 40px;
+  height: 44px;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 19px;
+  line-height: 1;
+}
+
+@media (min-width: 701px) {
+  #page-kho-do-dung .kho-table .kho-row-actions {
+    width: 178px;
+    min-width: 178px;
+    box-sizing: content-box;
+  }
+}
