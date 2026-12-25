@@ -47,21 +47,255 @@ function drawCalendar(year) {
     }
 }
 function calRenumber() { calEl('cal-edit-rows').querySelectorAll('.cal-edit-row').forEach((r, i) => r.querySelector('strong').textContent = 'Tiết ' + (i + 1)); }
-function calLessonRow(lesson = { type: 'Giáo lý', content: '', teacher: '' }) {
-    const wrap = textElement('div', 'cal-edit-row', ''), top = textElement('div', 'cal-edit-row-top', ''), actions = textElement('div', 'cal-row-actions', ''); top.append(textElement('strong', '', ''));
-    for (const [symbol, label, action] of [['↑', 'Đưa tiết lên', () => { if (wrap.previousElementSibling) wrap.previousElementSibling.before(wrap); }], ['↓', 'Đưa tiết xuống', () => { if (wrap.nextElementSibling) wrap.nextElementSibling.after(wrap); }], ['×', 'Bỏ tiết này', () => wrap.remove()]]) actions.append(calButton(symbol, label, () => { if (!calSaving) { action(); calRenumber(); } })); top.append(actions); wrap.append(top);
-    const type = document.createElement('select'); type.className = 'cal-type-input'; CAL_TYPES.forEach(t => type.append(new Option(t, t))); type.value = lesson.type;
-    const content = document.createElement('textarea'); content.className = 'cal-content-input'; content.maxLength = 2000; content.value = lesson.content; content.placeholder = 'Tên bài học hoặc hoạt động…';
-    const teacher = document.createElement('input'); teacher.className = 'cal-teacher-input'; teacher.maxLength = 180; teacher.setAttribute('list', 'cal-staff-options'); teacher.value = lesson.teacher; teacher.placeholder = 'Chọn hoặc nhập người phụ trách';
-    for (const [label, input] of [['Tiết học', type], ['Nội dung', content], ['Người phụ trách', teacher]]) { const l = document.createElement('label'); l.append(document.createTextNode(label), input); wrap.append(l); } calEl('cal-edit-rows').append(wrap); calRenumber(); return content;
+let calStaffNames = [];
+
+const CAL_STAFF_ASSIGNMENTS = {
+    "chien-con": "Chiên Con",
+    "au-nhi": "Ấu Nhi",
+    "thieu-nhi": "Thiếu Nhi"
+};
+
+function calTeacherControl(value = "") {
+    const wrap = document.createElement("div");
+    wrap.className = "cal-teacher-control";
+
+    const select = document.createElement("select");
+    select.className = "cal-teacher-select";
+    select.setAttribute("aria-label", "Chọn người phụ trách");
+
+    select.append(new Option("Chọn người phụ trách…", ""));
+
+    calStaffNames.forEach((name, index) => {
+        select.append(new Option(name, String(index)));
+    });
+
+    select.append(new Option("Khác", "__other__"));
+
+    const custom = document.createElement("div");
+    custom.className = "cal-teacher-custom";
+
+    // Giữ class này để phần lưu lịch hiện tại tiếp tục đọc đúng tên.
+    const input = document.createElement("input");
+    input.className = "cal-teacher-input";
+    input.type = "text";
+    input.maxLength = 180;
+    input.value = value;
+    input.placeholder = "Nhập tên người phụ trách…";
+    input.setAttribute("aria-label", "Tên người phụ trách");
+
+    const back = document.createElement("button");
+    back.type = "button";
+    back.className = "cal-teacher-back";
+    back.textContent = "▾";
+    back.title = "Chọn từ danh sách";
+    back.setAttribute("aria-label", "Quay lại danh sách người phụ trách");
+
+    custom.append(input, back);
+    wrap.append(select, custom);
+
+    const index = calStaffNames.indexOf(value);
+
+    select.value = !value
+        ? ""
+        : index >= 0
+            ? String(index)
+            : "__other__";
+
+    function update(focus = false) {
+        const other = select.value === "__other__";
+
+        select.hidden = other;
+        custom.hidden = !other;
+
+        if (!other) {
+            input.value = select.value === ""
+                ? ""
+                : calStaffNames[Number(select.value)] || "";
+        }
+
+        if (focus) {
+            (other ? input : select).focus();
+        }
+    }
+
+    select.addEventListener("change", () => {
+        if (!calSaving) update(true);
+    });
+
+    back.addEventListener("click", () => {
+        if (calSaving) return;
+
+        const currentIndex = calStaffNames.indexOf(input.value.trim());
+        select.value = currentIndex >= 0 ? String(currentIndex) : "";
+        update(true);
+    });
+
+    update();
+
+    return wrap;
 }
+
+function calLessonRow(
+    lesson = { type: "Giáo lý", content: "", teacher: "" }
+) {
+    const wrap = textElement("div", "cal-edit-row", "");
+    const top = textElement("div", "cal-edit-row-top", "");
+    const actions = textElement("div", "cal-row-actions", "");
+
+    top.append(textElement("strong", "", ""));
+
+    for (const [symbol, label, action] of [
+        ["↑", "Đưa tiết lên", () => {
+            if (wrap.previousElementSibling) {
+                wrap.previousElementSibling.before(wrap);
+            }
+        }],
+        ["↓", "Đưa tiết xuống", () => {
+            if (wrap.nextElementSibling) {
+                wrap.nextElementSibling.after(wrap);
+            }
+        }],
+        ["×", "Bỏ tiết này", () => wrap.remove()]
+    ]) {
+        actions.append(calButton(symbol, label, () => {
+            if (!calSaving) {
+                action();
+                calRenumber();
+            }
+        }));
+    }
+
+    top.append(actions);
+    wrap.append(top);
+
+    const type = document.createElement("select");
+    type.className = "cal-type-input";
+    CAL_TYPES.forEach(value => type.append(new Option(value, value)));
+    type.value = lesson.type;
+
+    const content = document.createElement("textarea");
+    content.className = "cal-content-input";
+    content.maxLength = 2000;
+    content.value = lesson.content || "";
+    content.placeholder = "Tên bài học hoặc hoạt động…";
+
+    for (const [label, input] of [
+        ["Tiết học", type],
+        ["Nội dung", content]
+    ]) {
+        const field = document.createElement("label");
+        field.append(document.createTextNode(label), input);
+        wrap.append(field);
+    }
+
+    const teacherField = document.createElement("div");
+    teacherField.className = "cal-teacher-field";
+    teacherField.append(
+        textElement("span", "", "Người phụ trách"),
+        calTeacherControl(lesson.teacher || "")
+    );
+    wrap.append(teacherField);
+
+    calEl("cal-edit-rows").append(wrap);
+    calRenumber();
+
+    return content;
+}
+
 async function openCalendar(date, key) {
-    if (state.user?.role !== 'admin') return;
-    const row = calRows.find(r => r.lesson_date === date && r.class_key === key); calEditing = { lesson_date: date, class_key: key, revision: row?.revision || 0 }; calSaving = false; const epoch = ++calEditEpoch;
-    calEl('cal-edit-title').textContent = 'SỬA LỊCH HỌC'; calEl('cal-edit-date').textContent = calDateLabel(date) + ' · ' + CAL_CLASSES.find(c => c[0] === key)[1]; calEl('cal-error').textContent = ''; calEl('cal-staff-error').textContent = ''; calEl('cal-edit-rows').replaceChildren(); (row ? row.lessons : [{ type: 'Giáo lý', content: '', teacher: '' }]).forEach(calLessonRow); calSetBusy(false); calEl('cal-dialog').showModal();
-    const options = calEl('cal-staff-options'); options.replaceChildren();
-    try { let offset = 0; while (true) { const people = await calCall('giaoly_staff?select=saint_name,full_name,id&order=full_name.asc,id.asc&limit=500&offset=' + offset, undefined, 'GET'); if (epoch !== calEditEpoch) return; for (const person of people) { const name = [person.saint_name, person.full_name].filter(Boolean).join(' '); options.append(new Option(name, name)); } if (people.length < 500) break; offset += 500; } }
-    catch (err) { if (epoch === calEditEpoch) calEl('cal-staff-error').textContent = 'Chưa tải được danh sách người phụ trách. Có thể nhập tên trực tiếp.'; }
+    if (state.user?.role !== "admin") return;
+
+    const assignment = CAL_STAFF_ASSIGNMENTS[key];
+    if (!assignment) return;
+
+    const row = calRows.find(
+        item => item.lesson_date === date && item.class_key === key
+    );
+
+    calEditing = {
+        lesson_date: date,
+        class_key: key,
+        revision: row?.revision || 0
+    };
+
+    const epoch = ++calEditEpoch;
+    calStaffNames = [];
+
+    calEl("cal-edit-title").textContent = "SỬA LỊCH HỌC";
+    calEl("cal-edit-date").textContent =
+        calDateLabel(date) + " · " +
+        CAL_CLASSES.find(item => item[0] === key)[1];
+
+    calEl("cal-error").textContent = "";
+    calEl("cal-staff-error").textContent =
+        "Đang tải người phụ trách của lớp…";
+
+    calEl("cal-edit-rows").replaceChildren();
+    calEl("cal-staff-options").replaceChildren();
+
+    calSetBusy(true);
+    calEl("cal-dialog").showModal();
+
+    try {
+        const names = [];
+        let offset = 0;
+
+        while (true) {
+            const people = await calCall(
+                "giaoly_staff?select=id,saint_name,full_name,assignments" +
+                "&order=full_name.asc,id.asc&limit=500&offset=" + offset,
+                undefined,
+                "GET"
+            );
+
+            if (
+                epoch !== calEditEpoch ||
+                state.user?.role !== "admin"
+            ) return;
+
+            for (const person of people) {
+                if (
+                    !Array.isArray(person.assignments) ||
+                    !person.assignments.includes(assignment)
+                ) continue;
+
+                const name = [person.saint_name, person.full_name]
+                    .filter(Boolean)
+                    .join(" ")
+                    .trim();
+
+                if (name) names.push(name);
+            }
+
+            if (people.length < 500) break;
+            offset += 500;
+        }
+
+        calStaffNames = [...new Set(names)];
+
+        calEl("cal-staff-error").textContent = calStaffNames.length
+            ? ""
+            : "Chưa có trưởng được phân công lớp này. Có thể chọn “Khác” để nhập tên.";
+    } catch (err) {
+        if (epoch !== calEditEpoch) return;
+
+        calStaffNames = [];
+        calEl("cal-staff-error").textContent =
+            "Chưa tải được danh sách. Chọn “Khác” để nhập tên người phụ trách.";
+    } finally {
+        if (
+            epoch === calEditEpoch &&
+            state.user?.role === "admin" &&
+            calEl("cal-dialog").open
+        ) {
+            const lessons = row
+                ? row.lessons
+                : [{ type: "Giáo lý", content: "", teacher: "" }];
+
+            lessons.forEach(calLessonRow);
+            calSetBusy(false);
+        }
+    }
 }
 function calSetBusy(busy) { calSaving = busy; calEl('cal-form').querySelectorAll('input,select,textarea,button:not([data-close-dialog])').forEach(n => n.disabled = busy); }
 calEl('cal-form').addEventListener('submit', async e => {
