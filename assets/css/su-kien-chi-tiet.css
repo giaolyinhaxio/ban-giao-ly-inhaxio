@@ -1,0 +1,334 @@
+#events-list .ev2-section {
+    margin: 20px 0;
+    padding: 24px;
+    border: 1px solid #d5e2ee;
+    border-radius: 18px;
+    background: #f0f7fc;
+    color: #203b60;
+}
+
+#events-list .ev2-section:nth-of-type(even) {
+    background: #fbf4f7;
+    border-color: #eadce4;
+}
+
+.ev2-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 18px;
+}
+
+.ev2-head h3 {
+    margin: 0;
+    font-size: 19px;
+    overflow-wrap: anywhere;
+}
+
+.ev2-description {
+    text-align: center;
+    color: #526883;
+}
+
+.ev2-head .ev-icon {
+    flex: none;
+    width: 44px;
+    height: 44px;
+    padding: 10px;
+}
+
+.ev2-section button,
+.ev2-dialog button {
+    min-height: 44px;
+    padding: 10px 15px;
+    border: 1px solid #bed0e5;
+    border-radius: 10px;
+    background: #fff;
+    color: #22558c;
+    font: inherit;
+    cursor: pointer;
+}
+
+.ev2-section button.primary-button,
+.ev2-dialog button.primary-button {
+    background: #245d96;
+    color: white;
+    border-color: #245d96;
+}
+
+.ev2-section button:disabled,
+.ev2-dialog button:disabled {
+    opacity: .5;
+    cursor: default;
+}
+
+.ev2-actions {
+    display: flex;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 16px;
+}
+
+.ev2-actions button {
+    min-width: 44px;
+}
+
+.ev2-fields {
+    border: 0;
+    padding: 0;
+    margin: 0;
+    min-width: 0;
+}
+
+.ev2-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.ev2-field {
+    display: grid;
+    gap: 8px;
+    margin: 12px 0;
+    min-width: 0;
+    font-weight: 600;
+}
+
+.ev2-field input,
+.ev2-field select,
+.ev2-field textarea {
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+    min-height: 46px;
+    padding: 11px 12px;
+    border: 1px solid #bbcee4;
+    border-radius: 10px;
+    background: white;
+    color: #203b60;
+    font: inherit;
+    font-weight: 400;
+}
+
+.ev2-field textarea {
+    resize: vertical;
+    line-height: 1.6;
+}
+
+.ev2-check {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 16px 0;
+}
+
+.ev2-check input {
+    width: 20px;
+    height: 20px;
+    flex: none;
+}
+
+.ev2-row {
+    padding: 16px;
+    margin: 14px 0;
+    border: 1px solid #d2dfee;
+    border-radius: 12px;
+    background: #fff;
+}
+
+.ev2-row>.ev2-actions {
+    margin-top: 0;
+}
+
+.ev2-error {
+    color: #af2525;
+    white-space: pre-wrap;
+}
+
+.ev2-table-wrap {
+    overflow-x: auto;
+    border: 1px solid #ccdae9;
+    border-radius: 12px;
+}
+
+.ev2-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #ffffff80;
+    font-size: 15px;
+}
+
+.ev2-table th {
+    text-align: left;
+    background: #e3edf7;
+    color: #203b60;
+}
+
+.ev2-table th,
+.ev2-table td {
+    padding: 13px 12px;
+    border-bottom: 1px solid #d4dfeb;
+    vertical-align: top;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.ev2-table th:first-child {
+    width: 48px;
+}
+
+.ev2-table td:nth-child(2) {
+    width: 30%;
+}
+
+.ev2-table td:nth-child(3) {
+    white-space: nowrap;
+}
+
+#event-dialog.ev2-dialog {
+    width: min(640px, 94vw);
+    max-height: 90vh;
+    max-height: 90dvh;
+    padding: 0;
+    border: 1px solid #d2dfee;
+    border-radius: 20px;
+    overflow: hidden;
+    color: #203b60;
+    background: #fff;
+}
+
+#event-dialog.ev2-dialog[open] {
+    display: flex;
+}
+
+#event-dialog.ev2-dialog form {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    min-height: 0;
+    padding: 0;
+    overflow: hidden;
+}
+
+#event-dialog.ev2-dialog .ev2-dialog-head,
+#event-dialog.ev2-dialog .ev2-dialog-foot {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-shrink: 0;
+    padding: 16px 22px;
+    background: #f4f8fd;
+}
+
+#event-dialog.ev2-dialog .ev2-dialog-head {
+    justify-content: space-between;
+    border-bottom: 1px solid #dce5f0;
+}
+
+#event-dialog.ev2-dialog .ev2-dialog-head h2 {
+    font-size: 22px;
+    margin: 0;
+    text-align: left;
+    width: auto;
+    flex-basis: auto;
+}
+
+#event-dialog.ev2-dialog .ev2-dialog-head button {
+    font-size: 24px;
+    width: 44px;
+    flex: none;
+}
+
+#event-dialog.ev2-dialog .ev2-dialog-body {
+    padding: 16px 22px;
+    overflow-y: auto;
+    min-height: 0;
+}
+
+#event-dialog.ev2-dialog .ev2-dialog-foot {
+    justify-content: flex-end;
+    border-top: 1px solid #dce5f0;
+}
+
+#event-dialog.ev2-dialog label {
+    display: grid;
+}
+
+#event-dialog.ev2-dialog::backdrop {
+    background: #182d5266;
+}
+
+@media (max-width: 650px) {
+    #events-list .ev2-section {
+        padding: 16px;
+    }
+
+    .ev2-grid {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+
+    .ev2-field input,
+    .ev2-field select,
+    .ev2-field textarea {
+        font-size: 16px;
+    }
+
+    .ev2-table-wrap {
+        border: 0;
+        overflow: visible;
+    }
+
+    .ev2-table,
+    .ev2-table tbody {
+        display: block;
+    }
+
+    .ev2-table thead {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+    }
+
+    .ev2-table tr {
+        display: block;
+        margin: 12px 0;
+        padding: 8px 12px;
+        border: 1px solid #cbdbe9;
+        border-radius: 12px;
+        background: #fff;
+    }
+
+    .ev2-table td,
+    .ev2-table td:nth-child(2),
+    .ev2-table td:nth-child(3) {
+        display: grid;
+        grid-template-columns: 110px minmax(0, 1fr);
+        gap: 10px;
+        width: auto;
+        padding: 9px 0;
+        white-space: pre-wrap;
+    }
+
+    .ev2-table td::before {
+        content: attr(data-label);
+        font-weight: 600;
+        color: #526883;
+    }
+
+    .ev2-table td:last-child {
+        border-bottom: 0;
+    }
+
+    .ev2-head h3 {
+        font-size: 17px;
+    }
+
+    .ev2-row {
+        padding: 12px;
+    }
+}
