@@ -1,0 +1,180 @@
+#page-trang-chu .home-calendar {
+    margin: 28px 0;
+    padding: 24px;
+    min-width: 0;
+    border: 1px solid #dce5ef;
+    border-radius: 20px;
+    background: #fff;
+    color: #243b60;
+}
+
+.home-calendar-heading {
+    margin-bottom: 18px;
+    text-align: center;
+}
+
+.home-calendar-heading h2 {
+    margin: 0 0 10px;
+    color: #19365b;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(1.3rem, 2.4vw, 1.8rem);
+    line-height: 1.4;
+}
+
+.home-calendar-heading p {
+    margin: 6px 0;
+    color: #52647e;
+    line-height: 1.6;
+}
+
+.home-calendar-legend {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+}
+
+.home-calendar-legend>span {
+    flex: 0 0 18px;
+    width: 18px;
+    height: 18px;
+    border: 1px solid #a9ccdf;
+    border-radius: 4px;
+    background: #dceff8;
+}
+
+.home-calendar-table {
+    width: 100%;
+    table-layout: fixed;
+    border-collapse: collapse;
+    font-size: 14px;
+}
+
+.home-calendar-table th,
+.home-calendar-table td {
+    padding: 13px 9px;
+    border: 1px solid #ccd8e5;
+    text-align: center;
+    vertical-align: middle;
+    line-height: 1.55;
+    overflow-wrap: anywhere;
+}
+
+.home-calendar-table thead th {
+    background: #e8edf7;
+    color: #253e65;
+}
+
+.home-calendar-table thead th:first-child {
+    width: 90px;
+}
+
+.home-calendar-table tbody th {
+    background: #f0f3f8;
+    font-weight: 700;
+}
+
+.home-calendar-table td {
+    height: 76px;
+    background: #fff;
+}
+
+.home-calendar-table td.home-calendar-study {
+    background: #dceff8;
+}
+
+.home-calendar-table td.home-calendar-vacation {
+    background: #fff9eb;
+}
+
+.home-calendar-table strong {
+    display: block;
+    color: #1c416b;
+    font-size: 17px;
+}
+
+.home-calendar-table td>span:not(.home-calendar-sr) {
+    display: block;
+    margin-top: 4px;
+}
+
+.home-calendar-sr {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+/* Điện thoại: mỗi tháng là một khối, không kéo ngang */
+@media (max-width: 700px) {
+    #page-trang-chu .home-calendar {
+        margin: 20px 0;
+        padding: 14px;
+        border-radius: 16px;
+    }
+
+    .home-calendar-heading h2 {
+        font-size: 21px;
+    }
+
+    .home-calendar-heading p {
+        font-size: 14px;
+    }
+
+    .home-calendar-table,
+    .home-calendar-table tbody {
+        display: block;
+        width: 100%;
+    }
+
+    .home-calendar-table thead {
+        display: none;
+    }
+
+    .home-calendar-table tbody tr {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+        margin-top: 18px;
+    }
+
+    .home-calendar-table tbody th {
+        grid-column: 1 / -1;
+        padding: 10px 12px;
+        border: 0;
+        border-radius: 9px;
+        background: #e8edf7;
+        text-align: left;
+        font-size: 16px;
+    }
+
+    .home-calendar-table tbody td {
+        display: block;
+        box-sizing: border-box;
+        height: auto;
+        min-height: 84px;
+        padding: 10px;
+        border: 1px solid #d5e0eb;
+        border-radius: 9px;
+    }
+
+    .home-calendar-table td[data-week]::before {
+        content: attr(data-week);
+        display: block;
+        margin-bottom: 4px;
+        color: #596b83;
+        font-size: 12px;
+    }
+
+    .home-calendar-table td.home-calendar-empty {
+        display: none;
+    }
+
+    .home-calendar-table strong {
+        font-size: 19px;
+    }
+}
