@@ -125,7 +125,7 @@ function route() {
   if (path === "huynh-truong") renderStaff();
 
   if (path === "quan-tri") renderAdmin();
-  KhoDoDung.route(path);
+  HomeCalendar.sync(path);
   GioiThieu.show(path, bioKey);
   if (!$("#drawer").inert) toggleMenu(false);
   scrollTo({ top: 0, behavior: "auto" });

@@ -11,7 +11,7 @@
   <link rel="stylesheet" href="assets/app.css?v=staff1">
   <script src="assets/config.js" defer></script>
   <script src="assets/js/cloud.js?v=14" defer></script>
-  <script src="assets/js/chung.js?v=15" defer></script>
+  <script src="assets/js/chung.js?v=16" defer></script>
   <script src="assets/js/lop-giao-ly.js?v=15" defer></script>
   <script src="assets/js/su-kien.js?v=staff1" defer></script>
   <script src="assets/js/quan-tri.js?v=staff1" defer></script>
@@ -25,7 +25,7 @@
   <link rel="stylesheet" href="assets/css/17-lich-hoc.css?v=1">
   <script src="assets/js/gioi-thieu.js?v=13" defer></script>
   <script src="assets/js/kho-do-dung.js?v=9" defer></script>
-  <script src="assets/app.js?v=staff1" defer></script>
+  <script src="assets/js/lich-trang-chu.js?v=1" defer></script>
   <!-- Mobile icons v1 -->
   <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png?v=1">
   <meta name="apple-mobile-web-app-title" content="Giáo Lý Inhaxio">
@@ -35,7 +35,7 @@
   <link rel="stylesheet" href="assets/css/gioi-thieu.css?v=18">
   <link rel="stylesheet" href="assets/css/bo-loc-va-lop.css?v=16">
   <link rel="stylesheet" href="assets/css/kho-do-dung.css?v=10">
-  <link rel="stylesheet" href="assets/css/lich-trang-chu.css?v=1">
+  <link rel="stylesheet" href="assets/css/lich-trang-chu.css?v=2">
 </head>
 
 <body>
@@ -92,178 +92,95 @@
     </div>
   </div>
   <section class="home-calendar" aria-labelledby="home-calendar-title">
-    <header class="home-calendar-heading">
-        <h2 id="home-calendar-title">LỊCH HỌC GIÁO LÝ THIẾU NHI</h2>
-        <p>Giáo xứ Inhaxio – Kojimachi · Tháng 4–12/2026</p>
-        <p class="home-calendar-legend">
-            <span aria-hidden="true"></span>
-            Ô màu xanh là ngày học Giáo lý.
-        </p>
-    </header>
+  <header class="home-calendar-heading">
+    <h2 id="home-calendar-title">LỊCH HỌC GIÁO LÝ THIẾU NHI</h2>
 
-    <table class="home-calendar-table">
-        <caption class="home-calendar-sr">
-            Lịch các ngày Chúa nhật từ tháng 4 đến tháng 12 năm 2026
-        </caption>
-        <thead>
-            <tr>
-                <th scope="col">Tháng</th>
-                <th scope="col">Tuần 1</th>
-                <th scope="col">Tuần 2</th>
-                <th scope="col">Tuần 3</th>
-                <th scope="col">Tuần 4</th>
-                <th scope="col">Tuần 5</th>
-            </tr>
-        </thead>
+    <p class="home-calendar-legend">
+      <span aria-hidden="true"></span>
+      Ô màu xanh là ngày học Giáo lý.
+    </p>
 
-        <tbody>
-            <tr>
-                <th scope="row">Tháng 4</th>
-                <td data-week="Tuần 1">
-                    <strong>5</strong>
-                    <span>Chúa nhật Phục Sinh<br>(Nghỉ học)</span>
-                </td>
-                <td data-week="Tuần 2"><strong>12</strong></td>
-                <td data-week="Tuần 3" class="home-calendar-study">
-                    <strong>19</strong>
-                    <span class="home-calendar-sr">Học Giáo lý</span>
-                </td>
-                <td data-week="Tuần 4"><strong>26</strong></td>
-                <td class="home-calendar-empty"></td>
-            </tr>
+    <button id="hc-edit" type="button"
+      class="secondary-button" hidden>
+      ✎ Chỉnh sửa lịch
+    </button>
+  </header>
 
-            <tr>
-                <th scope="row">Tháng 5</th>
-                <td data-week="Tuần 1" class="home-calendar-study">
-                    <strong>3</strong>
-                    <span class="home-calendar-sr">Học Giáo lý</span>
-                </td>
-                <td data-week="Tuần 2"><strong>10</strong></td>
-                <td data-week="Tuần 3" class="home-calendar-study">
-                    <strong>17</strong>
-                    <span class="home-calendar-sr">Học Giáo lý</span>
-                </td>
-                <td data-week="Tuần 4">
-                    <strong>24</strong><span>Dâng hoa</span>
-                </td>
-                <td data-week="Tuần 5" class="home-calendar-study">
-                    <strong>31</strong>
-                    <span class="home-calendar-sr">Học Giáo lý</span>
-                </td>
-            </tr>
+  <p id="hc-status" role="status" aria-live="polite">
+    Đang tải lịch…
+  </p>
 
-            <tr>
-                <th scope="row">Tháng 6</th>
-                <td data-week="Tuần 1" class="home-calendar-study">
-                    <strong>7</strong>
-                    <span class="home-calendar-sr">Học Giáo lý</span>
-                </td>
-                <td data-week="Tuần 2"><strong>14</strong></td>
-                <td data-week="Tuần 3" class="home-calendar-study">
-                    <strong>21</strong>
-                    <span class="home-calendar-sr">Học Giáo lý</span>
-                </td>
-                <td data-week="Tuần 4"><strong>28</strong></td>
-                <td class="home-calendar-empty"></td>
-            </tr>
-
-            <tr>
-                <th scope="row">Tháng 7</th>
-                <td data-week="Tuần 1" class="home-calendar-study">
-                    <strong>5</strong>
-                    <span class="home-calendar-sr">Học Giáo lý</span>
-                </td>
-                <td data-week="Tuần 2"><strong>12</strong></td>
-                <td data-week="Tuần 3">
-                    <strong>19</strong>
-                    <span>Sinh hoạt mừng bổn mạng<br>Tổng kết năm học</span>
-                </td>
-                <td data-week="Tuần 4"><strong>26</strong></td>
-                <td class="home-calendar-empty"></td>
-            </tr>
-
-            <tr>
-                <th scope="row">Tháng 8</th>
-                <td colspan="4" data-week="Tuần 1–4" class="home-calendar-vacation">
-                    <span>Nghỉ hè</span>
-                </td>
-                <td data-week="Tuần 5" class="home-calendar-study">
-                    <strong>30</strong>
-                    <span>Khai giảng năm học</span>
-                    <span class="home-calendar-sr">Ngày học Giáo lý</span>
-                </td>
-            </tr>
-
-            <tr>
-                <th scope="row">Tháng 9</th>
-                <td data-week="Tuần 1" class="home-calendar-study">
-                    <strong>6</strong>
-                    <span class="home-calendar-sr">Học Giáo lý</span>
-                </td>
-                <td data-week="Tuần 2"><strong>13</strong></td>
-                <td data-week="Tuần 3" class="home-calendar-study">
-                    <strong>20</strong>
-                    <span>Xưng tội lần đầu<br>&amp; tập nghi thức</span>
-                    <span class="home-calendar-sr">Ngày học Giáo lý</span>
-                </td>
-                <td data-week="Tuần 4">
-                    <strong>27</strong>
-                    <span>Rước lễ lần đầu<br>Chương trình Trung thu</span>
-                </td>
-                <td class="home-calendar-empty"></td>
-            </tr>
-
-            <tr>
-                <th scope="row">Tháng 10</th>
-                <td data-week="Tuần 1">
-                    <strong>4</strong>
-                    <span>Ngày hội gia đình quốc tế</span>
-                </td>
-                <td data-week="Tuần 2"><strong>11</strong></td>
-                <td data-week="Tuần 3" class="home-calendar-study">
-                    <strong>18</strong>
-                    <span class="home-calendar-sr">Học Giáo lý</span>
-                </td>
-                <td data-week="Tuần 4"><strong>25</strong></td>
-                <td class="home-calendar-empty"></td>
-            </tr>
-
-            <tr>
-                <th scope="row">Tháng 11</th>
-                <td data-week="Tuần 1" class="home-calendar-study">
-                    <strong>1</strong>
-                    <span class="home-calendar-sr">Học Giáo lý</span>
-                </td>
-                <td data-week="Tuần 2"><strong>8</strong></td>
-                <td data-week="Tuần 3" class="home-calendar-study">
-                    <strong>15</strong>
-                    <span class="home-calendar-sr">Học Giáo lý</span>
-                </td>
-                <td data-week="Tuần 4"><strong>22</strong></td>
-                <td data-week="Tuần 5" class="home-calendar-study">
-                    <strong>29</strong>
-                    <span class="home-calendar-sr">Học Giáo lý</span>
-                </td>
-            </tr>
-
-            <tr>
-                <th scope="row">Tháng 12</th>
-                <td data-week="Tuần 1" class="home-calendar-study">
-                    <strong>6</strong>
-                    <span class="home-calendar-sr">Học Giáo lý</span>
-                </td>
-                <td data-week="Tuần 2"><strong>13</strong></td>
-                <td data-week="Tuần 3" class="home-calendar-study">
-                    <strong>20</strong>
-                    <span>Chương trình Giáng sinh</span>
-                    <span class="home-calendar-sr">Ngày học Giáo lý</span>
-                </td>
-                <td data-week="Tuần 4"><strong>27</strong></td>
-                <td class="home-calendar-empty"></td>
-            </tr>
-        </tbody>
-    </table>
+  <table id="hc-table" class="home-calendar-table" hidden>
+    <caption id="hc-caption" class="home-calendar-sr"></caption>
+    <thead>
+      <tr>
+        <th scope="col">Tháng</th>
+        <th scope="col">Tuần 1</th>
+        <th scope="col">Tuần 2</th>
+        <th scope="col">Tuần 3</th>
+        <th scope="col">Tuần 4</th>
+        <th scope="col">Tuần 5</th>
+      </tr>
+    </thead>
+    <tbody id="hc-body"></tbody>
+  </table>
 </section>
+
+<dialog id="hc-dialog" aria-labelledby="hc-dialog-title">
+  <form id="hc-form">
+    <div class="hc-dialog-heading">
+      <h2 id="hc-dialog-title">Chỉnh sửa lịch</h2>
+      <button type="button" class="secondary-button"
+        data-close-dialog aria-label="Đóng">×</button>
+    </div>
+
+    <div class="hc-range">
+      <label>
+        Năm
+        <input id="hc-year" type="number"
+          min="2000" max="2200" required>
+      </label>
+      <label>
+        Từ tháng
+        <select id="hc-start"></select>
+      </label>
+      <label>
+        Đến tháng
+        <select id="hc-end"></select>
+      </label>
+    </div>
+
+    <button id="hc-apply" type="button" class="secondary-button">
+      Cập nhật khung lịch
+    </button>
+
+    <p class="hc-help">
+      Khi đổi năm hoặc khoảng tháng, nhấn “Cập nhật khung lịch”.
+      Các ngày mới chưa được đánh dấu là ngày học.
+    </p>
+
+    <label class="hc-merge-option">
+      <input id="hc-merge" type="checkbox">
+      Gộp các tuần nghỉ liên tiếp có cùng ghi chú trong một tháng
+    </label>
+
+    <p class="hc-help">
+      Ví dụ: chọn “Nghỉ học” và ghi “Nghỉ hè” cho các tuần cần gộp.
+    </p>
+
+    <div id="hc-editor"></div>
+
+    <p id="hc-error" role="alert" hidden></p>
+
+    <div class="hc-dialog-actions">
+      <button type="button" class="secondary-button"
+        data-close-dialog>Hủy</button>
+      <button id="hc-save" type="submit" class="primary-button">
+        Lưu lịch
+      </button>
+    </div>
+  </form>
+</dialog>
   <div class="feature-grid">
     <a href="#lop-giao-ly" class="feature-card feature-blue">
       <h3>Lớp Giáo lý</h3>
