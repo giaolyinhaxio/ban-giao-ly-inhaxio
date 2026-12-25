@@ -390,7 +390,7 @@ const calNowYear = Number(calToday.find(x => x.type === 'year').value), calNowMo
 for (let y = 2020; y <= calNowYear + 10; y++)calEl('cal-year').append(new Option(y + '–' + (y + 1), String(y)));
 calEl('cal-year').value = String(calNowYear - (calNowMonth < 9 ? 1 : 0));
 for (const id of ['cal-year', 'cal-class']) calEl(id).addEventListener('change', () => { clearCalendar(); renderCalendar(); });
-calEl('cal-filters').addEventListener('submit', e => e.preventDefault()); calEl('cal-reload').addEventListener('click', () => { clearCalendar(); renderCalendar(); });
+calEl('cal-filters').addEventListener('submit', e => e.preventDefault());
 // Entry cards are installed once after the static HTML is loaded.
 for (const [parent, id, choice] of [['page-lop-giao-ly', 'all-calendar-entry', 'all'], ['page-class', 'class-calendar-entry', 'all']]) {
     const a = textElement('a', 'staff-entry-card cal-entry', ''); a.id = id; a.href = '#lich-hoc'; a.dataset.calendarMember = ''; a.dataset.class = choice; a.hidden = true; a.append(textElement('h2', '', 'LỊCH HỌC'), textElement('span', '', '→')); a.addEventListener('click', () => { calEl('cal-class').value = a.dataset.class; calEl('cal-back').href = a.dataset.class === 'all' ? '#lop-giao-ly' : '#' + a.dataset.class; });
