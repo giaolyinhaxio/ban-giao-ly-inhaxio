@@ -125,15 +125,15 @@ function renderEventDetail(e, root) {
     year.required = true;
 
     const start = evInput(
-        d.unknown_date ? "" : evLocal(e.event_date),
+        d.unknown_date ? "" : evLocal(e.event_date).slice(0, 10),
         0,
-        "datetime-local"
+        "date"
     );
 
     const end = evInput(
-        d.end ? evLocal(d.end) : "",
+        d.end ? evLocal(d.end).slice(0, 10) : "",
         0,
-        "datetime-local"
+        "date"
     );
 
     const place = evInput(e.location, 160);
@@ -152,8 +152,8 @@ function renderEventDetail(e, root) {
     grid.append(
         evField("Năm", year),
         evField("Địa điểm", place),
-        evField("Bắt đầu · giờ Nhật Bản", start),
-        evField("Kết thúc · không bắt buộc", end)
+        evField("Ngày bắt đầu", start),
+        evField("Ngày kết thúc · không bắt buộc", end)
     );
 
     time.append(unknown.label, grid);
@@ -161,8 +161,14 @@ function renderEventDetail(e, root) {
     track("time", () => ({
         year: Number(year.value),
         unknown_date: unknown.input.checked,
-        event_date: unknown.input.checked ? "" : start.value,
-        end: unknown.input.checked ? "" : end.value,
+        event_date:
+            unknown.input.checked || !start.value
+                ? ""
+                : start.value + "T00:00",
+        end:
+            unknown.input.checked || !end.value
+                ? ""
+                : end.value + "T23:59",
         location: place.value.trim()
     }));
 
@@ -522,7 +528,7 @@ function renderEventDetail(e, root) {
 
             if (end.value && end.value < start.value) {
                 message.textContent =
-                    "Giờ kết thúc phải sau giờ bắt đầu.";
+                    "Ngày kết thúc không được trước ngày bắt đầu.";
                 return;
             }
         }
